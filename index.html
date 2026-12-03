@@ -4,89 +4,112 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>BİLSEM 2. Aşama</title>
+<title>BİLSEM 2. Aşama 게임</title>
 <style>
 *{box-sizing:border-box;touch-action:manipulation}
-body{font-family:-apple-system,system-ui,sans-serif;margin:0;background:#f4f6fb;color:#222;-webkit-tap-highlight-color:transparent}
-header{background:#3b5bdb;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;font-size:19px;font-weight:700}
-header button{font-size:15px;padding:8px 12px;border:1px solid #fff8;border-radius:10px;background:#ffffff22;color:#fff}
+body{font-family:-apple-system,system-ui,sans-serif;margin:0;background:linear-gradient(#e8f1ff,#f7fbff);color:#222;-webkit-tap-highlight-color:transparent;min-height:100vh}
+header{background:#4c6ef5;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;font-size:19px;font-weight:700}
+header button{font-size:15px;padding:8px 12px;border:1px solid #fff9;border-radius:10px;background:#ffffff26;color:#fff}
 nav{display:flex;background:#fff;position:sticky;top:0;z-index:5;box-shadow:0 1px 3px #0001}
 nav button{flex:1;padding:15px 4px;font-size:16px;border:0;background:none;border-bottom:3px solid transparent;color:#555}
-nav button.on{border-color:#3b5bdb;color:#3b5bdb;font-weight:700}
+nav button.on{border-color:#4c6ef5;color:#4c6ef5;font-weight:700}
 main{padding:16px;max-width:720px;margin:0 auto 40px}
-.card{background:#fff;border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 1px 3px #0001}
-.btn{font-size:18px;padding:13px 18px;border:0;border-radius:12px;background:#3b5bdb;color:#fff;margin:4px;min-height:50px;min-width:50px}
-.btn.alt{background:#e9ecf8;color:#222}
-.opt{display:block;width:100%;text-align:left;font-size:20px;padding:15px;margin:8px 0;border-radius:12px;border:2px solid #d0d7ec;background:#fff;min-height:56px}
+.card{background:#fff;border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 2px 6px #0001}
+.btn{font-size:19px;padding:13px 18px;border:0;border-radius:14px;background:#4c6ef5;color:#fff;margin:4px;min-height:52px;min-width:52px}
+.btn.alt{background:#e9ecff;color:#222}
+.btn:disabled{background:#ddd;color:#888}
+.opt{display:block;width:100%;text-align:left;font-size:21px;padding:15px;margin:8px 0;border-radius:14px;border:2px solid #d0d8ff;background:#fff;min-height:58px}
 .ok{border-color:#2f9e44!important;background:#ebfbee!important}
-.bad{border-color:#e03131!important;background:#fff5f5!important}
+.bad{border-color:#f08c00!important;background:#fff9db!important}
 .q{font-size:21px;font-weight:600;white-space:pre-line;line-height:1.6;margin:10px 0}
-.big{font-size:40px;letter-spacing:6px;text-align:center;font-family:ui-monospace,monospace;min-height:56px;margin:14px 0}
+.big{font-size:42px;letter-spacing:6px;text-align:center;font-family:ui-monospace,monospace;min-height:60px;margin:14px 0}
+.praise{background:#ebfbee;color:#2b8a3e;border-radius:14px;padding:14px;font-size:20px;font-weight:700;text-align:center;margin-top:12px}
+.encourage{background:#fff4e6;color:#d9480f;border-radius:14px;padding:14px;font-size:19px;font-weight:700;text-align:center;margin-top:12px}
+.mascot{font-size:56px;text-align:center;margin:4px 0}
+.stars{font-size:34px;letter-spacing:6px;text-align:center;color:#f59f00}
+.map{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.node{border:0;border-radius:16px;padding:14px 8px;background:#fff;box-shadow:0 2px 6px #0001;font-size:17px;text-align:center;min-height:110px}
+.node:disabled{opacity:.45}
+.node .em{font-size:30px;display:block}
+.node .st{color:#f59f00;font-size:15px;display:block;margin-top:4px}
 .chk{display:flex;gap:12px;align-items:center;font-size:16px;padding:10px 0;border-bottom:1px solid #eef}
 .chk input{width:26px;height:26px;flex:none}
 .chk span{flex:1}
-.bar{height:12px;background:#e9ecf8;border-radius:6px;overflow:hidden;margin-top:6px}
-.bar i{display:block;height:100%;background:#3b5bdb}
-.warn{background:#fff4e5;border-radius:12px;padding:12px;font-size:15px;color:#7a4a00}
+.bar{height:12px;background:#e9ecff;border-radius:6px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:#4c6ef5}
 small{color:#667}
 </style>
 </head>
 <body>
 <header><span id="ttl"></span><button id="langBtn" onclick="toggleLang()"></button></header>
 <nav>
+  <button data-tab="map"></button>
   <button data-tab="plan"></button>
-  <button data-tab="practice"></button>
   <button data-tab="log"></button>
 </nav>
 <main id="app"></main>
 
 <script>
 /* ================= 저장 ================= */
-const KEY = 'bilsem-stage2-v2';
+const KEY = 'bilsem-stage2-v3';
 let S;
 try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
 S = S || {};
 S.done = S.done || {};
 S.log = S.log || [];
+S.stars = S.stars || {};
 S.lang = S.lang || 'ko';
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 function today() { return new Date().toLocaleDateString(S.lang === 'tr' ? 'tr-TR' : 'ko-KR'); }
 function isTR() { return S.lang === 'tr'; }
 function T2(ko, tr) { return isTR() ? tr : ko; }
 
+const NAME = '쭌쭌';
+const PRAISE = {
+  ko: ['쭌쭌, 정말 잘했어!', '와! 쭌쭌 천재인가봐!', '쭌쭌 최고예요!', '대단해요 쭌쭌!', '역시 쭌쭌! 멋져요!'],
+  tr: ['Harika, 쭌쭌!', 'Vay! 쭌쭌 çok zekisin!', 'Süpersin, 쭌쭌!', 'Aferin 쭌쭌!', 'Bravo 쭌쭌, mükemmel!']
+};
+const ENCOURAGE = {
+  ko: ['괜찮아 쭌쭌, 할 수 있어! 다시 해보자!', '아쉬워요! 쭌쭌, 한 번 더 해볼까?', '실수해도 괜찮아 쭌쭌. 다시 해보자!'],
+  tr: ['Sorun değil 쭌쭌, yapabilirsin! Tekrar deneyelim!', 'Olsun 쭌쭌, bir daha deneyelim!', 'Hata yapmak serbest 쭌쭌. Hadi tekrar!']
+};
+function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+function praise() { return pick(PRAISE[S.lang]); }
+function encourage() { return pick(ENCOURAGE[S.lang]); }
+
 /* ================= 문자열 ================= */
 const STR = {
   ko: {
-    title: 'BİLSEM 2단계 준비', tabPlan: '주간 계획', tabPractice: '연습', tabLog: '기록', langBtn: 'Türkçe',
+    title: 'BİLSEM 2단계 게임', tabMap: '모험 지도', tabPlan: '주간 계획', tabLog: '기록(부모용)', langBtn: 'Türkçe',
+    mascotLine: '쭌쭌의 BİLSEM 모험', starsTotal: '획득 별', ofTotal: '개',
     calTitle: '공식 일정 (2026-2027)',
     calBody: '1단계 tablet 선별: 21 Aralık 2026 – 26 Şubat 2027 · 결과 발표: 5 Mart 2027 · 2단계 개별 평가: 12 Nisan – 25 Haziran 2027',
     countdown: '개별 평가 시작(12 Nisan 2027)까지 D-', dday: '개별 평가 시작일이 지났거나 오늘입니다.',
-    planIntro: '하루 15~25분 기준입니다. 끝낸 날은 체크하세요. 시작을 누르면 연습 화면으로 이동합니다.',
     planCaution: '주의: 아래 계획은 개별 평가 대비 연습이며, 실제 시험 문항을 담고 있지 않습니다. 시험 형식과 기준은 공식 kılavuz로 확인하세요.',
-    start: '시작', pickLevel: '단계 선택', pickType: '유형 선택', level: '단계',
-    finishBtn: '그만하기', next: '다음', seeResult: '결과 보기', listBtn: '연습 목록', logBtn: '기록 보기',
-    result: '결과', correctOf: '정답', time: '소요 시간', min: '분', sec: '초',
-    correct: '맞았어요!', wrong: '아쉬워요.', answerLabel: '정답',
+    planIntro: '하루 15~25분 기준입니다. 끝낸 날은 체크하세요. 시작을 누르면 해당 놀이가 열립니다.',
+    start: '시작', dayWord: '일차', level: '단계', lockedMsg: '앞 스테이지에서 별을 1개 이상 모으면 열려요!',
+    next: '다음', seeResult: '결과 보기', finishBtn: '그만하기', correct: '맞았어요!', wrong: '아쉬워요.', answerLabel: '정답',
+    stageClear: '스테이지 결과', nextStage: '다음 스테이지', retry: '다시 하기', toMap: '지도로',
     spanMemo: '숫자를 기억하세요', spanFwd: '숫자를 순서대로 입력하세요', spanBack: '숫자를 거꾸로 입력하세요',
     orderFwd: '순서대로', orderBack: '거꾸로', digits: '자리', del: '지우기', ok: '확인',
     logType: '유형별 정답률', none: '기록 없음', recent: '최근 기록', empty: '아직 없습니다.',
-    resetQ: '기록을 모두 지울까요?', reset: '기록 초기화', dayWord: '일차'
+    resetQ: '기록을 모두 지울까요?', reset: '기록 초기화', correctOf: '정답', min: '분', sec: '초', time: '소요 시간'
   },
   tr: {
-    title: 'BİLSEM 2. Aşama Hazırlık', tabPlan: 'Haftalık Plan', tabPractice: 'Alıştırma', tabLog: 'Kayıtlar', langBtn: '한국어',
+    title: 'BİLSEM 2. Aşama Oyunu', tabMap: 'Macera haritası', tabPlan: 'Haftalık Plan', tabLog: 'Kayıtlar (ebeveyn)', langBtn: '한국어',
+    mascotLine: '쭌쭌’un BİLSEM macerası', starsTotal: 'Toplanan yıldız', ofTotal: '',
     calTitle: 'Resmî takvim (2026-2027)',
     calBody: '1. aşama tablet ön değerlendirme: 21 Aralık 2026 – 26 Şubat 2027 · Sonuç ilanı: 5 Mart 2027 · 2. aşama bireysel değerlendirme: 12 Nisan – 25 Haziran 2027',
     countdown: 'Bireysel değerlendirmeye kalan gün: ', dday: 'Bireysel değerlendirme başladı veya bugün.',
-    planIntro: 'Günde 15–25 dakika baz alınmıştır. Tamamlanan günü işaretleyin. Başla düğmesi alıştırma ekranını açar.',
     planCaution: 'Not: Aşağıdaki plan bireysel değerlendirmeye hazırlık alıştırmasıdır; resmî soru içermez. Sınav biçimi ve ölçütleri için resmî kılavuzu kontrol edin.',
-    start: 'Başla', pickLevel: 'Seviye seç', pickType: 'Tür seç', level: 'Seviye',
-    finishBtn: 'Bitir', next: 'Sonraki', seeResult: 'Sonuç', listBtn: 'Alıştırma listesi', logBtn: 'Kayıtları gör',
-    result: 'Sonuç', correctOf: 'doğru', time: 'Süre', min: 'dk', sec: 'sn',
-    correct: 'Doğru!', wrong: 'Yanlış.', answerLabel: 'Cevap',
+    planIntro: 'Günde 15–25 dakika baz alınmıştır. Tamamlanan günü işaretleyin. Başla düğmesi oyunu açar.',
+    start: 'Başla', dayWord: '. gün', level: 'Seviye', lockedMsg: 'Önceki bölgeden en az 1 yıldız topla, açılsın!',
+    next: 'Sonraki', seeResult: 'Sonuç', finishBtn: 'Bitir', correct: 'Doğru!', wrong: 'Yanlış.', answerLabel: 'Cevap',
+    stageClear: 'Bölüm sonucu', nextStage: 'Sonraki bölüm', retry: 'Tekrar dene', toMap: 'Haritaya',
     spanMemo: 'Sayıları hatırlayın', spanFwd: 'Sayıları sırayla girin', spanBack: 'Sayıları ters sırayla girin',
     orderFwd: 'sıralı', orderBack: 'ters', digits: 'basamak', del: 'Sil', ok: 'Onayla',
     logType: 'Türe göre doğruluk', none: 'Kayıt yok', recent: 'Son kayıtlar', empty: 'Henüz yok.',
-    resetQ: 'Tüm kayıtlar silinsin mi?', reset: 'Kayıtları sıfırla', dayWord: '. gün'
+    resetQ: 'Tüm kayıtlar silinsin mi?', reset: 'Kayıtları sıfırla', correctOf: 'doğru', min: 'dk', sec: 'sn', time: 'Süre'
   }
 };
 const TN = {
@@ -94,6 +117,18 @@ const TN = {
   tr: { seq: 'Sayı dizisi', odd: 'Farklı olanı bul', cycle: 'Tekrar eden örüntü', grid: 'Kare sayma', puzzle: 'Toplam-fark bulmacası', span: 'Sayı hafızası', mix: 'Karma deneme', weak: 'Zayıf alan tekrarı' }
 };
 const LV = { ko: '단계', tr: 'Seviye' };
+const WORLDS = [
+  { t: 'seq', em: '🌲', n: { ko: '수열 숲', tr: 'Sayı ormanı' } },
+  { t: 'odd', em: '🏝️', n: { ko: '다른 것 섬', tr: 'Farklı ada' } },
+  { t: 'cycle', em: '🌈', n: { ko: '반복 성', tr: 'Tekrar kalesi' } },
+  { t: 'grid', em: '🏘️', n: { ko: '칸 마을', tr: 'Kare köyü' } },
+  { t: 'puzzle', em: '⛰️', n: { ko: '퍼즐 산', tr: 'Bulmaca dağı' } },
+  { t: 'span', em: '📦', n: { ko: '기억 상자', tr: 'Hafıza kutusu' } }
+];
+// 스테이지 순서: 세계 6개 × 단계 3개 = 18개
+const STAGES = [];
+WORLDS.forEach(w => { [1, 2, 3].forEach(lv => STAGES.push({ type: w.t, lv, em: w.em, name: w.n, id: w.t + '-' + lv })); });
+
 function tx(k) { return STR[S.lang][k]; }
 function tn(t) { return TN[S.lang][t]; }
 
@@ -106,7 +141,7 @@ function opts(ans, cands) {
   return shuffle(set);
 }
 
-/* ================= 문제 생성기 (레벨 1~3, 한/터 지원) ================= */
+/* ================= 문제 생성기 ================= */
 const GEN = {
   seq(lv) {
     let seq, next, cands;
@@ -186,12 +221,21 @@ function makeQ() {
   return { type: t, ...GEN[t](sess.lv) };
 }
 
-/* ================= 연습 세션 ================= */
-let view = 'plan', sess = null, pickLv = 1;
+/* ================= 스테이지 / 세션 ================= */
+let view = 'map', sess = null;
 
-function startSession(t, lv) {
-  const n = t === 'span' ? 5 : t === 'mix' ? 12 : 10;
-  sess = { type: t, lv: +lv, n, i: 0, c: 0, t0: Date.now(), answered: false, len: 3, done: false };
+function stageStars(id) { return S.stars[id] || 0; }
+function stageUnlocked(i) { return i === 0 || stageStars(STAGES[i - 1].id) >= 1; }
+function starStr(n) { return '★'.repeat(n) + '☆'.repeat(3 - n); }
+
+function playStage(i) {
+  const st = STAGES[i];
+  startSession(st.type, st.lv, i);
+}
+function startSession(t, lv, stageIdx) {
+  const isStage = stageIdx !== undefined;
+  const n = isStage ? 5 : t === 'span' ? 5 : t === 'mix' ? 12 : 10;
+  sess = { type: t, lv: +lv, n, i: 0, c: 0, t0: Date.now(), answered: false, len: 3, done: false, stageIdx: isStage ? stageIdx : null };
   view = 'practice';
   if (t === 'span') spanTrial(); else sess.cur = makeQ();
   render();
@@ -203,6 +247,12 @@ function logOne(t, ok) {
   S.log = S.log.slice(-3000);
   save();
 }
+function feedbackHTML(ok, ans, exp) {
+  const msg = ok ? praise() : encourage();
+  return '<p><b>' + (ok ? tx('correct') : tx('wrong')) + '</b> ' + tx('answerLabel') + ': ' + ans + '<br>' + exp + '</p>' +
+    '<div class="' + (ok ? 'praise' : 'encourage') + '">' + msg + '</div>' +
+    '<button class="btn" onclick="nextQ()">' + (sess.i + 1 < sess.n ? tx('next') : tx('seeResult')) + '</button>';
+}
 function answer(i) {
   if (!sess || sess.answered) return;
   sess.answered = true;
@@ -213,9 +263,7 @@ function answer(i) {
     if (q.choices[j] === q.ans) b.classList.add('ok');
     else if (j === i) b.classList.add('bad');
   });
-  document.getElementById('fb').innerHTML =
-    '<p><b>' + (ok ? tx('correct') : tx('wrong')) + '</b> ' + tx('answerLabel') + ': ' + q.ans + '<br>' + q.exp + '</p>' +
-    '<button class="btn" onclick="nextQ()">' + (sess.i + 1 < sess.n ? tx('next') : tx('seeResult')) + '</button>';
+  document.getElementById('fb').innerHTML = feedbackHTML(ok, q.ans, q.exp);
 }
 function nextQ() {
   clearTimeout(sess.timer);
@@ -229,6 +277,13 @@ function finish() {
   clearTimeout(sess.timer);
   sess.done = true;
   sess.secs = Math.round((Date.now() - sess.t0) / 1000);
+  if (sess.stageIdx !== null) {
+    const stars = sess.c >= 5 ? 3 : sess.c === 4 ? 2 : sess.c === 3 ? 1 : 0;
+    const id = STAGES[sess.stageIdx].id;
+    sess.stars = stars;
+    if (stars > stageStars(id)) S.stars[id] = stars;
+    save();
+  }
   render();
 }
 
@@ -261,9 +316,7 @@ function spanSubmit() {
   const ok = sess.input === sess.cur.ans;
   if (ok) { sess.c++; sess.len++; }
   logOne('span', ok);
-  document.getElementById('fb').innerHTML =
-    '<p><b>' + (ok ? tx('correct') : tx('wrong')) + '</b> ' + tx('answerLabel') + ': ' + sess.cur.ans + '</p>' +
-    '<button class="btn" onclick="nextQ()">' + (sess.i + 1 < sess.n ? tx('next') : tx('seeResult')) + '</button>';
+  document.getElementById('fb').innerHTML = feedbackHTML(ok, sess.cur.ans, '');
 }
 
 /* ================= 계획 데이터 ================= */
@@ -276,11 +329,26 @@ const PLAN = [
 function tokLabel(tok) { const [ty, lv] = tok.split(':'); return tn(ty) + ' ' + lv + ' ' + LV[S.lang]; }
 
 /* ================= 화면 ================= */
+function renderMap() {
+  const total = STAGES.reduce((s, st) => s + stageStars(st.id), 0);
+  let h = '<div class="card" style="text-align:center"><div class="mascot">🐣</div><b>' + tx('mascotLine') + '</b>' +
+    '<p>' + tx('starsTotal') + ': ★ ' + total + ' / ' + (STAGES.length * 3) + '</p></div>';
+  h += '<div class="map">';
+  STAGES.forEach((st, i) => {
+    const open = stageUnlocked(i), s = stageStars(st.id);
+    h += '<button class="node" ' + (open ? '' : 'disabled') + ' onclick="playStage(' + i + ')">' +
+      '<span class="em">' + (open ? st.em : '🔒') + '</span>' +
+      st.name[S.lang] + ' ' + st.lv + ' ' + LV[S.lang] +
+      '<span class="st">' + (open ? starStr(s) : '🔒') + '</span></button>';
+  });
+  return h + '</div>';
+}
+
 function renderPlan() {
   const days = Math.ceil((new Date(2027, 3, 12) - new Date()) / 86400000);
   let h = '<div class="card"><b>' + tx('calTitle') + '</b><p>' + tx('calBody') + '</p>' +
     '<p><b>' + (days > 0 ? tx('countdown') + days : tx('dday')) + '</b></p></div>';
-  h += '<div class="card warn">' + tx('planCaution') + '</div>';
+  h += '<div class="card"><p>' + tx('planCaution') + '</p></div>';
   h += '<div class="card"><p>' + tx('planIntro') + '</p></div>';
   PLAN.forEach((wk, w) => {
     h += '<div class="card"><b>' + wk.t[S.lang] + '</b>';
@@ -298,27 +366,29 @@ function renderPlan() {
 
 function renderPractice() {
   if (sess && sess.done) {
-    return '<div class="card"><b>' + tx('result') + '</b><div class="q">' + sess.c + ' / ' + sess.i + ' ' + tx('correctOf') + '</div>' +
-      '<p>' + tx('time') + ': ' + Math.floor(sess.secs / 60) + ' ' + tx('min') + ' ' + (sess.secs % 60) + ' ' + tx('sec') + '</p>' +
-      '<button class="btn" onclick="sess=null;render()">' + tx('listBtn') + '</button>' +
-      '<button class="btn alt" onclick="sess=null;view=\'log\';render()">' + tx('logBtn') + '</button></div>';
+    const idx = sess.stageIdx;
+    let h = '<div class="card" style="text-align:center"><div class="mascot">' + (sess.c >= 3 ? '🥳' : '💪') + '</div>' +
+      '<b>' + tx('stageClear') + '</b><div class="q">' + sess.c + ' / ' + sess.i + ' ' + tx('correctOf') + '</div>';
+    if (idx !== null) h += '<div class="stars">' + starStr(sess.stars) + '</div>';
+    h += '<div class="' + (sess.c >= 3 ? 'praise' : 'encourage') + '">' + (sess.c >= 3 ? praise() : encourage()) + '</div>';
+    h += '<p>' + tx('time') + ': ' + Math.floor(sess.secs / 60) + ' ' + tx('min') + ' ' + (sess.secs % 60) + ' ' + tx('sec') + '</p>';
+    const again = idx !== null ? 'playStage(' + idx + ')' : 'startSession(\'' + sess.type + '\',' + sess.lv + ')';
+    h += '<button class="btn alt" onclick="' + again + '">' + tx('retry') + '</button>';
+    if (idx !== null && sess.stars >= 1 && idx + 1 < STAGES.length) h += '<button class="btn" onclick="playStage(' + (idx + 1) + ')">' + tx('nextStage') + '</button>';
+    h += '<button class="btn alt" onclick="sess=null;view=\'map\';render()">' + tx('toMap') + '</button></div>';
+    return h;
   }
   if (sess && sess.type === 'span') return spanHTML();
   if (sess) {
     const q = sess.cur;
-    return '<div class="card"><small>' + tn(q.type) + ' · ' + sess.lv + ' ' + LV[S.lang] + ' · ' + (sess.i + 1) + ' / ' + sess.n + '</small>' +
+    return '<div class="card"><div class="stars" style="font-size:20px">' + (sess.stageIdx !== null ? STAGES[sess.stageIdx].em + ' ' : '') + '</div>' +
+      '<small>' + tn(q.type) + ' · ' + sess.lv + ' ' + LV[S.lang] + ' · ' + (sess.i + 1) + ' / ' + sess.n + '</small>' +
       '<div class="q">' + q.q + '</div><div id="ch">' +
       q.choices.map((c, i) => '<button class="opt" onclick="answer(' + i + ')">' + c + '</button>').join('') +
       '</div><div id="fb"></div>' +
       '<button class="btn alt" onclick="finish()">' + tx('finishBtn') + '</button></div>';
   }
-  let h = '<div class="card"><b>' + tx('pickLevel') + '</b><div>' +
-    [1, 2, 3].map(l => '<button class="btn ' + (pickLv === l ? '' : 'alt') + '" onclick="pickLv=' + l + ';render()">' + l + ' ' + LV[S.lang] + '</button>').join('') +
-    '</div></div><div class="card"><b>' + tx('pickType') + '</b>';
-  Object.keys(TN[S.lang]).forEach(t => {
-    h += '<button class="opt" onclick="startSession(\'' + t + '\',pickLv)">' + tn(t) + '</button>';
-  });
-  return h + '</div>';
+  return '<div class="card"><p>' + tx('mascotLine') + '</p></div>';
 }
 
 function spanHTML() {
@@ -345,7 +415,7 @@ function renderLog() {
   const recent = S.log.slice(-10).reverse().map(e => e.d + ' · ' + tn(e.t) + ' · ' + e.lv + ' ' + LV[S.lang] + ' · ' + (e.ok ? 'O' : 'X')).join('<br>');
   return '<div class="card"><b>' + tx('logType') + '</b>' + rows + '</div>' +
     '<div class="card"><b>' + tx('recent') + '</b><p>' + (recent || tx('empty')) + '</p></div>' +
-    '<button class="btn alt" onclick="if(confirm(\'' + tx('resetQ') + '\')){S.log=[];S.done={};save();render()}">' + tx('reset') + '</button>';
+    '<button class="btn alt" onclick="if(confirm(\'' + tx('resetQ') + '\')){S.log=[];S.done={};S.stars={};save();view=\'map\';render()}">' + tx('reset') + '</button>';
 }
 
 function applyStatic() {
@@ -353,19 +423,19 @@ function applyStatic() {
   document.title = tx('title');
   document.getElementById('ttl').textContent = tx('title');
   document.getElementById('langBtn').textContent = tx('langBtn');
-  const tabs = { plan: tx('tabPlan'), practice: tx('tabPractice'), log: tx('tabLog') };
+  const tabs = { map: tx('tabMap'), plan: tx('tabPlan'), log: tx('tabLog') };
   document.querySelectorAll('nav button').forEach(b => { b.textContent = tabs[b.dataset.tab]; });
 }
 function toggleLang() { S.lang = S.lang === 'ko' ? 'tr' : 'ko'; save(); render(); }
 
 function render() {
   applyStatic();
-  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === view));
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === view || (view === 'practice' && b.dataset.tab === 'map')));
   const app = document.getElementById('app');
-  app.innerHTML = view === 'plan' ? renderPlan() : view === 'practice' ? renderPractice() : renderLog();
+  app.innerHTML = view === 'map' ? renderMap() : view === 'practice' ? renderPractice() : view === 'plan' ? renderPlan() : renderLog();
 }
 
-document.querySelectorAll('nav button').forEach(b => b.onclick = () => { view = b.dataset.tab; render(); });
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => { sess = view === 'practice' ? null : sess; view = b.dataset.tab; render(); });
 render();
 </script>
 </body>
