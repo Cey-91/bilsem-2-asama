@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>BİLSEM 2. Aşama</title>
+<style>
+*{box-sizing:border-box;touch-action:manipulation}
+body{font-family:-apple-system,system-ui,sans-serif;margin:0;background:#f4f6fb;color:#222;-webkit-tap-highlight-color:transparent}
+header{background:#3b5bdb;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;font-size:19px;font-weight:700}
+header button{font-size:15px;padding:8px 12px;border:1px solid #fff8;border-radius:10px;background:#ffffff22;color:#fff}
+nav{display:flex;background:#fff;position:sticky;top:0;z-index:5;box-shadow:0 1px 3px #0001}
+nav button{flex:1;padding:15px 4px;font-size:16px;border:0;background:none;border-bottom:3px solid transparent;color:#555}
+nav button.on{border-color:#3b5bdb;color:#3b5bdb;font-weight:700}
+main{padding:16px;max-width:720px;margin:0 auto 40px}
+.card{background:#fff;border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 1px 3px #0001}
+.btn{font-size:18px;padding:13px 18px;border:0;border-radius:12px;background:#3b5bdb;color:#fff;margin:4px;min-height:50px;min-width:50px}
+.btn.alt{background:#e9ecf8;color:#222}
+.opt{display:block;width:100%;text-align:left;font-size:20px;padding:15px;margin:8px 0;border-radius:12px;border:2px solid #d0d7ec;background:#fff;min-height:56px}
+.ok{border-color:#2f9e44!important;background:#ebfbee!important}
+.bad{border-color:#e03131!important;background:#fff5f5!important}
+.q{font-size:21px;font-weight:600;white-space:pre-line;line-height:1.6;margin:10px 0}
+.big{font-size:40px;letter-spacing:6px;text-align:center;font-family:ui-monospace,monospace;min-height:56px;margin:14px 0}
+.chk{display:flex;gap:12px;align-items:center;font-size:16px;padding:10px 0;border-bottom:1px solid #eef}
+.chk input{width:26px;height:26px;flex:none}
+.chk span{flex:1}
+.bar{height:12px;background:#e9ecf8;border-radius:6px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:#3b5bdb}
+.warn{background:#fff4e5;border-radius:12px;padding:12px;font-size:15px;color:#7a4a00}
+small{color:#667}
+</style>
+</head>
+<body>
+<header><span id="ttl"></span><button id="langBtn" onclick="toggleLang()"></button></header>
+<nav>
+  <button data-tab="plan"></button>
+  <button data-tab="practice"></button>
+  <button data-tab="log"></button>
+</nav>
+<main id="app"></main>
+
+<script>
+/* ================= 저장 ================= */
+const KEY = 'bilsem-stage2-v2';
+let S;
+try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+S = S || {};
+S.done = S.done || {};
+S.log = S.log || [];
+S.lang = S.lang || 'ko';
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function today() { return new Date().toLocaleDateString(S.lang === 'tr' ? 'tr-TR' : 'ko-KR'); }
+function isTR() { return S.lang === 'tr'; }
+function T2(ko, tr) { return isTR() ? tr : ko; }
+
+/* ================= 문자열 ================= */
+const STR = {
+  ko: {
+    title: 'BİLSEM 2단계 준비', tabPlan: '주간 계획', tabPractice: '연습', tabLog: '기록', langBtn: 'Türkçe',
+    calTitle: '공식 일정 (2026-2027)',
+    calBody: '1단계 tablet 선별: 21 Aralık 2026 – 26 Şubat 2027 · 결과 발표: 5 Mart 2027 · 2단계 개별 평가: 12 Nisan – 25 Haziran 2027',
+    countdown: '개별 평가 시작(12 Nisan 2027)까지 D-', dday: '개별 평가 시작일이 지났거나 오늘입니다.',
+    planIntro: '하루 15~25분 기준입니다. 끝낸 날은 체크하세요. 시작을 누르면 연습 화면으로 이동합니다.',
+    planCaution: '주의: 아래 계획은 개별 평가 대비 연습이며, 실제 시험 문항을 담고 있지 않습니다. 시험 형식과 기준은 공식 kılavuz로 확인하세요.',
+    start: '시작', pickLevel: '단계 선택', pickType: '유형 선택', level: '단계',
+    finishBtn: '그만하기', next: '다음', seeResult: '결과 보기', listBtn: '연습 목록', logBtn: '기록 보기',
+    result: '결과', correctOf: '정답', time: '소요 시간', min: '분', sec: '초',
+    correct: '맞았어요!', wrong: '아쉬워요.', answerLabel: '정답',
+    spanMemo: '숫자를 기억하세요', spanFwd: '숫자를 순서대로 입력하세요', spanBack: '숫자를 거꾸로 입력하세요',
+    orderFwd: '순서대로', orderBack: '거꾸로', digits: '자리', del: '지우기', ok: '확인',
+    logType: '유형별 정답률', none: '기록 없음', recent: '최근 기록', empty: '아직 없습니다.',
+    resetQ: '기록을 모두 지울까요?', reset: '기록 초기화', dayWord: '일차'
+  },
+  tr: {
+    title: 'BİLSEM 2. Aşama Hazırlık', tabPlan: 'Haftalık Plan', tabPractice: 'Alıştırma', tabLog: 'Kayıtlar', langBtn: '한국어',
+    calTitle: 'Resmî takvim (2026-2027)',
+    calBody: '1. aşama tablet ön değerlendirme: 21 Aralık 2026 – 26 Şubat 2027 · Sonuç ilanı: 5 Mart 2027 · 2. aşama bireysel değerlendirme: 12 Nisan – 25 Haziran 2027',
+    countdown: 'Bireysel değerlendirmeye kalan gün: ', dday: 'Bireysel değerlendirme başladı veya bugün.',
+    planIntro: 'Günde 15–25 dakika baz alınmıştır. Tamamlanan günü işaretleyin. Başla düğmesi alıştırma ekranını açar.',
+    planCaution: 'Not: Aşağıdaki plan bireysel değerlendirmeye hazırlık alıştırmasıdır; resmî soru içermez. Sınav biçimi ve ölçütleri için resmî kılavuzu kontrol edin.',
+    start: 'Başla', pickLevel: 'Seviye seç', pickType: 'Tür seç', level: 'Seviye',
+    finishBtn: 'Bitir', next: 'Sonraki', seeResult: 'Sonuç', listBtn: 'Alıştırma listesi', logBtn: 'Kayıtları gör',
+    result: 'Sonuç', correctOf: 'doğru', time: 'Süre', min: 'dk', sec: 'sn',
+    correct: 'Doğru!', wrong: 'Yanlış.', answerLabel: 'Cevap',
+    spanMemo: 'Sayıları hatırlayın', spanFwd: 'Sayıları sırayla girin', spanBack: 'Sayıları ters sırayla girin',
+    orderFwd: 'sıralı', orderBack: 'ters', digits: 'basamak', del: 'Sil', ok: 'Onayla',
+    logType: 'Türe göre doğruluk', none: 'Kayıt yok', recent: 'Son kayıtlar', empty: 'Henüz yok.',
+    resetQ: 'Tüm kayıtlar silinsin mi?', reset: 'Kayıtları sıfırla', dayWord: '. gün'
+  }
+};
+const TN = {
+  ko: { seq: '수열 찾기', odd: '다른 것 찾기', cycle: '반복 패턴', grid: '칸 세기', puzzle: '합과 차 퍼즐', span: '숫자 기억', mix: '혼합 모의', weak: '약점 보완' },
+  tr: { seq: 'Sayı dizisi', odd: 'Farklı olanı bul', cycle: 'Tekrar eden örüntü', grid: 'Kare sayma', puzzle: 'Toplam-fark bulmacası', span: 'Sayı hafızası', mix: 'Karma deneme', weak: 'Zayıf alan tekrarı' }
+};
+const LV = { ko: '단계', tr: 'Seviye' };
+function tx(k) { return STR[S.lang][k]; }
+function tn(t) { return TN[S.lang][t]; }
+
+/* ================= 도우미 ================= */
+const rnd = n => Math.floor(Math.random() * n);
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function opts(ans, cands) {
+  const set = [ans];
+  for (const c of shuffle([...cands])) { if (set.length >= 4) break; if (!set.includes(c)) set.push(c); }
+  return shuffle(set);
+}
+
+/* ================= 문제 생성기 (레벨 1~3, 한/터 지원) ================= */
+const GEN = {
+  seq(lv) {
+    let seq, next, cands;
+    if (lv === 1) {
+      const a = 1 + rnd(15), d = 2 + rnd(6);
+      seq = [0,1,2,3,4].map(i => a + d * i); next = a + 5 * d;
+      cands = [next + d, next - d, next + 1, next - 1, next + 2];
+    } else if (lv === 2) {
+      const a = 1 + rnd(10), d1 = 1 + rnd(4), d2 = d1 + 2;
+      seq = [a]; [d1, d2, d1, d2].forEach(d => seq.push(seq[seq.length - 1] + d));
+      next = seq[4] + d1;
+      cands = [next + d2, next - d1, next + 1, next - 1, next + 2];
+    } else {
+      const a = 1 + rnd(3), m = 2 + rnd(2);
+      seq = [a]; for (let i = 0; i < 4; i++) seq.push(seq[seq.length - 1] * m);
+      next = seq[4] * m;
+      cands = [next + m, next - m, next + 1, next - 1, next / m + 1];
+    }
+    return { q: T2('규칙을 찾아 빈칸에 들어갈 수를 고르세요.', 'Kuralı bulun ve boşluğa gelecek sayıyı seçin.') + '\n' + seq.join(', ') + ', ?',
+      choices: opts(next, cands), ans: next,
+      exp: T2('앞뒤 수의 차이(또는 곱해지는 규칙)가 일정한지 확인하세요.', 'Ardışık sayılar arasındaki fark veya çarpan kuralını kontrol edin.') };
+  },
+  odd(lv) {
+    const k = lv === 1 ? 2 : lv === 2 ? 3 : [4, 5, 6][rnd(3)];
+    const ms = new Set();
+    while (ms.size < 3) ms.add(k * (2 + rnd(12)));
+    let x; do { x = 2 + rnd(40); } while (x % k === 0);
+    return { q: T2('나머지 세 수와 규칙이 다른 수를 고르세요.', 'Diğer üç sayıdan kuralı farklı olanı seçin.'),
+      choices: shuffle([...ms, x]), ans: x,
+      exp: T2('나머지 세 수는 모두 ' + k + '의 배수입니다.', 'Diğer üç sayının hepsi ' + k + " sayısının katıdır.") };
+  },
+  cycle(lv) {
+    const syms = ['★', '●', '▲', '■', '◆'];
+    const p = lv === 1 ? 2 : lv === 2 ? 3 : 4;
+    const pat = shuffle([...syms]).slice(0, p);
+    const L = lv === 1 ? p * 2 : p + 2;
+    const seq = []; for (let i = 0; i < L; i++) seq.push(pat[i % p]);
+    const ans = pat[L % p];
+    return { q: T2('같은 모양이 반복됩니다. 다음 칸에 들어갈 모양은?', 'Şekiller tekrar ediyor. Sıradaki kutuya hangisi gelir?') + '\n' + seq.join(' ') + '  ?',
+      choices: opts(ans, syms.filter(s => s !== ans)), ans,
+      exp: T2('반복되는 묶음은 ' + p + '칸입니다.', 'Tekrarlanan grup ' + p + ' kutudur.') };
+  },
+  grid(lv) {
+    const n = lv === 1 ? 3 : lv === 2 ? 4 : 5;
+    let c = 0; const rows = [];
+    for (let r = 0; r < n; r++) {
+      const row = [];
+      for (let k = 0; k < n; k++) { const f = Math.random() < 0.4; if (f) c++; row.push(f ? '■' : '□'); }
+      rows.push(row.join(' '));
+    }
+    if (c === 0) return GEN.grid(lv);
+    return { q: T2('■ 칸은 모두 몇 개인가요?', '■ kutusu kaç tane?') + '\n' + rows.join('\n'),
+      choices: opts(c, [c + 1, c - 1, c + 2, c + 3, c - 2].filter(x => x >= 0)), ans: c,
+      exp: T2('■ 칸을 한 줄씩 세어 확인하세요.', 'Satır satır sayarak kontrol edin.') };
+  },
+  puzzle(lv) {
+    const mx = lv === 1 ? 10 : lv === 2 ? 20 : 40;
+    const B = 1 + rnd(mx), D = 1 + rnd(mx), A = B + D, sum = A + B;
+    return { q: T2('두 수가 있습니다.\n합은 ' + sum + ', 차는 ' + D + '입니다.\n큰 수는 무엇인가요?',
+                   'İki sayı var.\nToplamları ' + sum + ', farkları ' + D + '.\nBüyük sayı kaçtır?'),
+      choices: opts(A, [A + 1, A - 1, B, A + 2, A - 2, sum - A]), ans: A,
+      exp: T2('큰 수 = (합 + 차) ÷ 2 = ' + A, 'Büyük sayı = (toplam + fark) ÷ 2 = ' + A) };
+  }
+};
+
+function weakest() {
+  const agg = {};
+  S.log.forEach(e => { if (e.t === 'span') return; const a = agg[e.t] || (agg[e.t] = { c: 0, n: 0 }); a.n++; if (e.ok) a.c++; });
+  let best = null, bp = 2;
+  for (const t in agg) { const p = agg[t].c / agg[t].n; if (p < bp) { bp = p; best = t; } }
+  return best || 'seq';
+}
+function makeQ() {
+  let t = sess.type;
+  if (t === 'mix') t = ['seq', 'odd', 'cycle', 'grid', 'puzzle'][rnd(5)];
+  if (t === 'weak') t = weakest();
+  return { type: t, ...GEN[t](sess.lv) };
+}
+
+/* ================= 연습 세션 ================= */
+let view = 'plan', sess = null, pickLv = 1;
+
+function startSession(t, lv) {
+  const n = t === 'span' ? 5 : t === 'mix' ? 12 : 10;
+  sess = { type: t, lv: +lv, n, i: 0, c: 0, t0: Date.now(), answered: false, len: 3, done: false };
+  view = 'practice';
+  if (t === 'span') spanTrial(); else sess.cur = makeQ();
+  render();
+}
+function startFromPlan(tok) { const [ty, lv] = tok.split(':'); startSession(ty, lv); }
+
+function logOne(t, ok) {
+  S.log.push({ d: today(), t, lv: sess.lv, ok });
+  S.log = S.log.slice(-3000);
+  save();
+}
+function answer(i) {
+  if (!sess || sess.answered) return;
+  sess.answered = true;
+  const q = sess.cur, ok = q.choices[i] === q.ans;
+  if (ok) sess.c++;
+  logOne(q.type, ok);
+  document.querySelectorAll('#ch .opt').forEach((b, j) => {
+    if (q.choices[j] === q.ans) b.classList.add('ok');
+    else if (j === i) b.classList.add('bad');
+  });
+  document.getElementById('fb').innerHTML =
+    '<p><b>' + (ok ? tx('correct') : tx('wrong')) + '</b> ' + tx('answerLabel') + ': ' + q.ans + '<br>' + q.exp + '</p>' +
+    '<button class="btn" onclick="nextQ()">' + (sess.i + 1 < sess.n ? tx('next') : tx('seeResult')) + '</button>';
+}
+function nextQ() {
+  clearTimeout(sess.timer);
+  sess.i++;
+  if (sess.i >= sess.n) { finish(); return; }
+  sess.answered = false;
+  if (sess.type === 'span') spanTrial(); else sess.cur = makeQ();
+  render();
+}
+function finish() {
+  clearTimeout(sess.timer);
+  sess.done = true;
+  sess.secs = Math.round((Date.now() - sess.t0) / 1000);
+  render();
+}
+
+/* 숫자 기억 */
+function spanTrial() {
+  const seq = [...Array(sess.len)].map(() => rnd(10));
+  const back = sess.lv >= 2 && Math.random() < 0.5;
+  sess.cur = { type: 'span', seq, back, ans: (back ? [...seq].reverse() : seq).join('') };
+  sess.input = ''; sess.answered = false; sess.showing = true; sess.showStep = 0; sess.disp = null;
+  showStep();
+}
+function showStep() {
+  if (!sess || sess.type !== 'span') return;
+  if (sess.showStep < sess.cur.seq.length) {
+    sess.disp = sess.cur.seq[sess.showStep++]; render();
+    sess.timer = setTimeout(showStep, 900);
+  } else {
+    sess.disp = null; sess.showing = false; render();
+  }
+}
+function spanKey(d) {
+  if (sess.answered || sess.showing) return;
+  if (d === 'del') sess.input = sess.input.slice(0, -1);
+  else if (sess.input.length < sess.cur.seq.length) sess.input += d;
+  render();
+}
+function spanSubmit() {
+  if (sess.answered || sess.showing) return;
+  sess.answered = true;
+  const ok = sess.input === sess.cur.ans;
+  if (ok) { sess.c++; sess.len++; }
+  logOne('span', ok);
+  document.getElementById('fb').innerHTML =
+    '<p><b>' + (ok ? tx('correct') : tx('wrong')) + '</b> ' + tx('answerLabel') + ': ' + sess.cur.ans + '</p>' +
+    '<button class="btn" onclick="nextQ()">' + (sess.i + 1 < sess.n ? tx('next') : tx('seeResult')) + '</button>';
+}
+
+/* ================= 계획 데이터 ================= */
+const PLAN = [
+  { t: { ko: '1주차 · 진단과 기초', tr: '1. Hafta · Tanı ve temel' }, d: ['seq:1','odd:1','cycle:1','grid:1','puzzle:1','span:1','mix:1'] },
+  { t: { ko: '2주차 · 수열·퍼즐 강화', tr: '2. Hafta · Dizi ve bulmaca' }, d: ['seq:2','puzzle:2','odd:2','span:2','seq:2','puzzle:2','weak:2'] },
+  { t: { ko: '3주차 · 패턴·추론', tr: '3. Hafta · Örüntü ve akıl yürütme' }, d: ['cycle:2','grid:2','seq:3','odd:2','cycle:3','span:2','mix:2'] },
+  { t: { ko: '4주차 · 난도 상승과 모의', tr: '4. Hafta · Zorluk artışı ve deneme' }, d: ['puzzle:3','odd:3','grid:3','seq:3','span:3','cycle:3','mix:3'] }
+];
+function tokLabel(tok) { const [ty, lv] = tok.split(':'); return tn(ty) + ' ' + lv + ' ' + LV[S.lang]; }
+
+/* ================= 화면 ================= */
+function renderPlan() {
+  const days = Math.ceil((new Date(2027, 3, 12) - new Date()) / 86400000);
+  let h = '<div class="card"><b>' + tx('calTitle') + '</b><p>' + tx('calBody') + '</p>' +
+    '<p><b>' + (days > 0 ? tx('countdown') + days : tx('dday')) + '</b></p></div>';
+  h += '<div class="card warn">' + tx('planCaution') + '</div>';
+  h += '<div class="card"><p>' + tx('planIntro') + '</p></div>';
+  PLAN.forEach((wk, w) => {
+    h += '<div class="card"><b>' + wk.t[S.lang] + '</b>';
+    wk.d.forEach((tok, d) => {
+      const key = w + '-' + d;
+      h += '<label class="chk"><input type="checkbox" ' + (S.done[key] ? 'checked' : '') +
+        ' onchange="S.done[\'' + key + '\']=this.checked;save()">' +
+        '<span>' + (d + 1) + tx('dayWord') + ' · ' + tokLabel(tok) + '</span>' +
+        '<button class="btn alt" onclick="startFromPlan(\'' + tok + '\')">' + tx('start') + '</button></label>';
+    });
+    h += '</div>';
+  });
+  return h;
+}
+
+function renderPractice() {
+  if (sess && sess.done) {
+    return '<div class="card"><b>' + tx('result') + '</b><div class="q">' + sess.c + ' / ' + sess.i + ' ' + tx('correctOf') + '</div>' +
+      '<p>' + tx('time') + ': ' + Math.floor(sess.secs / 60) + ' ' + tx('min') + ' ' + (sess.secs % 60) + ' ' + tx('sec') + '</p>' +
+      '<button class="btn" onclick="sess=null;render()">' + tx('listBtn') + '</button>' +
+      '<button class="btn alt" onclick="sess=null;view=\'log\';render()">' + tx('logBtn') + '</button></div>';
+  }
+  if (sess && sess.type === 'span') return spanHTML();
+  if (sess) {
+    const q = sess.cur;
+    return '<div class="card"><small>' + tn(q.type) + ' · ' + sess.lv + ' ' + LV[S.lang] + ' · ' + (sess.i + 1) + ' / ' + sess.n + '</small>' +
+      '<div class="q">' + q.q + '</div><div id="ch">' +
+      q.choices.map((c, i) => '<button class="opt" onclick="answer(' + i + ')">' + c + '</button>').join('') +
+      '</div><div id="fb"></div>' +
+      '<button class="btn alt" onclick="finish()">' + tx('finishBtn') + '</button></div>';
+  }
+  let h = '<div class="card"><b>' + tx('pickLevel') + '</b><div>' +
+    [1, 2, 3].map(l => '<button class="btn ' + (pickLv === l ? '' : 'alt') + '" onclick="pickLv=' + l + ';render()">' + l + ' ' + LV[S.lang] + '</button>').join('') +
+    '</div></div><div class="card"><b>' + tx('pickType') + '</b>';
+  Object.keys(TN[S.lang]).forEach(t => {
+    h += '<button class="opt" onclick="startSession(\'' + t + '\',pickLv)">' + tn(t) + '</button>';
+  });
+  return h + '</div>';
+}
+
+function spanHTML() {
+  const c = sess.cur;
+  const head = '<div class="card"><small>' + tn('span') + ' · ' + (c.back ? tx('orderBack') : tx('orderFwd')) + ' · ' +
+    (sess.i + 1) + ' / ' + sess.n + ' · ' + sess.len + ' ' + tx('digits') + '</small>';
+  if (sess.showing) {
+    return head + '<p>' + tx('spanMemo') + '</p><div class="big">' + (sess.disp ?? '…') + '</div></div>';
+  }
+  const keys = [1,2,3,4,5,6,7,8,9,0].map(d => '<button class="btn alt" style="width:30%" onclick="spanKey(\'' + d + '\')">' + d + '</button>').join('');
+  return head + '<p>' + (c.back ? tx('spanBack') : tx('spanFwd')) + '</p>' +
+    '<div class="big">' + (sess.input.split('').join(' ') || ' ') + '</div>' + keys +
+    '<br><button class="btn alt" onclick="spanKey(\'del\')">' + tx('del') + '</button>' +
+    '<button class="btn" onclick="spanSubmit()">' + tx('ok') + '</button><div id="fb"></div></div>';
+}
+
+function renderLog() {
+  const rows = ['seq','odd','cycle','grid','puzzle','span'].map(t => {
+    const L = S.log.filter(e => e.t === t), n = L.length, c = L.filter(e => e.ok).length;
+    const p = n ? Math.round(c / n * 100) : 0;
+    return '<div style="margin:12px 0"><b>' + tn(t) + '</b> ' + (n ? c + ' / ' + n + ' (%' + p + ')' : tx('none')) +
+      '<div class="bar"><i style="width:' + p + '%"></i></div></div>';
+  }).join('');
+  const recent = S.log.slice(-10).reverse().map(e => e.d + ' · ' + tn(e.t) + ' · ' + e.lv + ' ' + LV[S.lang] + ' · ' + (e.ok ? 'O' : 'X')).join('<br>');
+  return '<div class="card"><b>' + tx('logType') + '</b>' + rows + '</div>' +
+    '<div class="card"><b>' + tx('recent') + '</b><p>' + (recent || tx('empty')) + '</p></div>' +
+    '<button class="btn alt" onclick="if(confirm(\'' + tx('resetQ') + '\')){S.log=[];S.done={};save();render()}">' + tx('reset') + '</button>';
+}
+
+function applyStatic() {
+  document.documentElement.lang = S.lang;
+  document.title = tx('title');
+  document.getElementById('ttl').textContent = tx('title');
+  document.getElementById('langBtn').textContent = tx('langBtn');
+  const tabs = { plan: tx('tabPlan'), practice: tx('tabPractice'), log: tx('tabLog') };
+  document.querySelectorAll('nav button').forEach(b => { b.textContent = tabs[b.dataset.tab]; });
+}
+function toggleLang() { S.lang = S.lang === 'ko' ? 'tr' : 'ko'; save(); render(); }
+
+function render() {
+  applyStatic();
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === view));
+  const app = document.getElementById('app');
+  app.innerHTML = view === 'plan' ? renderPlan() : view === 'practice' ? renderPractice() : renderLog();
+}
+
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => { view = b.dataset.tab; render(); });
+render();
+</script>
+</body>
+</html>
