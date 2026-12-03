@@ -131,6 +131,21 @@ const WORLDS = [
 const STAGES = [];
 WORLDS.forEach(w => { [1, 2, 3].forEach(lv => STAGES.push({ type: w.t, lv, em: w.em, name: w.n, id: w.t + '-' + lv })); });
 
+const CONCEPT = {
+  seq: { ko: ['수열 숲', '숫자들이 일정한 규칙으로 움직여요. 앞 수와 뒤 수의 차이가 같은지, 또는 곱하는 규칙인지 찾아보세요.'],
+         tr: ['Sayı ormanı', 'Sayılar bir kuralla ilerler. Ardışık sayılar arasındaki fark sabit mi, yoksa bir çarpan mı var? Bakın.'] },
+  odd: { ko: ['다른 것 섬', '세 수는 같은 규칙을 가져요. 예를 들어 모두 3의 배수일 수 있어요. 규칙에 맞지 않는 수 하나를 찾으세요.'],
+         tr: ['Farklı ada', 'Üç sayı aynı kurala uyar; ör. üçü de 3’ün katı olabilir. Kurala uymayan sayıyı bulun.'] },
+  cycle: { ko: ['반복 성', '모양이 같은 묶음으로 되풀이돼요. 묶음의 길이를 먼저 세면 다음 모양을 알 수 있어요.'],
+         tr: ['Tekrar kalesi', 'Şekiller aynı grupla tekrar eder. Önce grubun uzunluğunu sayın; sonra sıradaki şekli bulun.'] },
+  grid: { ko: ['칸 마을', '칸을 한 줄씩 나눠서 세면 빠르고 정확해요. 줄마다 센 다음 모두 더하세요.'],
+         tr: ['Kare köyü', 'Kareleri satır satır sayarsanız hızlı ve doğru olur. Her satırı sayın, sonra toplayın.'] },
+  puzzle: { ko: ['퍼즐 산', '합은 두 수를 더한 값, 차는 큰 수에서 작은 수를 뺀 값이에요. 큰 수 = (합 + 차) ÷ 2.'],
+         tr: ['Bulmaca dağı', 'Toplam, iki sayının toplamıdır; fark ise büyük sayıdan küçük sayının çıkarılmasıdır. Büyük sayı = (toplam + fark) ÷ 2.'] },
+  span: { ko: ['기억 상자', '숫자를 천천히 떠올리며 외워 보세요. 2단계부터는 거꾸로 입력해요.'],
+         tr: ['Hafıza kutusu', 'Sayıları yavaşça aklınızda tutun. 2. seviyeden itibaren bazı sorular ters sırayla girilir.'] }
+};
+let pendingIdx = null;
 function tx(k) { return STR[S.lang][k]; }
 function tn(t) { return TN[S.lang][t]; }
 
@@ -233,7 +248,25 @@ function starStr(n) { return '★'.repeat(n) + '☆'.repeat(3 - n); }
 
 function playStage(i) {
   const st = STAGES[i];
+  if (st.lv === 1 && !(S.seen && S.seen[st.type])) {
+    pendingIdx = i; view = 'concept'; render(); return;
+  }
   startSession(st.type, st.lv, i);
+}
+function seeConcept() {
+  S.seen = S.seen || {};
+  S.seen[STAGES[pendingIdx].type] = true;
+  save();
+  playStage(pendingIdx);
+}
+function renderConcept() {
+  const st = STAGES[pendingIdx];
+  const c = CONCEPT[st.type][S.lang];
+  return '<div class="card" style="text-align:center"><div class="mascot">' + st.em + '</div>' +
+    '<b style="font-size:20px">' + c[0] + '</b>' +
+    '<p style="font-size:18px;line-height:1.6;text-align:left">' + c[1] + '</p>' +
+    '<button class="btn" onclick="seeConcept()">' + tx('start') + '</button>' +
+    '<button class="btn alt" onclick="view=\'map\';render()">' + tx('toMap') + '</button></div>';
 }
 function startSession(t, lv, stageIdx) {
   const isStage = stageIdx !== undefined;
@@ -352,7 +385,9 @@ function renderPlan() {
   let h = '<div class="card"><b>' + tx('calTitle') + '</b><p>' + tx('calBody') + '</p>' +
     '<p><b>' + (days > 0 ? tx('countdown') + days : tx('dday')) + '</b></p></div>';
   h += '<div class="card"><p>' + tx('planCaution') + '</p></div>';
-  h += '<div class="card"><p>' + tx('planIntro') + '</p></div>';
+  h += '<div class="card"><p>' + tx('planIntro') + '</p>' +
+    '<p><small>' + T2('책 구성 연결: 도형 능력 → 반복 패턴·칸 세기 / 문제집 → 모든 지역 / 5회 모의고사 → 주차 마지막 날 혼합 모의',
+      'Kitap bağlantısı: Şekil yeteneği → Tekrar eden örüntü ve Kare sayma / Soru bankası → tüm bölgeler / 5 deneme → haftanın son günü karma deneme') + '</small></p></div>';
   PLAN.forEach((wk, w) => {
     h += '<div class="card"><b>' + wk.t[S.lang] + '</b>';
     wk.d.forEach((tok, d) => {
@@ -449,7 +484,7 @@ function render() {
   applyStatic();
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === view || (view === 'practice' && b.dataset.tab === 'map')));
   const app = document.getElementById('app');
-  app.innerHTML = view === 'map' ? renderMap() : view === 'practice' ? renderPractice() : view === 'plan' ? renderPlan() : renderLog();
+  app.innerHTML = view === 'map' ? renderMap() : view === 'practice' ? renderPractice() : view === 'concept' ? renderConcept() : view === 'plan' ? renderPlan() : renderLog();
 }
 
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => { sess = view === 'practice' ? null : sess; view = b.dataset.tab; render(); });
