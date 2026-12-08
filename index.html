@@ -38,6 +38,28 @@ main{padding:16px;max-width:720px;margin:0 auto 40px}
 .bar{height:12px;background:#e9ecff;border-radius:6px;overflow:hidden;margin-top:6px}
 .bar i{display:block;height:100%;background:#4c6ef5}
 small{color:#667}
+body{background:linear-gradient(160deg,#ffe3f1 0%,#e3f0ff 45%,#e6ffec 100%);background-attachment:fixed}
+header{background:linear-gradient(90deg,#ff6b6b,#fcc419,#51cf66,#339af0,#cc5de8);background-size:300% 100%;animation:shine 8s linear infinite;text-shadow:0 1px 2px #0003}
+@keyframes shine{0%{background-position:0% 50%}100%{background-position:300% 50%}}
+nav{background:linear-gradient(90deg,#fff,#fff8e7)}
+nav button.on{background:linear-gradient(#fff,#fff3bf);border-color:#ff8787}
+.card{border:2px solid #fff;background:rgba(255,255,255,.92)}
+.btn{background:linear-gradient(135deg,#ff8787,#f783ac);box-shadow:0 3px 0 #d6336c55}
+.btn.alt{background:linear-gradient(135deg,#d0ebff,#e5dbff);color:#333;box-shadow:0 3px 0 #9775fa55}
+.btn:active{transform:translateY(2px);box-shadow:none}
+.mascot{display:inline-block;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-10px) rotate(4deg)}}
+.node{position:relative;overflow:hidden;color:#222;border:3px solid #fff;transition:transform .15s}
+.node:not(:disabled):hover{transform:scale(1.04)}
+.node .em{animation:pop 2.4s ease-in-out infinite}
+@keyframes pop{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+.node:disabled{background:#e9ecef!important;filter:grayscale(.6)}
+.praise{background:linear-gradient(90deg,#d3f9d8,#fff3bf);animation:wiggle .6s ease}
+@keyframes wiggle{0%{transform:scale(.9)}60%{transform:scale(1.05)}100%{transform:scale(1)}}
+.confetti{position:relative;height:0}
+.confetti span{position:absolute;top:-180px;font-size:26px;animation:fall 2.4s linear forwards}
+@keyframes fall{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(520px) rotate(540deg);opacity:.2}}
+.toggle{font-size:16px;padding:10px 14px}
 </style>
 </head>
 <body>
@@ -163,6 +185,7 @@ const STR = {
     logType: '유형별 정답률', none: '기록 없음', recent: '최근 기록', empty: '아직 없습니다.',
     resetQ: '기록을 모두 지울까요?', reset: '기록 초기화', correctOf: '정답', min: '분', sec: '초', time: '소요 시간',
     pwPrompt: '부모용 비밀번호 4자리를 입력하세요', pwBad: '비밀번호가 맞지 않아요.', pwOpen: '열기', pwLock: '잠그기',
+    openAllOn: '🔓 전체 열기 (지금 켜짐)', openAllOff: '🔒 순서대로 열기 (지금 켜짐)', openAllBtnOn: '🔓 전체 열기', openAllBtnOff: '🔒 순서대로 열기', mapHint: '원하는 방식을 고르세요. 전체 열기를 누르면 모든 놀이를 바로 할 수 있어요.',
     syncTitle: '자동 동기화', syncKey: '가족 키 (이 키로 어느 기기에서든 이어서 하기)', syncConnect: '이 키로 연결', syncPaste: '다른 기기의 가족 키를 입력하세요', syncOk: '동기화됨', syncBusy: '저장 중…', syncFail: '오프라인 — 연결되면 자동으로 저장돼요', syncSaved: '마지막 저장',
     saveTitle: '진행 저장 코드', makeLink: '링크 만들기', makeCode: '코드 만들기', loadCode: '불러오기', pasteHint: '코드를 여기에 붙여넣으세요', loadOk: '진행 상황을 불러왔어요!', loadBad: '코드가 올바르지 않아요.'
   },
@@ -182,6 +205,7 @@ const STR = {
     logType: 'Türe göre doğruluk', none: 'Kayıt yok', recent: 'Son kayıtlar', empty: 'Henüz yok.',
     resetQ: 'Tüm kayıtlar silinsin mi?', reset: 'Kayıtları sıfırla', correctOf: 'doğru', min: 'dk', sec: 'sn', time: 'Süre',
     pwPrompt: 'Ebeveyn şifresini girin (4 hane)', pwBad: 'Şifre yanlış.', pwOpen: 'Aç', pwLock: 'Kilitle',
+    openAllOn: '🔓 Tüm bölümler açık', openAllOff: '🔒 Sırayla açılıyor', openAllBtnOn: '🔓 Tümünü aç', openAllBtnOff: '🔒 Sırayla aç', mapHint: 'Bir yol seçin. Tümünü aç ile tüm oyunlara hemen girebilirsiniz.',
     syncTitle: 'Otomatik eşitleme', syncKey: 'Aile anahtarı (bu anahtarla her cihazda devam edin)', syncConnect: 'Bu anahtarla bağla', syncPaste: 'Diğer cihazdaki aile anahtarını girin', syncOk: 'Eşitlendi', syncBusy: 'Kaydediliyor…', syncFail: 'Çevrimdışı — bağlanınca otomatik kaydedilir', syncSaved: 'Son kayıt',
     saveTitle: 'İlerleme kodu', makeLink: 'Bağlantı oluştur', makeCode: 'Kod oluştur', loadCode: 'Yükle', pasteHint: 'Kodu buraya yapıştırın', loadOk: 'İlerleme yüklendi!', loadBad: 'Kod geçerli değil.'
   }
@@ -192,16 +216,16 @@ const TN = {
 };
 const LV = { ko: '단계', tr: 'Seviye' };
 const WORLDS = [
-  { t: 'seq', em: '🌲', n: { ko: '수열 숲', tr: 'Sayı ormanı' } },
-  { t: 'odd', em: '🏝️', n: { ko: '다른 것 섬', tr: 'Farklı ada' } },
-  { t: 'cycle', em: '🌈', n: { ko: '반복 성', tr: 'Tekrar kalesi' } },
-  { t: 'grid', em: '🏘️', n: { ko: '칸 마을', tr: 'Kare köyü' } },
-  { t: 'puzzle', em: '⛰️', n: { ko: '퍼즐 산', tr: 'Bulmaca dağı' } },
-  { t: 'span', em: '📦', n: { ko: '기억 상자', tr: 'Hafıza kutusu' } }
+  { t: 'seq', c: '#51cf66', em: '🌲', n: { ko: '수열 숲', tr: 'Sayı ormanı' } },
+  { t: 'odd', c: '#339af0', em: '🏝️', n: { ko: '다른 것 섬', tr: 'Farklı ada' } },
+  { t: 'cycle', c: '#cc5de8', em: '🌈', n: { ko: '반복 성', tr: 'Tekrar kalesi' } },
+  { t: 'grid', c: '#ff922b', em: '🏘️', n: { ko: '칸 마을', tr: 'Kare köyü' } },
+  { t: 'puzzle', c: '#f06595', em: '⛰️', n: { ko: '퍼즐 산', tr: 'Bulmaca dağı' } },
+  { t: 'span', c: '#20c997', em: '📦', n: { ko: '기억 상자', tr: 'Hafıza kutusu' } }
 ];
 // 스테이지 순서: 세계 6개 × 단계 3개 = 18개
 const STAGES = [];
-WORLDS.forEach(w => { [1, 2, 3].forEach(lv => STAGES.push({ type: w.t, lv, em: w.em, name: w.n, id: w.t + '-' + lv })); });
+WORLDS.forEach(w => { [1, 2, 3].forEach(lv => STAGES.push({ type: w.t, lv, em: w.em, c: w.c, name: w.n, id: w.t + '-' + lv })); });
 
 const CONCEPT = {
   seq: { ko: ['수열 숲', '숫자들이 일정한 규칙으로 움직여요. 앞 수와 뒤 수의 차이가 같은지, 또는 곱하는 규칙인지 찾아보세요.'],
@@ -315,7 +339,8 @@ let view = 'map', sess = null, logOK = false;
 const PARENT_PW = '0691';
 
 function stageStars(id) { return S.stars[id] || 0; }
-function stageUnlocked(i) { return i === 0 || stageStars(STAGES[i - 1].id) >= 1; }
+function stageUnlocked(i) { return !!S.openAll || i === 0 || stageStars(STAGES[i - 1].id) >= 1; }
+function toggleOpenAll() { S.openAll = !S.openAll; save(); render(); }
 function starStr(n) { return '★'.repeat(n) + '☆'.repeat(3 - n); }
 
 function playStage(i) {
@@ -334,7 +359,7 @@ function seeConcept() {
 function renderConcept() {
   const st = STAGES[pendingIdx];
   const c = CONCEPT[st.type][S.lang];
-  return '<div class="card" style="text-align:center"><div class="mascot">' + st.em + '</div>' +
+  return '<div class="card" style="text-align:center;border-top:8px solid ' + st.c + '"><div class="mascot">' + st.em + '</div>' +
     '<b style="font-size:20px">' + c[0] + '</b>' +
     '<p style="font-size:18px;line-height:1.6;text-align:left">' + c[1] + '</p>' +
     '<button class="btn" onclick="seeConcept()">' + tx('start') + '</button>' +
@@ -441,10 +466,13 @@ function renderMap() {
   const total = STAGES.reduce((s, st) => s + stageStars(st.id), 0);
   let h = '<div class="card" style="text-align:center"><div class="mascot">🐣</div><b>' + tx('mascotLine') + '</b>' +
     '<p>' + tx('starsTotal') + ': ★ ' + total + ' / ' + (STAGES.length * 3) + '</p></div>';
+  h += '<div class="card" style="text-align:center"><p><small>' + tx('mapHint') + '</small></p>' +
+    '<button class="btn alt" onclick="toggleOpenAll()">' + (S.openAll ? tx('openAllBtnOn') : tx('openAllBtnOff')) + '</button></div>';
   h += '<div class="map">';
   STAGES.forEach((st, i) => {
     const open = stageUnlocked(i), s = stageStars(st.id);
-    h += '<button class="node" ' + (open ? '' : 'disabled') + ' onclick="playStage(' + i + ')">' +
+    const bg = open ? 'background:linear-gradient(135deg,#fff,' + st.c + '33);border-left:8px solid ' + st.c + ';' : '';
+    h += '<button class="node" style="' + bg + '" ' + (open ? '' : 'disabled') + ' onclick="playStage(' + i + ')">' +
       '<span class="em">' + (open ? st.em : '🔒') + '</span>' +
       st.name[S.lang] + ' ' + st.lv + ' ' + LV[S.lang] +
       '<span class="st">' + (open ? starStr(s) : '🔒') + '</span></button>';
@@ -480,6 +508,7 @@ function renderPractice() {
     let h = '<div class="card" style="text-align:center"><div class="mascot">' + (sess.c >= 3 ? '🥳' : '💪') + '</div>' +
       '<b>' + tx('stageClear') + '</b><div class="q">' + sess.c + ' / ' + sess.i + ' ' + tx('correctOf') + '</div>';
     if (idx !== null) h += '<div class="stars">' + starStr(sess.stars) + '</div>';
+    if (sess.c >= 4) h += '<div class="confetti">' + ['🎉','⭐','🌟','🎊','🥳','✨','🎈','💖'].map((e, k) => '<span style="left:' + (5 + k * 12) + '%;animation-delay:' + (k * 0.15) + 's">' + e + '</span>').join('') + '</div>';
     h += '<div class="' + (sess.c >= 3 ? 'praise' : 'encourage') + '">' + (sess.c >= 3 ? praise() : encourage()) + '</div>';
     h += '<p>' + tx('time') + ': ' + Math.floor(sess.secs / 60) + ' ' + tx('min') + ' ' + (sess.secs % 60) + ' ' + tx('sec') + '</p>';
     const again = idx !== null ? 'playStage(' + idx + ')' : 'startSession(\'' + sess.type + '\',' + sess.lv + ')';
