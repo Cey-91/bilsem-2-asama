@@ -59,7 +59,75 @@ S.done = S.done || {};
 S.log = S.log || [];
 S.stars = S.stars || {};
 S.lang = S.lang || 'ko';
-function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+const SB_URL = 'https://taijjydnzxitclpvdjtr.supabase.co';
+const SB_KEY = 'sb_publishable_Zv77uGTjiXVbKPQJ4ZtfJA_fds3f7UB';
+let syncState = 'idle', pushTimer = null;
+function localSave() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function save() { localSave(); schedulePush(); }
+function progressData() {
+  return { v: 1, done: S.done, stars: S.stars, seen: S.seen || {}, lang: S.lang, log: S.log.slice(-300) };
+}
+async function rpc(name, body) {
+  const r = await fetch(SB_URL + '/rest/v1/rpc/' + name, {
+    method: 'POST',
+    headers: { apikey: SB_KEY, 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return r.json();
+}
+function newSyncId() {
+  const chars = 'abcdefghijkmnpqrstuvwxyz23456789';
+  const b = crypto.getRandomValues(new Uint8Array(16));
+  let s = '';
+  for (let i = 0; i < 16; i++) { s += chars[b[i] % chars.length]; if (i % 4 === 3 && i < 15) s += '-'; }
+  return s;
+}
+function schedulePush() {
+  if (!S.syncId) return;
+  clearTimeout(pushTimer);
+  pushTimer = setTimeout(pushNow, 1500);
+}
+async function pushNow() {
+  if (!S.syncId) return;
+  syncState = 'busy'; refreshSync();
+  try {
+    const ts = await rpc('put_progress', { p_id: S.syncId, p_data: progressData() });
+    S.remoteTs = Date.parse(ts) || Date.now();
+    syncState = 'ok';
+  } catch (e) { syncState = 'fail'; }
+  localSave(); refreshSync();
+}
+async function pullNow() {
+  if (!S.syncId) return;
+  try {
+    const rows = await rpc('get_progress', { p_id: S.syncId });
+    if (rows && rows.length) {
+      const ts = Date.parse(rows[0].updated_at);
+      if (ts > (S.remoteTs || 0)) {
+        applyProgress(rows[0].data);
+        S.remoteTs = ts;
+      }
+    } else {
+      await pushNow();
+      return;
+    }
+    syncState = 'ok';
+  } catch (e) { syncState = 'fail'; }
+  localSave(); refreshSync();
+}
+function refreshSync() {
+  const box = document.getElementById('syncmsg');
+  if (!box) return;
+  const txt = syncState === 'busy' ? tx('syncBusy') : syncState === 'ok' ? tx('syncOk') : syncState === 'fail' ? tx('syncFail') : '';
+  box.innerHTML = '<p><small>' + txt + '</small></p>';
+}
+function connectKey() {
+  const v = (document.getElementById('synckey') || {}).value || '';
+  if (!/^[a-z0-9-]{12,64}$/i.test(v.trim())) { syncState = 'fail'; refreshSync(); return; }
+  S.syncId = v.trim(); S.remoteTs = 0; localSave();
+  pullNow().then(() => render());
+}
 function today() { return new Date().toLocaleDateString(S.lang === 'tr' ? 'tr-TR' : 'ko-KR'); }
 function isTR() { return S.lang === 'tr'; }
 function T2(ko, tr) { return isTR() ? tr : ko; }
@@ -95,6 +163,7 @@ const STR = {
     logType: '유형별 정답률', none: '기록 없음', recent: '최근 기록', empty: '아직 없습니다.',
     resetQ: '기록을 모두 지울까요?', reset: '기록 초기화', correctOf: '정답', min: '분', sec: '초', time: '소요 시간',
     pwPrompt: '부모용 비밀번호 4자리를 입력하세요', pwBad: '비밀번호가 맞지 않아요.', pwOpen: '열기', pwLock: '잠그기',
+    syncTitle: '자동 동기화', syncKey: '가족 키 (이 키로 어느 기기에서든 이어서 하기)', syncConnect: '이 키로 연결', syncPaste: '다른 기기의 가족 키를 입력하세요', syncOk: '동기화됨', syncBusy: '저장 중…', syncFail: '오프라인 — 연결되면 자동으로 저장돼요', syncSaved: '마지막 저장',
     saveTitle: '진행 저장 코드', makeLink: '링크 만들기', makeCode: '코드 만들기', loadCode: '불러오기', pasteHint: '코드를 여기에 붙여넣으세요', loadOk: '진행 상황을 불러왔어요!', loadBad: '코드가 올바르지 않아요.'
   },
   tr: {
@@ -113,6 +182,7 @@ const STR = {
     logType: 'Türe göre doğruluk', none: 'Kayıt yok', recent: 'Son kayıtlar', empty: 'Henüz yok.',
     resetQ: 'Tüm kayıtlar silinsin mi?', reset: 'Kayıtları sıfırla', correctOf: 'doğru', min: 'dk', sec: 'sn', time: 'Süre',
     pwPrompt: 'Ebeveyn şifresini girin (4 hane)', pwBad: 'Şifre yanlış.', pwOpen: 'Aç', pwLock: 'Kilitle',
+    syncTitle: 'Otomatik eşitleme', syncKey: 'Aile anahtarı (bu anahtarla her cihazda devam edin)', syncConnect: 'Bu anahtarla bağla', syncPaste: 'Diğer cihazdaki aile anahtarını girin', syncOk: 'Eşitlendi', syncBusy: 'Kaydediliyor…', syncFail: 'Çevrimdışı — bağlanınca otomatik kaydedilir', syncSaved: 'Son kayıt',
     saveTitle: 'İlerleme kodu', makeLink: 'Bağlantı oluştur', makeCode: 'Kod oluştur', loadCode: 'Yükle', pasteHint: 'Kodu buraya yapıştırın', loadOk: 'İlerleme yüklendi!', loadBad: 'Kod geçerli değil.'
   }
 };
@@ -459,7 +529,12 @@ function renderLog() {
       '<div class="bar"><i style="width:' + p + '%"></i></div></div>';
   }).join('');
   const recent = S.log.slice(-10).reverse().map(e => e.d + ' · ' + tn(e.t) + ' · ' + e.lv + ' ' + LV[S.lang] + ' · ' + (e.ok ? 'O' : 'X')).join('<br>');
-  return '<div class="card"><b>' + tx('saveTitle') + '</b><p>' +
+  return '<div class="card"><b>' + tx('syncTitle') + '</b>' +
+    '<p><small>' + tx('syncKey') + '</small><br><b style="font-size:20px;letter-spacing:1px">' + (S.syncId || '-') + '</b></p>' +
+    '<div id="syncmsg"></div>' +
+    '<input id="synckey" placeholder="' + tx('syncPaste') + '" style="font-size:16px;padding:8px;width:65%;border-radius:10px;border:1px solid #ccd">' +
+    ' <button class="btn alt" onclick="connectKey()">' + tx('syncConnect') + '</button></div>' +
+    '<div class="card"><b>' + tx('saveTitle') + '</b><p>' +
     '<button class="btn alt" onclick="makeCode()">' + tx('makeCode') + '</button> ' +
     '<button class="btn alt" onclick="makeLink()">' + tx('makeLink') + '</button></p>' +
     '<textarea id="codebox" rows="3" style="width:100%;font-size:14px" placeholder="' + tx('pasteHint') + '"></textarea>' +
@@ -487,7 +562,7 @@ function makeCode() {
 function applyProgress(d) {
   S.done = d.done || {}; S.stars = d.stars || {}; S.seen = d.seen || {};
   S.log = Array.isArray(d.log) ? d.log : []; S.lang = d.lang || S.lang;
-  save();
+  localSave();
 }
 function loadCode() {
   const box = document.getElementById('codebox');
@@ -540,7 +615,9 @@ function render() {
 
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => { sess = view === 'practice' ? null : sess; view = b.dataset.tab; render(); });
 loadFromHash();
+if (!S.syncId) { S.syncId = newSyncId(); localSave(); schedulePush(); }
 render();
+pullNow().then(() => render());
 </script>
 </body>
 </html>
