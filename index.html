@@ -60,11 +60,19 @@ nav button.on{background:linear-gradient(#fff,#fff3bf);border-color:#ff8787}
 .confetti span{position:absolute;top:-180px;font-size:26px;animation:fall 2.4s linear forwards}
 @keyframes fall{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(520px) rotate(540deg);opacity:.2}}
 .toggle{font-size:16px;padding:10px 14px}
+.hero{background:linear-gradient(135deg,#74c0fc,#b197fc,#ffa8a8);color:#fff;border-radius:22px;padding:16px;display:flex;align-items:center;gap:12px;box-shadow:0 4px 0 #6741d955}
+.pill{margin-left:auto;background:#fff;color:#e8590c;border-radius:999px;padding:8px 14px;font-weight:800;font-size:18px;box-shadow:0 2px 0 #e8590c55}
+.sec{border-radius:20px;padding:12px;margin:14px 0 6px;color:#fff;font-weight:800;font-size:17px;display:inline-block;box-shadow:0 3px 0 #0002}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{border:0;border-radius:18px;padding:12px 6px;color:#222;font-size:15px;font-weight:700;min-height:104px;box-shadow:0 4px 0 #0002;background:#fff}
+.tile .ti{font-size:32px;display:block;margin-bottom:4px;animation:pop 2.6s ease-in-out infinite}
+.tile:active{transform:translateY(3px);box-shadow:none}
 </style>
 </head>
 <body>
 <header><span id="ttl"></span><button id="langBtn" onclick="toggleLang()"></button></header>
 <nav>
+  <button data-tab="home"></button>
   <button data-tab="map"></button>
   <button data-tab="plan"></button>
   <button data-tab="log"></button>
@@ -185,6 +193,10 @@ const STR = {
     logType: '유형별 정답률', none: '기록 없음', recent: '최근 기록', empty: '아직 없습니다.',
     resetQ: '기록을 모두 지울까요?', reset: '기록 초기화', correctOf: '정답', min: '분', sec: '초', time: '소요 시간',
     pwPrompt: '부모용 비밀번호 4자리를 입력하세요', pwBad: '비밀번호가 맞지 않아요.', pwOpen: '열기', pwLock: '잠그기',
+    tabHome: '메인', tabMap: '모험 지도', homeTitle: '쭌쭌의 BİLSEM 마을', starCount: '별',
+    secBilsem: 'BİLSEM', secSchool: '학교 공부 돕기', secThink: '생각 키우기', secDaily: '오늘',
+    tMap: '모험 지도', tMock: '5회 모의', tWeak: '약점 보완', tMath: '곱하기 퍼즐', tSeq: '수 배열', tLib: '개념 도서관',
+    tCycle: '반복 찾기', tGrid: '모양 맞추기', tSpan: '기억 상자', tPlan: '주간 계획', tLog: '부모 기록', libBack: '메인으로',
     openAllOn: '🔓 전체 열기 (지금 켜짐)', openAllOff: '🔒 순서대로 열기 (지금 켜짐)', openAllBtnOn: '🔓 전체 열기', openAllBtnOff: '🔒 순서대로 열기', mapHint: '원하는 방식을 고르세요. 전체 열기를 누르면 모든 놀이를 바로 할 수 있어요.',
     syncTitle: '자동 동기화', syncKey: '가족 키 (이 키로 어느 기기에서든 이어서 하기)', syncConnect: '이 키로 연결', syncPaste: '다른 기기의 가족 키를 입력하세요', syncOk: '동기화됨', syncBusy: '저장 중…', syncFail: '오프라인 — 연결되면 자동으로 저장돼요', syncSaved: '마지막 저장',
     saveTitle: '진행 저장 코드', makeLink: '링크 만들기', makeCode: '코드 만들기', loadCode: '불러오기', pasteHint: '코드를 여기에 붙여넣으세요', loadOk: '진행 상황을 불러왔어요!', loadBad: '코드가 올바르지 않아요.'
@@ -205,6 +217,10 @@ const STR = {
     logType: 'Türe göre doğruluk', none: 'Kayıt yok', recent: 'Son kayıtlar', empty: 'Henüz yok.',
     resetQ: 'Tüm kayıtlar silinsin mi?', reset: 'Kayıtları sıfırla', correctOf: 'doğru', min: 'dk', sec: 'sn', time: 'Süre',
     pwPrompt: 'Ebeveyn şifresini girin (4 hane)', pwBad: 'Şifre yanlış.', pwOpen: 'Aç', pwLock: 'Kilitle',
+    tabHome: 'Ana sayfa', tabMap: 'Macera haritası', homeTitle: 'BİLSEM köyü, 쭌쭌', starCount: 'yıldız',
+    secBilsem: 'BİLSEM', secSchool: 'Okul desteği', secThink: 'Zeka ve dikkat', secDaily: 'Bugün',
+    tMap: 'Macera haritası', tMock: '5 deneme', tWeak: 'Zayıf alan', tMath: 'Çarpma bulmacası', tSeq: 'Sayı dizisi', tLib: 'Kavram kütüphanesi',
+    tCycle: 'Tekrar bul', tGrid: 'Şekil eşleştir', tSpan: 'Hafıza kutusu', tPlan: 'Haftalık plan', tLog: 'Ebeveyn kaydı', libBack: 'Ana sayfaya',
     openAllOn: '🔓 Tüm bölümler açık', openAllOff: '🔒 Sırayla açılıyor', openAllBtnOn: '🔓 Tümünü aç', openAllBtnOff: '🔒 Sırayla aç', mapHint: 'Bir yol seçin. Tümünü aç ile tüm oyunlara hemen girebilirsiniz.',
     syncTitle: 'Otomatik eşitleme', syncKey: 'Aile anahtarı (bu anahtarla her cihazda devam edin)', syncConnect: 'Bu anahtarla bağla', syncPaste: 'Diğer cihazdaki aile anahtarını girin', syncOk: 'Eşitlendi', syncBusy: 'Kaydediliyor…', syncFail: 'Çevrimdışı — bağlanınca otomatik kaydedilir', syncSaved: 'Son kayıt',
     saveTitle: 'İlerleme kodu', makeLink: 'Bağlantı oluştur', makeCode: 'Kod oluştur', loadCode: 'Yükle', pasteHint: 'Kodu buraya yapıştırın', loadOk: 'İlerleme yüklendi!', loadBad: 'Kod geçerli değil.'
@@ -335,7 +351,7 @@ function makeQ() {
 }
 
 /* ================= 스테이지 / 세션 ================= */
-let view = 'map', sess = null, logOK = false;
+let view = 'home', sess = null, logOK = false;
 const PARENT_PW = '0691';
 
 function stageStars(id) { return S.stars[id] || 0; }
@@ -478,6 +494,45 @@ function renderMap() {
       '<span class="st">' + (open ? starStr(s) : '🔒') + '</span></button>';
   });
   return h + '</div>';
+}
+
+function renderHome() {
+  const total = STAGES.reduce((s, st) => s + stageStars(st.id), 0);
+  const groups = [
+    { c: '#ff8787', t: 'secBilsem', items: [
+      { c: '#ffe066', e: '🗺️', l: 'tMap', go: "view='map';render()" },
+      { c: '#ffd8a8', e: '📝', l: 'tMock', go: "startSession('mix',2)" },
+      { c: '#fcc2d7', e: '🎯', l: 'tWeak', go: "startSession('weak',2)" } ] },
+    { c: '#69db7c', t: 'secSchool', items: [
+      { c: '#c3fae8', e: '✖️', l: 'tMath', go: "startSession('puzzle',2)" },
+      { c: '#d0ebff', e: '🔢', l: 'tSeq', go: "startSession('seq',2)" },
+      { c: '#e5dbff', e: '📚', l: 'tLib', go: "view='library';render()" } ] },
+    { c: '#9775fa', t: 'secThink', items: [
+      { c: '#fff3bf', e: '🔁', l: 'tCycle', go: "startSession('cycle',2)" },
+      { c: '#ffe8cc', e: '🧩', l: 'tGrid', go: "startSession('grid',2)" },
+      { c: '#b2f2bb', e: '📦', l: 'tSpan', go: "startSession('span',2)" } ] },
+    { c: '#4dabf7', t: 'secDaily', items: [
+      { c: '#d0bfff', e: '📅', l: 'tPlan', go: "view='plan';render()" },
+      { c: '#a5d8ff', e: '📊', l: 'tLog', go: "view='log';render()" } ] }
+  ];
+  let h = '<div class="hero"><span style="font-size:48px" class="mascot">🐣</span>' +
+    '<b style="font-size:19px">' + tx('homeTitle') + '</b><span class="pill">⭐ ' + total + '</span></div>';
+  groups.forEach(g => {
+    h += '<div><span class="sec" style="background:' + g.c + '">' + tx(g.t) + '</span></div><div class="tiles">';
+    g.items.forEach(it => {
+      h += '<button class="tile" style="background:' + it.c + '" onclick="' + it.go + '"><span class="ti">' + it.e + '</span>' + tx(it.l) + '</button>';
+    });
+    h += '</div>';
+  });
+  return h;
+}
+function renderLibrary() {
+  let h = '<div class="card" style="text-align:center"><button class="btn alt" onclick="view=\'home\';render()">' + tx('libBack') + '</button></div>';
+  WORLDS.forEach(w => {
+    const c = CONCEPT[w.t][S.lang];
+    h += '<div class="card" style="border-left:8px solid ' + w.c + '"><b>' + w.em + ' ' + c[0] + '</b><p style="line-height:1.6">' + c[1] + '</p></div>';
+  });
+  return h;
 }
 
 function renderPlan() {
@@ -630,16 +685,17 @@ function applyStatic() {
   document.title = tx('title');
   document.getElementById('ttl').textContent = tx('title');
   document.getElementById('langBtn').textContent = tx('langBtn');
-  const tabs = { map: tx('tabMap'), plan: tx('tabPlan'), log: tx('tabLog') };
+  const tabs = { home: tx('tabHome'), map: tx('tabMap'), plan: tx('tabPlan'), log: tx('tabLog') };
   document.querySelectorAll('nav button').forEach(b => { b.textContent = tabs[b.dataset.tab]; });
 }
 function toggleLang() { S.lang = S.lang === 'ko' ? 'tr' : 'ko'; save(); render(); }
 
 function render() {
   applyStatic();
-  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === view || (view === 'practice' && b.dataset.tab === 'map')));
+  const active = (view === 'practice' || view === 'concept') ? (sess && sess.stageIdx !== null || pendingIdx !== null ? 'map' : 'home') : (view === 'library' ? 'home' : view);
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === active));
   const app = document.getElementById('app');
-  app.innerHTML = view === 'map' ? renderMap() : view === 'practice' ? renderPractice() : view === 'concept' ? renderConcept() : view === 'plan' ? renderPlan() : renderLog();
+  app.innerHTML = view === 'home' ? renderHome() : view === 'library' ? renderLibrary() : view === 'map' ? renderMap() : view === 'practice' ? renderPractice() : view === 'concept' ? renderConcept() : view === 'plan' ? renderPlan() : renderLog();
 }
 
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => { sess = view === 'practice' ? null : sess; view = b.dataset.tab; render(); });
