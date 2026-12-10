@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="쭌쭌 BİLSEM">
+<meta name="apple-mobile-web-app-title" content="BİLSEM 마을">
 <meta name="theme-color" content="#7048e8">
-<title>쭌쭌의 BİLSEM 마을</title>
+<title>BİLSEM 마을</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Nunito:wght@700;900&display=swap" rel="stylesheet">
@@ -93,7 +93,7 @@ button,input,textarea{font-family:"Nunito","Jua",-apple-system,"Apple SD Gothic 
 .grid .cell{background:#fff;border-radius:12px;width:92px;height:92px;display:flex;align-items:center;justify-content:center}
 .grid .cell svg{width:82px;height:82px}
 .grid .cell.q{background:#fff9db;border:3px dashed #fab005;font-size:40px;color:#f08c00;font-weight:900}
-@media (max-width:560px){.grid .cell{width:64px;height:64px}.grid .cell svg{width:56px;height:56px}.grid .cell.q{font-size:28px}}
+@media (max-width:560px){.grid.many .cell{width:50px;height:50px}.grid.many .cell svg{width:44px;height:44px}.grid .cell{width:64px;height:64px}.grid .cell svg{width:56px;height:56px}.grid .cell.q{font-size:28px}}
 .row{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
 .bubble{display:flex;gap:10px;align-items:center;border-radius:20px;padding:12px 14px;margin-top:14px;font-size:19px;font-weight:900;line-height:1.4}
 .bubble .m{font-size:42px;flex:none}
@@ -140,38 +140,44 @@ input.txt,textarea.txt{width:100%;font-size:16px;padding:10px;border-radius:12px
 </style>
 </head>
 <body>
-<div class="top"><h1 id="ttl"></h1><span class="chip" id="coinChip"></span><button class="chip" id="langBtn" onclick="toggleLang()"></button></div>
+<div class="top"><h1 id="ttl"></h1><button class="chip" id="whoBtn" onclick="if(sess&&sess.timer)clearInterval(sess.timer);sess=null;go('who')"></button><span class="chip" id="coinChip"></span><button class="chip" id="langBtn" onclick="toggleLang()"></button></div>
 <div class="wrap" id="app"></div>
 <nav class="navb" id="nav"></nav>
 
 <script>
 /* =====================================================================
-   쭌쭌의 BİLSEM 마을 — 2단계(bireysel değerlendirme) 대비 연습 앱
+   BİLSEM 마을 (쭌쭌·쏭) — 2단계(bireysel değerlendirme) 대비 연습 앱
    모든 문제는 코드가 규칙에 따라 새로 만듭니다(시판 교재·실제 시험 문항 아님).
    ===================================================================== */
-var NAME = '쭌쭌';
 var PARENT_PW = '0691';
-var KEY = 'bilsem-v4';
 var SB_URL = 'https://taijjydnzxitclpvdjtr.supabase.co';
 var SB_KEY = 'sb_publishable_Zv77uGTjiXVbKPQJ4ZtfJA_fds3f7UB';
 var EXAM_DAY = new Date(2027, 3, 12); // 12 Nisan 2027: bireysel değerlendirme başlangıcı
 
 /* ---------------- 저장 ---------------- */
-var S = null;
-try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
-if (!S) {
-  S = {};
-  try { // v3에서 이어받기: 가족 키와 언어
-    var old = JSON.parse(localStorage.getItem('bilsem-stage2-v3'));
-    if (old) { S.syncId = old.syncId; S.lang = old.lang; }
-  } catch (e) {}
+var PROFILES = {
+  jun: { id: 'jun', name: '쭌쭌', key: 'bilsem-v4', lv: [1, 2, 3], buddy: '🐣', age: 7, mockN: 12, color: '#fff3bf' },
+  song: { id: 'song', name: '쏭', key: 'bilsem-v4-song', lv: [3, 4, 5], buddy: '🦊', age: 9, mockN: 15, color: '#e5dbff' }
+};
+var WHO = null, PROF = null, NAME = '', S = null;
+function loadProfile(id) {
+  PROF = PROFILES[id] || PROFILES.jun; WHO = PROF.id; NAME = PROF.name; S = null;
+  try { S = JSON.parse(localStorage.getItem(PROF.key)); } catch (e) {}
+  if (!S) {
+    S = {};
+    if (WHO === 'jun') try { var old = JSON.parse(localStorage.getItem('bilsem-stage2-v3')); if (old) { S.syncId = old.syncId; S.lang = old.lang; } } catch (e) {}
+    else try { var other = JSON.parse(localStorage.getItem(PROFILES.jun.key)); if (other && other.lang) S.lang = other.lang; } catch (e) {}
+  }
+  function dflt(k, v) { if (S[k] === undefined || S[k] === null) S[k] = v; }
+  dflt('lang', 'ko'); dflt('stars', {}); dflt('log', []); dflt('coins', 0); dflt('totalCoins', 0);
+  dflt('mocks', []); dflt('days', []); dflt('mission', { d: '', n: 0, done: false }); dflt('seen', {});
+  dflt('done', {}); dflt('openAll', true); dflt('sound', true); dflt('tts', false); dflt('buddy', PROF.buddy);
+  if (!S.syncId) S.syncId = newSyncId();
+  try { localStorage.setItem('bilsem-who', WHO); } catch (e) {}
 }
-function dflt(k, v) { if (S[k] === undefined || S[k] === null) S[k] = v; }
-dflt('lang', 'ko'); dflt('stars', {}); dflt('log', []); dflt('coins', 0); dflt('totalCoins', 0);
-dflt('mocks', []); dflt('days', []); dflt('mission', { d: '', n: 0, done: false }); dflt('seen', {});
-dflt('done', {}); dflt('openAll', true); dflt('sound', true); dflt('tts', false); dflt('buddy', '🐣');
-
-function localSave() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+var lastWho = null; try { lastWho = localStorage.getItem('bilsem-who'); } catch (e) {}
+loadProfile(lastWho || 'jun');
+function localSave() { try { localStorage.setItem(PROF.key, JSON.stringify(S)); } catch (e) {} }
 function save() { localSave(); schedulePush(); }
 function isoDay(d) { d = d || new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
 function tr() { return S.lang === 'tr'; }
@@ -218,8 +224,8 @@ function speak(text) {
 /* ---------------- 문구 ---------------- */
 var T = {
   ko: {
-    title: '쭌쭌의 BİLSEM 마을', lang: 'Türkçe', navHome: '메인', navMap: '모험 지도', navAlbum: '스티커', navParent: '부모',
-    hiMorning: '좋은 아침, 쭌쭌!', hiDay: '안녕, 쭌쭌!', hiEvening: '좋은 저녁, 쭌쭌!',
+    title: '{n}의 BİLSEM 마을', lang: 'Türkçe', navHome: '메인', navMap: '모험 지도', navAlbum: '스티커', navParent: '부모',
+    hiMorning: '좋은 아침, {n}!', hiDay: '안녕, {n}!', hiEvening: '좋은 저녁, {n}!',
     streak: '일 연속', mission: '오늘의 미션: 놀이 3개 끝내기', missionDone: '오늘의 미션 완료! 🎉 보너스 코인 +3',
     secBilsem: 'BİLSEM 준비', secThink: '생각 놀이', secWord: '말과 기억', secSchool: '학교 공부', secMine: '내 보물',
     tMap: '모험 지도', tMock: '모의 시험', tRec: '오늘의 추천', tLib: '개념 도서관', tAlbum: '스티커 앨범', tPlan: '주간 계획',
@@ -229,7 +235,7 @@ var T = {
     newSticker: '새 스티커를 받았어요!', toNext: '다음 스티커까지', coinsUnit: '코인',
     mapHint: '원하는 놀이와 단계를 골라요. 별을 모으면 스티커가 생겨요!',
     locked: '앞 단계에서 별을 1개 모으면 열려요',
-    mockTitle: '모의 시험', mockIntro: '12문제를 연달아 풀어요. 다시 하기는 없어요. 실제 시험처럼 차분하게!', mockHist: '지난 모의 시험',
+    mockTitle: '모의 시험', mockIntro: '{q}문제를 연달아 풀어요. 다시 하기는 없어요. 실제 시험처럼 차분하게!', mockHist: '지난 모의 시험',
     mockScore: '점수', none: '아직 없어요',
     albumTitle: '스티커 앨범', albumHint: '코인 15개마다 새 스티커가 생겨요. 스티커를 누르면 메인 친구가 바뀌어요!',
     pwTitle: '부모님 확인', pwHint: '비밀번호 4자리를 입력하세요', pwOpen: '열기', pwBad: '비밀번호가 맞지 않아요.', lock: '잠그기',
@@ -243,11 +249,11 @@ var T = {
     planTitle: '4주 연습 계획', planHint: '하루 15~20분. 끝낸 날은 체크하세요. 종이 교재(문제집·도형·모의고사)와 번갈아 하면 좋아요.',
     day: '일차', codeKey: '숫자에 맞는 기호를 빨리 눌러요!', timeLeft: '남은 시간', sec: '초', got: '맞힌 개수',
     spanSee: '숫자를 잘 보고 기억해요 👀', spanFwd: '본 순서대로 눌러요', spanBack: '거꾸로 눌러요 🔄', del: '지우기', ok: '확인', digits: '자리',
-    buddyMsg: '안녕! 오늘도 같이 놀자!'
+    buddyMsg: '안녕! 오늘도 같이 놀자!', who: '누가 할까요?', whoHint: '내 이름을 눌러요!', ageMode: '살 모드', kids: '아이별 요약', switchKid: '아이 바꾸기'
   },
   tr: {
-    title: 'BİLSEM Köyü · 쭌쭌', lang: '한국어', navHome: 'Ana sayfa', navMap: 'Harita', navAlbum: 'Çıkartma', navParent: 'Ebeveyn',
-    hiMorning: 'Günaydın, 쭌쭌!', hiDay: 'Merhaba, 쭌쭌!', hiEvening: 'İyi akşamlar, 쭌쭌!',
+    title: 'BİLSEM Köyü · {n}', lang: '한국어', navHome: 'Ana sayfa', navMap: 'Harita', navAlbum: 'Çıkartma', navParent: 'Ebeveyn',
+    hiMorning: 'Günaydın, {n}!', hiDay: 'Merhaba, {n}!', hiEvening: 'İyi akşamlar, {n}!',
     streak: ' gün üst üste', mission: 'Günün görevi: 3 oyunu bitir', missionDone: 'Günün görevi tamam! 🎉 Bonus +3 jeton',
     secBilsem: 'BİLSEM hazırlık', secThink: 'Düşünme oyunları', secWord: 'Kelime ve hafıza', secSchool: 'Okul desteği', secMine: 'Hazinelerim',
     tMap: 'Macera haritası', tMock: 'Deneme sınavı', tRec: 'Bugünün önerisi', tLib: 'Kavram kütüphanesi', tAlbum: 'Çıkartma albümü', tPlan: 'Haftalık plan',
@@ -257,7 +263,7 @@ var T = {
     newSticker: 'Yeni çıkartma kazandın!', toNext: 'Sonraki çıkartmaya', coinsUnit: 'jeton',
     mapHint: 'İstediğin oyunu ve seviyeyi seç. Yıldız topla, çıkartma kazan!',
     locked: 'Önceki seviyeden 1 yıldız alınca açılır',
-    mockTitle: 'Deneme sınavı', mockIntro: '12 soruyu arka arkaya çöz. Tekrar deneme yok. Gerçek sınav gibi sakin ol!', mockHist: 'Önceki denemeler',
+    mockTitle: 'Deneme sınavı', mockIntro: '{q} soruyu arka arkaya çöz. Tekrar deneme yok. Gerçek sınav gibi sakin ol!', mockHist: 'Önceki denemeler',
     mockScore: 'Puan', none: 'Henüz yok',
     albumTitle: 'Çıkartma albümü', albumHint: 'Her 15 jetonda yeni bir çıkartma açılır. Bir çıkartmaya dokun, ana sayfadaki arkadaşın olsun!',
     pwTitle: 'Ebeveyn girişi', pwHint: '4 haneli şifreyi girin', pwOpen: 'Aç', pwBad: 'Şifre yanlış.', lock: 'Kilitle',
@@ -271,30 +277,30 @@ var T = {
     planTitle: '4 haftalık alıştırma planı', planHint: 'Günde 15–20 dakika. Biten günü işaretleyin. Kâğıt kitaplarla (soru bankası, şekil, deneme) dönüşümlü çalışmak iyi olur.',
     day: '. gün', codeKey: 'Sayıya uyan sembole hızlıca dokun!', timeLeft: 'Kalan süre', sec: 'sn', got: 'Doğru sayısı',
     spanSee: 'Sayılara iyi bak ve aklında tut 👀', spanFwd: 'Gördüğün sırayla dokun', spanBack: 'Ters sırayla dokun 🔄', del: 'Sil', ok: 'Tamam', digits: 'basamak',
-    buddyMsg: 'Merhaba! Bugün de birlikte oynayalım!'
+    buddyMsg: 'Merhaba! Bugün de birlikte oynayalım!', who: 'Kim oynayacak?', whoHint: 'Adına dokun!', ageMode: ' yaş modu', kids: 'Çocuklara göre özet', switchKid: 'Çocuk değiştir'
   }
 };
-function t(k) { return T[S.lang][k]; }
+function t(k) { var v = T[S.lang][k]; return typeof v === 'string' ? v.replace(/\{n\}/g, NAME).replace(/\{q\}/g, PROF.mockN) : v; }
 
 var PRAISE = {
-  ko: ['쭌쭌, 정말 잘했어! 👏', '와! 쭌쭌 천재 아니야? 🌟', '쭌쭌 최고! 눈이 정말 좋구나! 👀', '대단해 쭌쭌! 규칙을 찾았네! 🔍', '역시 쭌쭌이야! 멋져! 😎', '쭌쭌, 생각하는 힘이 쑥쑥 자라고 있어! 🌱', '완벽해, 쭌쭌! 🏆'],
-  tr: ['Harikasın, 쭌쭌! 👏', 'Vay! 쭌쭌 bir dâhi! 🌟', 'Süper 쭌쭌! Gözlerin çok keskin! 👀', 'Aferin 쭌쭌, kuralı buldun! 🔍', 'Bravo 쭌쭌, muhteşemsin! 😎', '쭌쭌, düşünme gücün büyüyor! 🌱', 'Mükemmel, 쭌쭌! 🏆']
+  ko: ['{n}, 정말 잘했어! 👏', '와! {n} 천재 아니야? 🌟', '{n} 최고! 눈이 정말 좋구나! 👀', '대단해 {n}! 규칙을 찾았네! 🔍', '역시 {n}이야! 멋져! 😎', '{n}, 생각하는 힘이 쑥쑥 자라고 있어! 🌱', '완벽해, {n}! 🏆'],
+  tr: ['Harikasın, {n}! 👏', 'Vay! {n} bir dâhi! 🌟', 'Süper {n}! Gözlerin çok keskin! 👀', 'Aferin {n}, kuralı buldun! 🔍', 'Bravo {n}, muhteşemsin! 😎', '{n}, düşünme gücün büyüyor! 🌱', 'Mükemmel, {n}! 🏆']
 };
 var PRAISE2 = {
-  ko: ['두 번째에 찾았네! 잘했어 쭌쭌! 💪', '포기하지 않아서 멋져, 쭌쭌! 👍', '다시 생각해서 맞혔어! 최고야 쭌쭌! ✨'],
-  tr: ['İkinci denemede buldun! Aferin 쭌쭌! 💪', 'Pes etmediğin için harikasın, 쭌쭌! 👍', 'Tekrar düşündün ve buldun! Süper 쭌쭌! ✨']
+  ko: ['두 번째에 찾았네! 잘했어 {n}! 💪', '포기하지 않아서 멋져, {n}! 👍', '다시 생각해서 맞혔어! 최고야 {n}! ✨'],
+  tr: ['İkinci denemede buldun! Aferin {n}! 💪', 'Pes etmediğin için harikasın, {n}! 👍', 'Tekrar düşündün ve buldun! Süper {n}! ✨']
 };
 var TRY = {
-  ko: ['괜찮아 쭌쭌, 할 수 있어! 다시 해보자! 💪', '아깝다! 쭌쭌, 한 번 더 천천히 보자! 👀', '실수해도 괜찮아. 쭌쭌은 할 수 있어! 다시! 🌈'],
-  tr: ['Sorun değil 쭌쭌, yapabilirsin! Tekrar deneyelim! 💪', 'Az kaldı! 쭌쭌, bir daha dikkatlice bakalım! 👀', 'Hata yapmak serbest. 쭌쭌 yapabilir! Tekrar! 🌈']
+  ko: ['괜찮아 {n}, 할 수 있어! 다시 해보자! 💪', '아깝다! {n}, 한 번 더 천천히 보자! 👀', '실수해도 괜찮아. {n}은 할 수 있어! 다시! 🌈'],
+  tr: ['Sorun değil {n}, yapabilirsin! Tekrar deneyelim! 💪', 'Az kaldı! {n}, bir daha dikkatlice bakalım! 👀', 'Hata yapmak serbest. {n} yapabilir! Tekrar! 🌈']
 };
 var SHOW = {
-  ko: ['괜찮아 쭌쭌! 정답을 같이 보고 다음엔 꼭 맞히자! 🤗', '어려운 문제였어. 쭌쭌, 다음 문제는 할 수 있어! 💪'],
-  tr: ['Olsun 쭌쭌! Cevaba birlikte bakalım, sonrakini yaparsın! 🤗', 'Zor bir soruydu. 쭌쭌, sonrakini yapabilirsin! 💪']
+  ko: ['괜찮아 {n}! 정답을 같이 보고 다음엔 꼭 맞히자! 🤗', '어려운 문제였어. {n}, 다음 문제는 할 수 있어! 💪'],
+  tr: ['Olsun {n}! Cevaba birlikte bakalım, sonrakini yaparsın! 🤗', 'Zor bir soruydu. {n}, sonrakini yapabilirsin! 💪']
 };
-var END_GOOD = { ko: ['쭌쭌, 오늘도 멋지게 해냈어! 🎉', '별을 모았어! 쭌쭌 정말 자랑스러워! 🌟'], tr: ['쭌쭌, bugün de harika iş çıkardın! 🎉', 'Yıldızları topladın! Seninle gurur duyuyoruz 쭌쭌! 🌟'] };
-var END_TRY = { ko: ['괜찮아 쭌쭌! 연습하면 더 잘하게 돼. 다시 해보자! 💪', '조금만 더 하면 별을 받을 수 있어, 쭌쭌! 할 수 있어! 🌈'], tr: ['Sorun değil 쭌쭌! Alıştırma yaptıkça daha iyi olacaksın. Tekrar deneyelim! 💪', 'Biraz daha çalışırsan yıldız kazanırsın 쭌쭌! Yapabilirsin! 🌈'] };
-function msg(bank) { return pick(bank[S.lang]); }
+var END_GOOD = { ko: ['{n}, 오늘도 멋지게 해냈어! 🎉', '별을 모았어! {n} 정말 자랑스러워! 🌟'], tr: ['{n}, bugün de harika iş çıkardın! 🎉', 'Yıldızları topladın! Seninle gurur duyuyoruz {n}! 🌟'] };
+var END_TRY = { ko: ['괜찮아 {n}! 연습하면 더 잘하게 돼. 다시 해보자! 💪', '조금만 더 하면 별을 받을 수 있어, {n}! 할 수 있어! 🌈'], tr: ['Sorun değil {n}! Alıştırma yaptıkça daha iyi olacaksın. Tekrar deneyelim! 💪', 'Biraz daha çalışırsan yıldız kazanırsın {n}! Yapabilirsin! 🌈'] };
+function msg(bank) { return pick(bank[S.lang]).replace(/\{n\}/g, NAME); }
 
 /* ---------------- 놀이 정의 ---------------- */
 var COLORS = ['#ff6b6b', '#4dabf7', '#51cf66', '#fcc419', '#cc5de8', '#ff922b'];
@@ -321,8 +327,12 @@ var GAMES = {
     info: ['곱셈은 같은 수를 여러 번 더하는 것이에요. 3개씩 4묶음은 3 + 3 + 3 + 3 = 12, 그래서 3 × 4 = 12예요.', 'Çarpma, aynı sayıyı tekrar tekrar toplamaktır. 4 grupta 3’er tane: 3 + 3 + 3 + 3 = 12, yani 3 × 4 = 12.'] }
 };
 var ORDER = ['matrix', 'series', 'mirror', 'odd', 'cubes', 'seq', 'verbal', 'span', 'code', 'mult'];
-function gname(k) { return GAMES[k].n[tr() ? 1 : 0]; }
-function ginfo(k) { return GAMES[k].info[tr() ? 1 : 0]; }
+function gname(k) { if (k === 'mult' && WHO === 'song') return L('곱셈·나눗셈', 'Çarpma ve bölme'); return GAMES[k].n[tr() ? 1 : 0]; }
+function ginfo(k) {
+  if (k === 'mult' && WHO === 'song') return L('나눗셈은 곱셈을 거꾸로 하는 것이에요. 24 ÷ 4는 "4 × 몇 = 24?"를 떠올리면 돼요. 문장 문제는 먼저 곱하고, 그다음 빼거나 더해요.', 'Bölme, çarpmanın tersidir. 24 ÷ 4 için "4 × kaç = 24?" diye düşünün. Problemlerde önce çarpın, sonra çıkarın ya da toplayın.');
+  return GAMES[k].info[tr() ? 1 : 0];
+}
+function dispLv(lv) { return PROF.lv.indexOf(lv) + 1; }
 
 /* ================= SVG 도형 ================= */
 function P(pts) { return pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' '); }
@@ -368,7 +378,7 @@ function figChoices(ans, cands) {
   return { choices: order.map(function (i) { return figSVG(list[i]); }), ans: order.indexOf(0) };
 }
 function cellsHTML(cells, cols) {
-  return '<div class="grid" style="grid-template-columns:repeat(' + cols + ',auto)">' + cells.map(function (c) {
+  return '<div class="grid' + (cols >= 6 ? ' many' : '') + '" style="grid-template-columns:repeat(' + cols + ',auto)">' + cells.map(function (c) {
     return c === '?' ? '<div class="cell q">?</div>' : '<div class="cell">' + c + '</div>';
   }).join('') + '</div>';
 }
@@ -451,9 +461,10 @@ function polySVG(cells, color, mirrorLine) {
   cells = pnorm(cells);
   var w = Math.max.apply(null, cells.map(function (c) { return c[0]; })) + 1, h = Math.max.apply(null, cells.map(function (c) { return c[1]; })) + 1;
   var cs = 80 / Math.max(w, h, 3), ox = 50 - w * cs / 2, oy = 50 - h * cs / 2;
-  var s = '<svg viewBox="0 0 ' + (mirrorLine ? 130 : 100) + ' 100">';
+  var s = '<svg viewBox="0 0 ' + (mirrorLine === true ? 130 : 100) + ' ' + (mirrorLine === 'h' ? 130 : 100) + '">';
   cells.forEach(function (c) { s += '<rect x="' + (ox + c[0] * cs).toFixed(1) + '" y="' + (oy + c[1] * cs).toFixed(1) + '" width="' + cs.toFixed(1) + '" height="' + cs.toFixed(1) + '" rx="3" fill="' + color + '" stroke="#343a40" stroke-width="2"/>'; });
-  if (mirrorLine) s += '<line x1="114" y1="4" x2="114" y2="96" stroke="#74c0fc" stroke-width="6" stroke-dasharray="8 5"/>';
+  if (mirrorLine === true) s += '<line x1="114" y1="4" x2="114" y2="96" stroke="#74c0fc" stroke-width="6" stroke-dasharray="8 5"/>';
+  if (mirrorLine === 'h') s += '<rect x="0" y="108" width="100" height="22" fill="#d0ebff"/><line x1="4" y1="108" x2="96" y2="108" stroke="#339af0" stroke-width="5" stroke-dasharray="8 5"/>';
   return s + '</svg>';
 }
 
@@ -630,14 +641,170 @@ GEN.mult = function (lv) {
   return { prompt: prompt, stem: stem, choices: nc.choices, ans: nc.ans, exp: exp };
 };
 
+/* ================= 쏭(9살) 모드용 상위 단계: 4·5단계 ================= */
+VERBAL[4] = [
+  { ko: ['바퀴', '자동차', '날개', '비행기', '배', '기차', '자전거'], tr: ['Tekerlek', 'araba', 'Kanat', 'uçak', 'gemi', 'tren', 'bisiklet'] },
+  { ko: ['페이지', '책', '잎', '나무', '꽃', '바람', '돌'], tr: ['Sayfa', 'kitap', 'Yaprak', 'ağaç', 'çiçek', 'rüzgâr', 'taş'] },
+  { ko: ['빠르다', '느리다', '무겁다', '가볍다', '크다', '단단하다', '무섭다'], tr: ['Hızlı', 'yavaş', 'Ağır', 'hafif', 'büyük', 'sert', 'korkunç'] },
+  { ko: ['온도계', '온도', '시계', '시간', '날짜', '무게', '거리'], tr: ['Termometre', 'sıcaklık', 'Saat', 'zaman', 'tarih', 'ağırlık', 'mesafe'] },
+  { ko: ['작가', '책', '작곡가', '음악', '그림', '영화', '악기'], tr: ['Yazar', 'kitap', 'Besteci', 'müzik', 'resim', 'film', 'enstrüman'] },
+  { ko: ['씨앗', '나무', '알', '새', '둥지', '깃털', '하늘'], tr: ['Tohum', 'ağaç', 'Yumurta', 'kuş', 'yuva', 'tüy', 'gökyüzü'] },
+  { ko: ['꿀벌', '꿀', '누에', '비단', '잎', '거미줄', '털실'], tr: ['Arı', 'bal', 'İpek böceği', 'ipek', 'yaprak', 'örümcek ağı', 'yün'] }
+];
+VERBAL[5] = [
+  { ko: ['1분', '60초', '1시간', '60분', '24시간', '100분', '30분'], tr: ['1 dakika', '60 saniye', '1 saat', '60 dakika', '24 saat', '100 dakika', '30 dakika'] },
+  { ko: ['북쪽', '남쪽', '동쪽', '서쪽', '위쪽', '북쪽', '오른쪽'], tr: ['Kuzey', 'güney', 'Doğu', 'batı', 'yukarı', 'kuzey', 'sağ'] },
+  { ko: ['원', '공', '정사각형', '정육면체', '삼각형', '직사각형', '원기둥'], tr: ['Daire', 'küre', 'Kare', 'küp', 'üçgen', 'dikdörtgen', 'silindir'] },
+  { ko: ['의사', '환자', '선생님', '학생', '교실', '책', '학교'], tr: ['Doktor', 'hasta', 'Öğretmen', 'öğrenci', 'sınıf', 'kitap', 'okul'] },
+  { ko: ['애벌레', '나비', '올챙이', '개구리', '물고기', '연못', '거북'], tr: ['Tırtıl', 'kelebek', 'İribaş', 'kurbağa', 'balık', 'gölet', 'kaplumbağa'] },
+  { ko: ['사막', '모래', '바다', '물', '섬', '배', '물고기'], tr: ['Çöl', 'kum', 'Okyanus', 'su', 'ada', 'gemi', 'balık'] },
+  { ko: ['가끔', '자주', '조금', '많이', '적게', '천천히', '작게'], tr: ['Bazen', 'sık sık', 'Az', 'çok', 'biraz', 'yavaşça', 'küçük'] }
+];
+
+var HARD = {};
+function rotDiff(a, b) { return ((((a || 0) - (b || 0)) % 360) + 360) % 360 !== 0; }
+HARD.matrix = function (lv) {
+  var S3 = pickN(SH, 3), C3 = pickN(COLORS, 3), cell, exp, cands = [];
+  if (lv === 4) {
+    cell = function (r, c) { return { shape: S3[(r + c) % 3], color: C3[(2 * r + c) % 3], count: r + 1 }; };
+    exp = L('모양과 색은 가로줄마다 한 번씩 나오고, 개수는 아래로 갈수록 1, 2, 3개가 돼요.', 'Şekil ve renk her satırda birer kez geçer; sayı aşağı indikçe 1, 2, 3 olur.');
+    S3.forEach(function (s) { C3.forEach(function (c) { [1, 2, 3].forEach(function (k) { cands.push({ shape: s, color: c, count: k }); }); }); });
+  } else {
+    var b = pick([0, 90, 180, 270]);
+    cell = function (r, c) { return { shape: 'arrow', color: C3[r], rot: b + 90 * c + 45 * r }; };
+    exp = L('오른쪽으로 한 칸 갈 때마다 90도, 아래로 한 줄 갈 때마다 45도 더 돌아요. 색은 가로줄마다 같아요.', 'Sağa her adımda 90°, aşağı her satırda 45° daha döner. Renk her satırda aynı.');
+    for (var k = 0; k < 8; k++) C3.forEach(function (c) { cands.push({ shape: 'arrow', color: c, rot: b + 45 * k }); });
+  }
+  var ans = cell(2, 2);
+  function diff(a) { return (a.shape !== ans.shape) + (a.color !== ans.color) + ((a.count || 1) !== (ans.count || 1)) + (rotDiff(a.rot, ans.rot) ? 1 : 0); }
+  cands = cands.filter(function (c) { return diff(c) > 0; });
+  var near = shuffle(cands.filter(function (c) { return diff(c) === 1; })), far = shuffle(cands.filter(function (c) { return diff(c) > 1; }));
+  var fc = figChoices(ans, near.slice(0, 2).concat(far.slice(0, 1)).concat(near.slice(2)));
+  var cells = [];
+  for (var r = 0; r < 3; r++) for (var c = 0; c < 3; c++) cells.push(r === 2 && c === 2 ? '?' : figSVG(cell(r, c)));
+  return { prompt: L('빈칸 ?에 들어갈 그림을 고르세요. (규칙이 두 개 이상이에요)', 'Soru işaretli kutuya hangi şekil gelir? (Birden fazla kural var)'), stem: cellsHTML(cells, 3), choices: fc.choices, ans: fc.ans, exp: exp, four: true };
+};
+HARD.series = function (lv) {
+  var col = pick(COLORS), st = pick([0, 90, 180, 270]), cells = [], ans, cands, exp, i;
+  if (lv === 4) {
+    var d = pick([90, -90]);
+    for (i = 0; i < 5; i++) cells.push({ shape: 'arrow', color: col, rot: st + d * i, count: i % 3 + 1 });
+    ans = { shape: 'arrow', color: col, rot: st + d * 5, count: 3 };
+    cands = [{ shape: 'arrow', color: col, rot: st + d * 4, count: 3 }, { shape: 'arrow', color: col, rot: st + d * 6, count: 3 }, { shape: 'arrow', color: col, rot: ans.rot, count: 1 }, { shape: 'arrow', color: col, rot: ans.rot, count: 2 }, { shape: 'arrow', color: col, rot: st + d * 4, count: 1 }];
+    exp = L('화살표는 매번 90도씩 같은 방향으로 돌고, 개수는 1, 2, 3이 반복돼요.', 'Oklar her adımda aynı yöne 90° döner; sayı 1, 2, 3 diye tekrar eder.');
+  } else {
+    var sgn = pick([1, -1]), rots = [0, 45, 135, 270, 450].map(function (x) { return st + sgn * x; });
+    rots.forEach(function (r) { cells.push({ shape: 'arrow', color: col, rot: r }); });
+    ans = { shape: 'arrow', color: col, rot: st + sgn * 675 };
+    cands = [630, 720, 585, 540].map(function (x) { return { shape: 'arrow', color: col, rot: st + sgn * x }; });
+    exp = L('한 번에 도는 양이 45도, 90도, 135도, 180도로 점점 커져요. 다음은 225도만큼 돌아요.', 'Her adımdaki dönüş 45°, 90°, 135°, 180° diye büyüyor. Sıradaki dönüş 225°.');
+  }
+  var fc = figChoices(ans, cands);
+  var html = cells.map(figSVG).concat(['?']);
+  return { prompt: L('다음에 올 그림은 무엇일까요?', 'Sırada hangi şekil gelir?'), stem: cellsHTML(html, html.length), choices: fc.choices, ans: fc.ans, exp: exp, four: true };
+};
+function pflip(cells) { return pnorm(cells.map(function (c) { return [c[0], -c[1]]; })); }
+HARD.mirror = function (lv) {
+  var A = makePoly(lv === 4 ? 6 : 7), col = pick(COLORS), list, prompt, exp, stem;
+  if (lv === 4) {
+    list = [pflip(A), pmir(A), A, protN(A, 2)];
+    prompt = L('물에 비친 모양을 고르세요. (위와 아래가 바뀌어요)', 'Suya yansıyan görüntü hangisi? (Alt ve üst yer değiştirir)');
+    exp = L('물에 비치면 위와 아래가 바뀌고, 왼쪽과 오른쪽은 그대로예요.', 'Suda alt ve üst yer değiştirir; sağ ve sol aynı kalır.');
+    stem = '<div class="cell" style="width:auto;height:auto;padding:6px;background:#fff;border-radius:16px">' + polySVG(A, col, 'h').replace('<svg ', '<svg style="width:130px;height:170px" ') + '</div>';
+  } else {
+    list = [pmir(prot(A)), prot(A), protN(A, 3), pmir(protN(A, 3))];
+    prompt = L('이 모양을 시계 방향으로 90도 돌린 다음, 거울에 비추면 어떻게 될까요?', 'Bu şekli saat yönünde 90° döndürüp sonra aynada yansıtırsak hangisi olur?');
+    exp = L('먼저 시계 방향으로 돌린 모양을 머릿속에 그리고, 그다음 왼쪽과 오른쪽을 바꿔요.', 'Önce saat yönünde döndürülmüş şekli zihninde canlandır, sonra sağ ile solu değiştir.');
+    stem = '<div class="cell" style="width:auto;height:auto;padding:6px;background:#fff;border-radius:16px">' + polySVG(A, col).replace('<svg ', '<svg style="width:130px;height:130px" ') + '</div>';
+  }
+  var order = shuffle([0, 1, 2, 3]);
+  return { prompt: prompt, stem: stem, choices: order.map(function (i) { return polySVG(list[i], col); }), ans: order.indexOf(0), exp: exp, four: true };
+};
+function nestSVG(outer, inner, color) {
+  return '<svg viewBox="0 0 100 100">' + shapeEl(outer, 50, 52, 40, color, 0, true) + shapeEl(inner, 50, 55, 13, color) + '</svg>';
+}
+function cardSVG(a, b, color) {
+  return '<svg viewBox="0 0 100 100"><rect x="22" y="6" width="56" height="88" rx="10" fill="#fff" stroke="' + color + '" stroke-width="4"/><line x1="28" y1="50" x2="72" y2="50" stroke="' + color + '" stroke-width="3"/>' +
+    '<text x="50" y="38" text-anchor="middle" font-size="26" font-weight="900" fill="#343a40" font-family="Nunito,sans-serif">' + a + '</text><text x="50" y="82" text-anchor="middle" font-size="26" font-weight="900" fill="#343a40" font-family="Nunito,sans-serif">' + b + '</text></svg>';
+}
+HARD.odd = function (lv) {
+  var list, exp, cs = pickN(COLORS, 4);
+  if (lv === 4) {
+    var NS = ['circle', 'square', 'triangle', 'pentagon', 'hexagon', 'star'], outs = pickN(NS, 4);
+    var wrongIn = pick(NS.filter(function (s) { return s !== outs[0]; }));
+    list = [nestSVG(outs[0], wrongIn, cs[0]), nestSVG(outs[1], outs[1], cs[1]), nestSVG(outs[2], outs[2], cs[2]), nestSVG(outs[3], outs[3], cs[3])];
+    exp = L('세 그림은 바깥 모양과 안쪽 모양이 같아요. 정답만 안쪽 모양이 달라요.', 'Üç resimde dıştaki ve içteki şekil aynı. Sadece cevapta içteki şekil farklı.');
+  } else {
+    var T2 = 10 + rnd(9), used = {}, pairs = [];
+    while (pairs.length < 3) { var a = 1 + rnd(T2 - 1); if (!used[a]) { used[a] = 1; pairs.push([a, T2 - a]); } }
+    var wa, wb; do { wa = 1 + rnd(T2); wb = T2 + pick([-2, -1, 1, 2]) - wa; } while (wb < 1 || used[wa]);
+    list = [cardSVG(wa, wb, cs[0])].concat(pairs.map(function (q, i) { return cardSVG(q[0], q[1], cs[i + 1]); }));
+    exp = L('세 카드는 위 수 + 아래 수 = ' + T2 + '. 정답 카드는 ' + wa + ' + ' + wb + ' = ' + (wa + wb), 'Üç kartta üstteki + alttaki = ' + T2 + '. Cevap kartında ' + wa + ' + ' + wb + ' = ' + (wa + wb));
+  }
+  var order = shuffle([0, 1, 2, 3]);
+  return { prompt: L('하나만 규칙이 달라요. 다른 그림을 고르세요.', 'Biri kurala uymuyor. Farklı olanı seç.'), stem: '', choices: order.map(function (i) { return list[i]; }), ans: order.indexOf(0), exp: exp, four: true };
+};
+HARD.cubes = function (lv) {
+  var hm, sum, i, j;
+  do {
+    hm = []; sum = 0;
+    for (i = 0; i < 3; i++) { hm.push([]); for (j = 0; j < 3; j++) { var hh = lv === 4 ? rnd(5) : rnd(4); hm[i].push(hh); sum += hh; } }
+  } while (hm[0][0] === 0 || (lv === 4 ? sum < 14 : (sum < 12 || sum > 22)));
+  var rowsTxt = hm.map(function (r) { return r.join(' + '); }).join(' + ');
+  if (lv === 4) {
+    var ch = shuffle([sum, sum + 1, sum - 1, sum + 2]);
+    return { prompt: L('블록은 모두 몇 개일까요? (보이지 않는 아래 블록도 세요)', 'Toplam kaç küp var? (Görünmeyen alttaki küpleri de say)'), stem: cubesSVG(hm), choices: ch.map(String), ans: ch.indexOf(sum), exp: L('기둥별로 세면: ', 'Sütun sütun: ') + rowsTxt + ' = ' + sum };
+  }
+  var need = 27 - sum, nc = numChoices(need, [need + 1, need - 1, need + 2, sum]);
+  return { prompt: L('블록을 더 쌓아서 3 × 3 × 3 큰 정육면체(블록 27개)를 만들려면, 몇 개가 더 필요할까요?', '3 × 3 × 3 büyük küp (27 küp) yapmak için kaç küp daha gerekir?'), stem: cubesSVG(hm), choices: nc.choices, ans: nc.ans,
+    exp: L('지금 블록: ', 'Şu anki küp: ') + rowsTxt + ' = ' + sum + ' → 27 − ' + sum + ' = ' + need };
+};
+HARD.seq = function (lv) {
+  var seq, next, cands, exp;
+  if (lv === 4) {
+    var a = 1 + rnd(9), b = 30 + rnd(20), d = 2 + rnd(3), e = 1 + rnd(3);
+    seq = [a, b, a + d, b - e, a + 2 * d, b - 2 * e]; next = a + 3 * d;
+    cands = [next + 1, next - 1, b - 3 * e, next + d];
+    exp = L('두 줄이 번갈아 나와요. 1·3·5번째는 +' + d + ', 2·4·6번째는 −' + e + '. 다음은 7번째라서 +' + d + '.', 'İki dizi iç içe: 1., 3., 5. terimler +' + d + ', 2., 4., 6. terimler −' + e + '. Sıradaki 7. terim, yani +' + d + '.');
+  } else {
+    var kind = rnd(3);
+    if (kind === 0) { var x = 1 + rnd(3), y = x + 1 + rnd(3); seq = [x, y]; while (seq.length < 6) seq.push(seq[seq.length - 1] + seq[seq.length - 2]); next = seq[4] + seq[5]; cands = [next + 1, next - 1, seq[5] * 2, next + seq[4]]; exp = L('앞의 두 수를 더하면 다음 수가 돼요: ' + seq[4] + ' + ' + seq[5] + ' = ' + next, 'Önceki iki sayının toplamı sıradaki sayıdır: ' + seq[4] + ' + ' + seq[5] + ' = ' + next); }
+    else if (kind === 1) { var k0 = 1 + rnd(3); seq = [0, 1, 2, 3, 4].map(function (i) { return (k0 + i) * (k0 + i); }); next = (k0 + 5) * (k0 + 5); cands = [next + 1, next - 1, seq[4] + 10, next + (k0 + 5)]; exp = L('같은 수를 두 번 곱한 수예요: ' + (k0 + 5) + ' × ' + (k0 + 5) + ' = ' + next, 'Bir sayının kendisiyle çarpımı: ' + (k0 + 5) + ' × ' + (k0 + 5) + ' = ' + next); }
+    else { var a2 = 2 + rnd(3); seq = [a2]; while (seq.length < 5) seq.push(seq[seq.length - 1] * 2 - 1); next = seq[4] * 2 - 1; cands = [next + 1, next + 2, seq[4] * 2 + 1, next - 2]; exp = L('두 배 한 다음 1을 빼요: ' + seq[4] + ' × 2 − 1 = ' + next, 'İki katını alıp 1 çıkar: ' + seq[4] + ' × 2 − 1 = ' + next); }
+  }
+  var nc = numChoices(next, cands);
+  return { prompt: L('규칙을 찾아 ?에 들어갈 수를 고르세요.', 'Kuralı bul: ? yerine hangi sayı gelir?'), stem: '<div class="big" style="font-size:32px;letter-spacing:1px">' + seq.join(', ') + ', <span style="color:#f08c00">?</span></div>', choices: nc.choices, ans: nc.ans, exp: exp };
+};
+HARD.mult = function (lv) {
+  var nc, stem, prompt, exp;
+  if (lv === 4) {
+    var a = 2 + rnd(8), b = 2 + rnd(8), c = a * b;
+    nc = numChoices(b, [b + 1, b - 1, b + 2, a]);
+    stem = '<div class="big">' + c + ' ÷ ' + a + ' = <span style="color:#f08c00">?</span></div>';
+    prompt = L('나눗셈을 해 보세요.', 'Bölme işlemini yap.');
+    exp = L(a + ' × ' + b + ' = ' + c + ', 그래서 ' + c + ' ÷ ' + a + ' = ' + b, a + ' × ' + b + ' = ' + c + ', yani ' + c + ' ÷ ' + a + ' = ' + b);
+  } else {
+    var per = 3 + rnd(7), packs = 3 + rnd(5), total = per * packs, eat = 2 + rnd(Math.min(15, total - 4)), ans = total - eat;
+    nc = numChoices(ans, [total, ans + 1, ans - 1, ans + per]);
+    stem = '<div class="big" style="font-size:54px">🍬</div>';
+    prompt = L('사탕이 한 봉지에 ' + per + '개씩, ' + packs + '봉지 있어요. 그중 ' + eat + '개를 먹었어요. 남은 사탕은 몇 개일까요?', 'Her pakette ' + per + ' şeker var ve ' + packs + ' paket var. Bunlardan ' + eat + ' tanesini yedin. Kaç şeker kaldı?');
+    exp = per + ' × ' + packs + ' = ' + total + ' → ' + total + ' − ' + eat + ' = ' + ans;
+  }
+  return { prompt: prompt, stem: stem, choices: nc.choices, ans: nc.ans, exp: exp };
+};
+['matrix', 'series', 'mirror', 'odd', 'cubes', 'seq', 'mult'].forEach(function (k) {
+  var base = GEN[k];
+  GEN[k] = function (lv) { return lv >= 4 ? HARD[k](lv) : base(lv); };
+});
+
 /* ================= 진행 상태 ================= */
 var pendingLv = null;
 var view = 'home', sess = null, world = null, logOK = false, syncState = '', pushTimer = null, pwInput = '';
 
 function stars(type, lv) { return S.stars[type + '-' + lv] || 0; }
-function worldStars(type) { return stars(type, 1) + stars(type, 2) + stars(type, 3); }
+function worldStars(type) { return PROF.lv.reduce(function (s, lv) { return s + stars(type, lv); }, 0); }
 function totalStars() { return ORDER.reduce(function (s, k) { return s + worldStars(k); }, 0); }
-function unlocked(type, lv) { return S.openAll || lv === 1 || stars(type, lv - 1) >= 1; }
+function unlocked(type, lv) { var i = PROF.lv.indexOf(lv); return S.openAll || i <= 0 || stars(type, PROF.lv[i - 1]) >= 1; }
 function starStr(n) { var s = ''; for (var i = 0; i < 3; i++) s += i < n ? '★' : '☆'; return s; }
 function streak() {
   var set = {}; S.days.forEach(function (d) { set[d] = 1; });
@@ -671,12 +838,14 @@ function startGame(type, lv) {
 function startMock() {
   sndTap();
   var types = ['matrix', 'series', 'mirror', 'odd', 'cubes', 'seq', 'verbal', 'odd', 'matrix', 'series', 'mirror', 'cubes'];
-  sess = { kind: 'q', mock: true, plan: shuffle(types), lv: 2, n: 12, i: 0, first: 0, coins: 0, marks: [], t0: Date.now(), by: {} };
+  if (PROF.mockN > 12) types = types.concat(['seq', 'verbal', 'matrix']);
+  sess = { kind: 'q', mock: true, plan: shuffle(types), lv: PROF.lv[1], n: PROF.mockN, i: 0, first: 0, coins: 0, marks: [], t0: Date.now(), by: {} };
   newQ(); view = 'play'; render();
 }
+function mockLv(i) { return i >= Math.round(PROF.mockN * 2 / 3) ? PROF.lv[2] : PROF.lv[1]; }
 function newQ() {
   var type = sess.mock ? sess.plan[sess.i] : sess.type;
-  var lv = sess.mock ? (sess.i >= 8 ? 3 : 2) : sess.lv;
+  var lv = sess.mock ? mockLv(sess.i) : sess.lv;
   sess.cur = GEN[type](lv); sess.cur.type = type; sess.wrong = []; sess.state = 'ask';
   if (S.tts) setTimeout(function () { speak(sess.cur.say || sess.cur.prompt); }, 250);
 }
@@ -688,7 +857,7 @@ function choose(i) {
   var q = sess.cur;
   if (sess.state !== 'ask' && sess.state !== 'retry') return;
   if (sess.wrong.indexOf(i) >= 0) return;
-  var lv = sess.mock ? (sess.i >= 8 ? 3 : 2) : sess.lv;
+  var lv = sess.mock ? mockLv(sess.i) : sess.lv;
   if (i === q.ans) {
     if (sess.state === 'ask') { sess.first++; sess.coins += 2; sess.marks.push('g'); sess.say = msg(PRAISE); logOne(q.type, lv, true); if (sess.mock) sess.by[q.type] = (sess.by[q.type] || 0) + 1; }
     else { sess.coins += 1; sess.marks.push('y'); sess.say = msg(PRAISE2); }
@@ -713,10 +882,11 @@ function endSession() {
   if (sess.mock) {
     S.mocks.push({ d: isoDay(), s: sess.first, n: sess.n, secs: r.secs });
     if (S.mocks.length > 30) S.mocks = S.mocks.slice(-30);
-    r.stars = sess.first >= 11 ? 3 : sess.first >= 9 ? 2 : sess.first >= 6 ? 1 : 0;
+    var ratio = sess.first / sess.n;
+    r.stars = ratio >= 0.9 ? 3 : ratio >= 0.75 ? 2 : ratio >= 0.5 ? 1 : 0;
     r.by = sess.by; r.plan = sess.plan;
   } else if (sess.kind === 'code') {
-    var th = sess.lv === 1 ? [6, 11, 16] : [6, 10, 14];
+    var th = { 1: [6, 11, 16], 2: [6, 10, 14], 3: [6, 10, 14], 4: [8, 13, 18], 5: [8, 12, 16] }[sess.lv];
     r.stars = sess.got >= th[2] ? 3 : sess.got >= th[1] ? 2 : sess.got >= th[0] ? 1 : 0;
     r.got = sess.got;
   } else if (sess.kind === 'span') {
@@ -753,12 +923,12 @@ function confetti() {
 
 /* 숫자 기억 */
 function startSpan(lv) {
-  sess = { kind: 'span', type: 'span', lv: lv, n: 5, i: 0, first: 0, coins: 0, marks: [], t0: Date.now(), len: lv === 3 ? 4 : 3, maxLen: 0 };
+  sess = { kind: 'span', type: 'span', lv: lv, n: 5, i: 0, first: 0, coins: 0, marks: [], t0: Date.now(), len: { 1: 3, 2: 3, 3: 4, 4: 5, 5: 5 }[lv] || 3, maxLen: 0 };
   view = 'play'; spanTrial();
 }
 function spanTrial() {
   var seq = []; for (var i = 0; i < sess.len; i++) { var d; do { d = rnd(10); } while (seq.length && d === seq[seq.length - 1]); seq.push(d); }
-  var back = sess.lv === 3 || (sess.lv === 2 && sess.i % 2 === 1);
+  var back = sess.lv === 3 || sess.lv === 5 || ((sess.lv === 2 || sess.lv === 4) && sess.i % 2 === 1);
   sess.cur = { seq: seq, back: back, ans: (back ? seq.slice().reverse() : seq).join('') };
   sess.input = ''; sess.state = 'show'; sess.step = -1; render();
   spanTick();
@@ -796,7 +966,7 @@ var SYMC = ['#f59f00', '#e03131', '#2f9e44', '#1971c2', '#9c36b5', '#e64980', '#
 function startCode(lv) {
   var n = lv === 1 ? 4 : lv === 2 ? 6 : 9;
   var map = pickN(SYMS.map(function (s, i) { return i; }), n);
-  sess = { kind: 'code', type: 'code', lv: lv, map: map, n: n, got: 0, miss: 0, coins: 0, marks: [], t0: Date.now(), left: lv === 1 ? 60 : 45, first: 0 };
+  sess = { kind: 'code', type: 'code', lv: lv, map: map, n: n, got: 0, miss: 0, coins: 0, marks: [], t0: Date.now(), left: lv === 1 ? 60 : lv === 5 ? 35 : 45, first: 0 };
   sess.cur = 1 + rnd(n); view = 'play'; render();
   sess.timer = setInterval(function () {
     if (!sess || sess.kind !== 'code') return;
@@ -820,6 +990,32 @@ function quit() {
 
 /* ================= 화면 ================= */
 function greet() { var h = new Date().getHours(); return h < 11 ? t('hiMorning') : h < 18 ? t('hiDay') : t('hiEvening'); }
+function peek(id) {
+  var p = PROFILES[id], d = null;
+  if (id === WHO) d = S; else try { d = JSON.parse(localStorage.getItem(p.key)); } catch (e) {}
+  d = d || {}; var st = 0; Object.keys(d.stars || {}).forEach(function (k) { st += d.stars[k]; });
+  var log = d.log || [], ok = log.filter(function (e) { return e.ok; }).length;
+  return { buddy: d.buddy || p.buddy, stars: st, coins: d.coins || 0, n: log.length, acc: log.length ? Math.round(ok / log.length * 100) : 0, mocks: d.mocks || [], days: (d.days || []).length };
+}
+function vWho() {
+  var h = '<div class="card center"><div class="ttl">' + t('who') + '</div><p class="muted">' + t('whoHint') + '</p></div><div class="tiles" style="grid-template-columns:repeat(2,1fr)">';
+  ['jun', 'song'].forEach(function (id) {
+    var p = PROFILES[id], i = peek(id);
+    h += '<button class="tile" style="background:' + p.color + ';min-height:220px;' + (WHO === id ? 'outline:4px solid #845ef7;' : '') + '" onclick="switchTo(\'' + id + '\')">' +
+      '<span class="ti" style="font-size:84px">' + i.buddy + '</span><span style="font-size:30px;font-family:Jua,sans-serif;font-weight:400">' + p.name + '</span>' +
+      '<span class="ts">⭐ ' + i.stars + ' · 🪙 ' + i.coins + '</span><span class="ts" style="color:#6c7293">' + p.age + t('ageMode') + '</span></button>';
+  });
+  return h + '</div>';
+}
+function switchTo(id) {
+  sndTap();
+  if (pushTimer) { clearTimeout(pushTimer); pushTimer = null; pushNow(); }
+  if (sess && sess.timer) clearInterval(sess.timer);
+  sess = null; RES = null; logOK = false; world = null; syncState = '';
+  loadProfile(id); localSave();
+  view = 'home'; render(); window.scrollTo(0, 0);
+  pullNow();
+}
 function vHome() {
   var today = isoDay(), mis = S.mission.d === today ? S.mission : { n: 0, done: false };
   var h = '<div class="hero"><div class="buddy" onclick="speak(t(\'buddyMsg\'));sndTap()">' + S.buddy + '</div><div style="flex:1;position:relative;z-index:1">' +
@@ -834,7 +1030,7 @@ function vHome() {
   function sec(col, label) { return '<div class="sec"><b style="background:' + col + '">' + label + '</b></div>'; }
   h += sec('#f03e3e', t('secBilsem')) + '<div class="tiles">' +
     tile('#fff3bf', '🗺️', t('tMap'), "go('map')") +
-    tile('#ffe3e3', '📝', t('tMock'), "go('mock')", S.mocks.length ? (S.mocks[S.mocks.length - 1].s + '/12') : '') +
+    tile('#ffe3e3', '📝', t('tMock'), "go('mock')", S.mocks.length ? (S.mocks[S.mocks.length - 1].s + '/' + S.mocks[S.mocks.length - 1].n) : '') +
     tile('#e5dbff', GAMES[rec].e, t('tRec'), "openWorld('" + rec + "')", gname(rec), 'NEW') + '</div>';
   h += sec('#7048e8', t('secThink')) + '<div class="tiles">' + ['matrix', 'series', 'mirror', 'odd', 'cubes'].map(gtile).join('') + '</div>';
   h += sec('#f76707', t('secWord')) + '<div class="tiles">' + ['verbal', 'span', 'code'].map(gtile).join('') + '</div>';
@@ -849,9 +1045,9 @@ function vWorld() {
   var g = GAMES[world];
   var h = '<button class="btn alt sm" onclick="go(\'home\')">' + t('back') + '</button>';
   h += '<div class="card" style="border-top:10px solid ' + g.c + ';background:linear-gradient(180deg,' + g.bg + ',#fff)"><div class="worldhead"><span class="big">' + g.e + '</span><div><div class="ttl">' + gname(world) + '</div><div class="muted">' + ginfo(world) + '</div></div></div>' +
-    '<div class="lvls">' + [1, 2, 3].map(function (lv) {
+    '<div class="lvls">' + PROF.lv.map(function (lv) {
       var open = unlocked(world, lv);
-      return '<button class="lvl" style="border-color:' + (open ? g.c : '#dee2e6') + '" ' + (open ? 'onclick="startGame(\'' + world + '\',' + lv + ')"' : 'disabled') + '>' + (open ? '' : '🔒 ') + lv + ' ' + t('level') + '<small>' + starStr(stars(world, lv)) + '</small></button>';
+      return '<button class="lvl" style="border-color:' + (open ? g.c : '#dee2e6') + '" ' + (open ? 'onclick="startGame(\'' + world + '\',' + lv + ')"' : 'disabled') + '>' + (open ? '' : '🔒 ') + dispLv(lv) + ' ' + t('level') + '<small>' + starStr(stars(world, lv)) + '</small></button>';
     }).join('') + '</div>' + (S.openAll ? '' : '<p class="muted center">' + t('locked') + '</p>') +
     '<div class="center"><button class="btn alt sm" onclick="pendingLv=null;view=\'learn\';render()">📖 ' + t('learn') + '</button></div></div>';
   return h;
@@ -859,7 +1055,7 @@ function vWorld() {
 function vLearn() {
   var g = GAMES[world];
   var demo = '';
-  try { var q = GEN[world] && world !== 'span' && world !== 'code' ? GEN[world](1) : null; if (q && q.stem) demo = '<div class="stem">' + q.stem + '</div>'; } catch (e) {}
+  try { var q = GEN[world] && world !== 'span' && world !== 'code' ? GEN[world](PROF.lv[0]) : null; if (q && q.stem) demo = '<div class="stem">' + q.stem + '</div>'; } catch (e) {}
   return '<div class="card center" style="border-top:10px solid ' + g.c + '"><div class="buddy" style="font-size:72px">' + g.e + '</div><div class="ttl">' + gname(world) + '</div>' +
     '<p class="muted" style="font-size:18px;text-align:left">' + ginfo(world) + '</p>' + demo +
     '<button class="say" onclick="speak(ginfo(world))">🔊</button> ' +
@@ -875,9 +1071,9 @@ function vMap() {
   ORDER.forEach(function (k) {
     var g = GAMES[k];
     h += '<div class="maprow" style="border-left-color:' + g.c + '"><span class="e">' + g.e + '</span><span class="n">' + gname(k) + '</span><span class="s">' +
-      [1, 2, 3].map(function (lv) {
+      PROF.lv.map(function (lv) {
         var open = unlocked(k, lv);
-        return '<button style="background:' + (open ? g.bg : '#f1f3f5') + '" ' + (open ? 'onclick="world=\'' + k + '\';startGame(\'' + k + '\',' + lv + ')"' : 'disabled') + '>' + (open ? lv : '🔒') + '<span>' + starStr(stars(k, lv)) + '</span></button>';
+        return '<button style="background:' + (open ? g.bg : '#f1f3f5') + '" ' + (open ? 'onclick="world=\'' + k + '\';startGame(\'' + k + '\',' + lv + ')"' : 'disabled') + '>' + (open ? dispLv(lv) : '🔒') + '<span>' + starStr(stars(k, lv)) + '</span></button>';
       }).join('') + '</span></div>';
   });
   return h;
@@ -943,7 +1139,7 @@ function vCode() {
 
 function vResult() {
   var r = RES, good = r.stars >= 1;
-  var h = '<div class="card center"><div class="buddy" style="font-size:80px">' + (good ? '🥳' : S.buddy) + '</div><div class="ttl">' + (r.mock ? t('mockTitle') : gname(r.type) + ' · ' + r.lv + ' ' + t('level')) + '</div>';
+  var h = '<div class="card center"><div class="buddy" style="font-size:80px">' + (good ? '🥳' : S.buddy) + '</div><div class="ttl">' + (r.mock ? t('mockTitle') : gname(r.type) + ' · ' + dispLv(r.lv) + ' ' + t('level')) + '</div>';
   h += '<div class="stars">' + [0, 1, 2].map(function (i) { return '<span style="animation-delay:' + (0.2 + i * 0.25) + 's">' + (i < r.stars ? '★' : '☆') + '</span>'; }).join('') + '</div>';
   if (r.got !== undefined) h += '<p style="font-size:22px;font-weight:900">' + t('got') + ': ' + r.got + '</p>';
   else h += '<p style="font-size:22px;font-weight:900">' + r.first + ' / ' + r.n + ' ' + t('firstTry') + '</p>';
@@ -958,7 +1154,8 @@ function vResult() {
   if (r.mock) h += '<button class="btn alt" onclick="go(\'mock\')">' + t('again') + '</button>';
   else {
     h += '<button class="btn alt" onclick="startGame(\'' + r.type + '\',' + r.lv + ')">' + t('again') + '</button>';
-    if (r.lv < 3 && unlocked(r.type, r.lv + 1)) h += '<button class="btn" onclick="startGame(\'' + r.type + '\',' + (r.lv + 1) + ')">' + t('nextLv') + '</button>';
+    var nl = PROF.lv[PROF.lv.indexOf(r.lv) + 1];
+    if (nl && unlocked(r.type, nl)) h += '<button class="btn" onclick="startGame(\'' + r.type + '\',' + nl + ')">' + t('nextLv') + '</button>';
   }
   h += '<button class="btn green" onclick="go(\'home\')">🏠 ' + t('home') + '</button></div>';
   return h;
@@ -983,11 +1180,18 @@ function vLib() {
   return h;
 }
 
-var PLAN = [
+var PLANS = {};
+PLANS.jun = [
   { ko: '1주차 · 놀이 익히기', tr: '1. Hafta · Oyunları tanı', d: ['matrix:1', 'series:1', 'mirror:1', 'odd:1', 'cubes:1', 'verbal:1', 'span:1'] },
   { ko: '2주차 · 규칙 찾기 연습', tr: '2. Hafta · Kural bulma', d: ['matrix:2', 'seq:2', 'mirror:2', 'code:1', 'cubes:2', 'verbal:2', 'mock'] },
   { ko: '3주차 · 한 단계 위로', tr: '3. Hafta · Bir seviye yukarı', d: ['series:2', 'odd:2', 'matrix:3', 'span:2', 'mirror:3', 'code:2', 'mock'] },
   { ko: '4주차 · 실전 감각', tr: '4. Hafta · Sınav havası', d: ['cubes:3', 'series:3', 'odd:3', 'verbal:3', 'span:3', 'code:3', 'mock'] }
+];
+PLANS.song = [
+  { ko: '1주차 · 출발 점검', tr: '1. Hafta · Başlangıç kontrolü', d: ['matrix:3', 'series:3', 'mirror:3', 'odd:3', 'cubes:3', 'verbal:3', 'span:3'] },
+  { ko: '2주차 · 규칙 두 개 동시에', tr: '2. Hafta · Aynı anda iki kural', d: ['matrix:4', 'seq:4', 'mirror:4', 'code:4', 'cubes:4', 'verbal:4', 'mock'] },
+  { ko: '3주차 · 머릿속으로 돌리기', tr: '3. Hafta · Zihinde döndürme', d: ['series:4', 'odd:4', 'matrix:5', 'span:4', 'mirror:5', 'mult:4', 'mock'] },
+  { ko: '4주차 · 최고 단계 도전', tr: '4. Hafta · En üst seviye', d: ['cubes:5', 'series:5', 'odd:5', 'verbal:5', 'seq:5', 'code:5', 'mock'] }
 ];
 function ddayHTML() {
   var days = Math.ceil((EXAM_DAY - new Date()) / 86400000);
@@ -996,12 +1200,12 @@ function ddayHTML() {
 function vPlan() {
   var h = '<button class="btn alt sm" onclick="go(\'home\')">' + t('back') + '</button>' + ddayHTML();
   h += '<div class="card"><div class="ttl">' + t('planTitle') + '</div><p class="muted">' + t('planHint') + '</p></div>';
-  PLAN.forEach(function (w, wi) {
+  PLANS[WHO].forEach(function (w, wi) {
     h += '<div class="card"><b style="font-size:18px">' + w[S.lang] + '</b>';
     w.d.forEach(function (tok, di) {
       var key = wi + '-' + di, label, go2;
       if (tok === 'mock') { label = '📝 ' + t('tMock'); go2 = "startMock()"; }
-      else { var p = tok.split(':'); label = GAMES[p[0]].e + ' ' + gname(p[0]) + ' ' + p[1] + ' ' + t('level'); go2 = "world='" + p[0] + "';startGame('" + p[0] + "'," + p[1] + ")"; }
+      else { var p = tok.split(':'); label = GAMES[p[0]].e + ' ' + gname(p[0]) + ' ' + dispLv(+p[1]) + ' ' + t('level'); go2 = "world='" + p[0] + "';startGame('" + p[0] + "'," + p[1] + ")"; }
       h += '<label class="chk"><input type="checkbox" ' + (S.done[key] ? 'checked' : '') + ' onchange="S.done[\'' + key + '\']=this.checked;save()"><span>' + (di + 1) + t('day') + ' · ' + label + '</span><button class="btn alt sm" onclick="event.preventDefault();' + go2 + '">' + t('start') + '</button></label>';
     });
     h += '</div>';
@@ -1016,12 +1220,17 @@ function vParent() {
       '<div class="pad">' + [1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (d) { return '<button onclick="pwKey(\'' + d + '\')">' + d + '</button>'; }).join('') +
       '<button onclick="pwKey(\'del\')" style="font-size:18px">⌫</button><button onclick="pwKey(\'0\')">0</button><button onclick="go(\'home\')" style="font-size:18px">✕</button></div><div id="pwmsg"></div></div>';
   }
-  var h = '<div class="center"><button class="btn alt sm" onclick="logOK=false;go(\'home\')">🔒 ' + t('lock') + '</button></div>' + ddayHTML();
+  var h = '<div class="center"><button class="btn alt sm" onclick="logOK=false;go(\'home\')">🔒 ' + t('lock') + '</button></div>';
+  h += '<div class="card"><b style="font-size:18px">👨‍👩‍👦 ' + t('kids') + '</b>' + ['jun', 'song'].map(function (id) {
+    var p = PROFILES[id], i = peek(id), lm = i.mocks.length ? i.mocks[i.mocks.length - 1] : null;
+    return '<div class="statrow"><b>' + i.buddy + ' ' + p.name + ' (' + p.age + t('ageMode') + ')</b><br><span class="muted">⭐ ' + i.stars + ' · ' + i.n + ' ' + L('문제', 'soru') + ' · ' + i.acc + '% · 📅 ' + i.days + L('일', ' gün') + (lm ? ' · 📝 ' + lm.s + '/' + lm.n : '') + '</span></div>';
+  }).join('') + '<button class="btn alt sm" onclick="go(\'who\')">' + t('switchKid') + '</button></div>' + ddayHTML();
+  h += '<div class="card"><b style="font-size:18px">' + NAME + '</b></div>';
   h += '<div class="card"><b style="font-size:18px">' + t('pStats') + '</b>' + ORDER.map(function (k) {
     var L2 = S.log.filter(function (e) { return e.t === k; }), n = L2.length, c = L2.filter(function (e) { return e.ok; }).length, p = n ? Math.round(c / n * 100) : 0;
     return '<div class="statrow">' + GAMES[k].e + ' <b>' + gname(k) + '</b> ' + (n ? c + '/' + n + ' (' + p + '%)' : '–') + ' · ⭐' + worldStars(k) + '/9<div class="bar"><i style="width:' + p + '%"></i></div></div>';
   }).join('') + '</div>';
-  var rec = S.log.slice(-12).reverse().map(function (e) { return e.d + ' · ' + GAMES[e.t].e + ' ' + gname(e.t) + ' ' + e.lv + ' · ' + (e.ok ? '⭕' : '❌'); }).join('<br>');
+  var rec = S.log.slice(-12).reverse().map(function (e) { return e.d + ' · ' + GAMES[e.t].e + ' ' + gname(e.t) + ' ' + (dispLv(e.lv) || e.lv) + ' · ' + (e.ok ? '⭕' : '❌'); }).join('<br>');
   h += '<div class="card"><b style="font-size:18px">' + t('pRecent') + '</b><p class="muted">' + (rec || t('none')) + '</p></div>';
   function sw(key, label) { return '<div class="toggle"><span>' + label + '</span><button class="sw' + (S[key] ? ' on' : '') + '" onclick="S[\'' + key + '\']=!S[\'' + key + '\'];save();render()"></button></div>'; }
   h += '<div class="card"><b style="font-size:18px">' + t('pSettings') + '</b>' + sw('openAll', t('pOpenAll')) + sw('sound', t('pSound')) + sw('tts', t('pTts')) + '</div>';
@@ -1044,7 +1253,7 @@ function pwKey(k) {
 function resetAll() {
   var keep = { syncId: S.syncId, lang: S.lang };
   S = keep; ['stars', 'seen', 'done'].forEach(function (k) { S[k] = {}; });
-  S.log = []; S.mocks = []; S.days = []; S.coins = 0; S.totalCoins = 0; S.mission = { d: '', n: 0, done: false }; S.openAll = true; S.sound = true; S.tts = false; S.buddy = '🐣';
+  S.log = []; S.mocks = []; S.days = []; S.coins = 0; S.totalCoins = 0; S.mission = { d: '', n: 0, done: false }; S.openAll = true; S.sound = true; S.tts = false; S.buddy = PROF.buddy;
   save(); logOK = false; go('home');
 }
 
@@ -1074,14 +1283,17 @@ function showSync() { var e = document.getElementById('syncmsg'); if (e) e.textC
 function schedulePush() { if (!S.syncId) return; clearTimeout(pushTimer); pushTimer = setTimeout(pushNow, 1500); }
 function pushNow() {
   if (!S.syncId) return;
+  var st = S, key = PROF.key;
   syncState = 'busy'; showSync();
-  return rpc('put_progress', { p_id: S.syncId, p_data: progressData() })
-    .then(function (ts) { S.remoteTs = Date.parse(ts) || Date.now(); syncState = 'ok'; localSave(); showSync(); })
+  return rpc('put_progress', { p_id: st.syncId, p_data: progressData() })
+    .then(function (ts) { st.remoteTs = Date.parse(ts) || Date.now(); try { localStorage.setItem(key, JSON.stringify(st)); } catch (e) {} if (st === S) { syncState = 'ok'; showSync(); } })
     .catch(function () { syncState = 'fail'; showSync(); });
 }
 function pullNow() {
   if (!S.syncId) return Promise.resolve();
+  var st = S;
   return rpc('get_progress', { p_id: S.syncId }).then(function (rows) {
+    if (st !== S) return;
     if (rows && rows.length) {
       var ts = Date.parse(rows[0].updated_at);
       if (ts > (S.remoteTs || 0)) { applyProgress(rows[0].data); S.remoteTs = ts; localSave(); if (!sess) render(); }
@@ -1119,18 +1331,19 @@ function render() {
   document.getElementById('ttl').textContent = t('title');
   document.getElementById('langBtn').textContent = t('lang');
   document.getElementById('coinChip').textContent = '🪙 ' + S.coins;
+  document.getElementById('whoBtn').textContent = S.buddy + ' ' + NAME + ' ⇄';
   var tabs = [['home', '🏠', 'navHome'], ['map', '🗺️', 'navMap'], ['album', '🎁', 'navAlbum'], ['parent', '👨‍👩‍👦', 'navParent']];
   var active = { world: 'home', learn: 'home', lib: 'home', plan: 'home', mock: 'home', play: 'map', result: 'map' }[view] || view;
   document.getElementById('nav').innerHTML = tabs.map(function (x) { return '<button class="' + (active === x[0] ? 'on' : '') + '" onclick="if(sess&&sess.timer)clearInterval(sess.timer);sess=null;go(\'' + x[0] + '\')"><i>' + x[1] + '</i>' + t(x[2]) + '</button>'; }).join('');
-  var V = { home: vHome, world: vWorld, learn: vLearn, map: vMap, mock: vMock, play: vPlay, result: vResult, album: vAlbum, lib: vLib, plan: vPlan, parent: vParent }[view] || vHome;
+  var V = { who: vWho, home: vHome, world: vWorld, learn: vLearn, map: vMap, mock: vMock, play: vPlay, result: vResult, album: vAlbum, lib: vLib, plan: vPlan, parent: vParent }[view] || vHome;
   if (view === 'play' && !sess) V = vHome;
   if (view === 'result' && !RES) V = vHome;
   document.getElementById('app').innerHTML = V();
 }
 
 loadFromHash();
-if (!S.syncId) { S.syncId = newSyncId(); }
 localSave();
+view = 'who';
 render();
 pullNow();
 document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && !sess) pullNow(); });
