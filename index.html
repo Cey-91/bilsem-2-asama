@@ -81,6 +81,7 @@ button,input,textarea{font-family:"Nunito","Jua",-apple-system,"Apple SD Gothic 
 .stem{margin:14px 0 4px;display:flex;justify-content:center}
 .opts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}
 .opts.four{grid-template-columns:repeat(4,1fr)}
+.opts.one{grid-template-columns:1fr}.opts.one .opt{font-size:19px;justify-content:flex-start;text-align:left;min-height:58px}
 @media (max-width:520px){.opts.four{grid-template-columns:repeat(2,1fr)}}
 .opt{border:3px solid #dbe4ff;background:#fff;border-radius:20px;padding:10px;min-height:72px;font-size:24px;font-weight:900;color:#2b2d42;box-shadow:0 4px 0 rgba(54,79,199,.12);display:flex;align-items:center;justify-content:center}
 .opt svg{width:100%;max-width:130px;height:auto}
@@ -211,12 +212,12 @@ function sndOk() { tone([523, 659, 784], 0.11, 'triangle'); }
 function sndTry() { tone([330, 262], 0.14, 'sine'); }
 function sndWin() { tone([523, 659, 784, 1047, 784, 1047], 0.1, 'triangle'); }
 function sndTap() { tone([660], 0.05, 'sine'); }
-function speak(text) {
+function speak(text, lang) {
   try {
     if (!window.speechSynthesis) return;
     speechSynthesis.cancel();
     var u = new SpeechSynthesisUtterance(text);
-    u.lang = tr() ? 'tr-TR' : 'ko-KR'; u.rate = 0.9;
+    u.lang = lang || (tr() ? 'tr-TR' : 'ko-KR'); u.rate = 0.9;
     speechSynthesis.speak(u);
   } catch (e) {}
 }
@@ -227,7 +228,7 @@ var T = {
     title: '{n}의 BİLSEM 마을', lang: 'Türkçe', navHome: '메인', navMap: '모험 지도', navAlbum: '스티커', navParent: '부모',
     hiMorning: '좋은 아침, {n}!', hiDay: '안녕, {n}!', hiEvening: '좋은 저녁, {n}!',
     streak: '일 연속', mission: '오늘의 미션: 놀이 3개 끝내기', missionDone: '오늘의 미션 완료! 🎉 보너스 코인 +3',
-    secBilsem: 'BİLSEM 준비', secThink: '생각 놀이', secWord: '말과 기억', secSchool: '학교 공부', secMine: '내 보물',
+    secBilsem: 'BİLSEM 준비', secThink: '생각 놀이', secWord: '말과 기억', secSchool: '과목 공부', secMine: '내 보물',
     tMap: '모험 지도', tMock: '모의 시험', tRec: '오늘의 추천', tLib: '개념 도서관', tAlbum: '스티커 앨범', tPlan: '주간 계획',
     level: '단계', start: '시작!', learn: '먼저 알아보기', back: '← 돌아가기', home: '메인으로', again: '다시 하기', nextLv: '다음 단계',
     q: '문제', of: '/', listen: '듣기', next: '다음 →', finish: '결과 보기', quit: '그만하기',
@@ -255,7 +256,7 @@ var T = {
     title: 'BİLSEM Köyü · {n}', lang: '한국어', navHome: 'Ana sayfa', navMap: 'Harita', navAlbum: 'Çıkartma', navParent: 'Ebeveyn',
     hiMorning: 'Günaydın, {n}!', hiDay: 'Merhaba, {n}!', hiEvening: 'İyi akşamlar, {n}!',
     streak: ' gün üst üste', mission: 'Günün görevi: 3 oyunu bitir', missionDone: 'Günün görevi tamam! 🎉 Bonus +3 jeton',
-    secBilsem: 'BİLSEM hazırlık', secThink: 'Düşünme oyunları', secWord: 'Kelime ve hafıza', secSchool: 'Okul desteği', secMine: 'Hazinelerim',
+    secBilsem: 'BİLSEM hazırlık', secThink: 'Düşünme oyunları', secWord: 'Kelime ve hafıza', secSchool: 'Dersler', secMine: 'Hazinelerim',
     tMap: 'Macera haritası', tMock: 'Deneme sınavı', tRec: 'Bugünün önerisi', tLib: 'Kavram kütüphanesi', tAlbum: 'Çıkartma albümü', tPlan: 'Haftalık plan',
     level: 'Seviye', start: 'Başla!', learn: 'Önce öğren', back: '← Geri', home: 'Ana sayfaya', again: 'Tekrar oyna', nextLv: 'Sonraki seviye',
     q: 'Soru', of: '/', listen: 'Dinle', next: 'Sonraki →', finish: 'Sonucu gör', quit: 'Bitir',
@@ -324,9 +325,19 @@ var GAMES = {
   code: { e: '⚡', c: '#f59f00', bg: '#fff3bf', n: ['기호 빨리 찾기', 'Hızlı sembol'],
     info: ['위의 짝 표를 보고 숫자에 맞는 기호를 찾아 눌러요. 빠르면서도 정확하게! 짝을 외우면 더 빨라져요.', 'Üstteki eşleşme tablosuna bakıp sayıya uyan sembole dokunun. Hem hızlı hem doğru! Eşleşmeleri ezberlerseniz daha hızlı olursunuz.'] },
   mult: { e: '✖️', c: '#0ca678', bg: '#c3fae8', n: ['곱셈', 'Çarpma'],
-    info: ['곱셈은 같은 수를 여러 번 더하는 것이에요. 3개씩 4묶음은 3 + 3 + 3 + 3 = 12, 그래서 3 × 4 = 12예요.', 'Çarpma, aynı sayıyı tekrar tekrar toplamaktır. 4 grupta 3’er tane: 3 + 3 + 3 + 3 = 12, yani 3 × 4 = 12.'] }
+    info: ['곱셈은 같은 수를 여러 번 더하는 것이에요. 3개씩 4묶음은 3 + 3 + 3 + 3 = 12, 그래서 3 × 4 = 12예요.', 'Çarpma, aynı sayıyı tekrar tekrar toplamaktır. 4 grupta 3’er tane: 3 + 3 + 3 + 3 = 12, yani 3 × 4 = 12.'] },
+  turk: { e: '📖', c: '#e03131', bg: '#ffe3e3', n: ['튀르키예어', 'Türkçe'],
+    info: ['그림 낱말 → 반대말·비슷한 말 → 바른 맞춤법 → 짧은 글 읽기 → 속담과 관용구 순서로 올라가요. 🔊를 누르면 튀르키예어로 읽어 줘요.', 'Resimli kelimeler → zıt ve eş anlamlılar → doğru yazım → kısa metin okuma → atasözleri ve deyimler diye ilerler. 🔊 düğmesi Türkçe okur.'] },
+  math: { e: '➕', c: '#1098ad', bg: '#c5f6fa', n: ['수학', 'Matematik'],
+    info: ['덧셈·뺄셈 → 자릿값과 두 자리 계산 → 시계 보기·큰 수·문장제 → 분수와 둘레 → 넓이·곱셈·나머지 있는 나눗셈 순서예요. 문제는 매번 새로 만들어져요.', 'Toplama-çıkarma → basamak değeri ve iki basamaklı işlemler → saat okuma, büyük sayılar, problemler → kesirler ve çevre → alan, çarpma ve kalanlı bölme. Sorular her seferinde yeniden üretilir.'] },
+  sci: { e: '🌱', c: '#37b24d', bg: '#d3f9d8', n: ['생활과 과학', 'Hayat Bilgisi / Fen'],
+    info: ['몸과 감각, 계절, 안전에서 시작해 식물과 동물, 물질의 상태, 지구와 우주, 전기, 우리 몸, 힘과 에너지까지 배워요.', 'Duyular, mevsimler ve güvenlikten başlayıp bitkiler, hayvanlar, maddenin hâlleri, Dünya ve uzay, elektrik, vücudumuz, kuvvet ve enerjiye kadar ilerler.'] },
+  eng: { e: '🔤', c: '#f08c00', bg: '#ffec99', n: ['영어', 'İngilizce'],
+    info: ['그림 낱말 → 색·숫자·몸 → 낱말 뜻 → 문장 빈칸 → 짧은 글 읽기 순서예요. 🔊를 누르면 영어 발음을 들을 수 있어요.', 'Resimli kelimeler → renkler, sayılar, vücut → kelime anlamı → cümle tamamlama → kısa metin okuma. 🔊 ile İngilizce telaffuzu dinle.'] },
+  kor: { e: '🇰🇷', c: '#3b5bdb', bg: '#dbe4ff', n: ['한국어', 'Korece'],
+    info: ['그림 낱말 → 바른 맞춤법 → 반대말·높임말·흉내 내는 말 → 헷갈리는 맞춤법 → 속담과 글 읽기 순서예요. 해외에서도 한국어를 꾸준히 지켜요.', 'Resimli kelimeler → doğru yazım → zıt anlam, saygı dili, yansıma sözcükler → karıştırılan yazımlar → atasözleri ve okuma. Yurt dışında da Korece güçlü kalsın.'] }
 };
-var ORDER = ['matrix', 'series', 'mirror', 'odd', 'cubes', 'seq', 'verbal', 'span', 'code', 'mult'];
+var ORDER = ['matrix', 'series', 'mirror', 'odd', 'cubes', 'seq', 'verbal', 'span', 'code', 'mult', 'turk', 'math', 'sci', 'eng', 'kor'];
 function gname(k) { if (k === 'mult' && WHO === 'song') return L('곱셈·나눗셈', 'Çarpma ve bölme'); return GAMES[k].n[tr() ? 1 : 0]; }
 function ginfo(k) {
   if (k === 'mult' && WHO === 'song') return L('나눗셈은 곱셈을 거꾸로 하는 것이에요. 24 ÷ 4는 "4 × 몇 = 24?"를 떠올리면 돼요. 문장 문제는 먼저 곱하고, 그다음 빼거나 더해요.', 'Bölme, çarpmanın tersidir. 24 ÷ 4 için "4 × kaç = 24?" diye düşünün. Problemlerde önce çarpın, sonra çıkarın ya da toplayın.');
@@ -797,6 +808,285 @@ HARD.mult = function (lv) {
   GEN[k] = function (lv) { return lv >= 4 ? HARD[k](lv) : base(lv); };
 });
 
+/* ================= 과목 공부: 튀르키예어 · 수학 · 생활과 과학 · 영어 · 한국어 =================
+   단계 1~3 = 초등 1~3학년(쭌쭌), 단계 3~5 = 초등 3~6학년(쏭). 문제는 모두 직접 쓰고 검토한 고정 문제은행이며,
+   수학만 규칙에 따라 새로 만듭니다. */
+var USED = {};
+function bankPick(key, arr) {
+  var u = USED[key] || (USED[key] = []);
+  if (u.length >= arr.length) u.length = 0;
+  var i; do { i = rnd(arr.length); } while (u.indexOf(i) >= 0);
+  u.push(i); return arr[i];
+}
+function mc(ans, wrongs) {
+  var o = shuffle([ans].concat(wrongs.slice(0, 3)));
+  return { choices: o.map(esc), ans: o.indexOf(ans) };
+}
+function passage(text) { return '<div class="card" style="margin:0;background:#fff9db;font-size:20px;line-height:1.7;font-weight:700;text-align:left">' + esc(text) + '</div>'; }
+function bigEmoji(e) { return '<div style="font-size:96px;line-height:1.1">' + e + '</div>'; }
+
+/* ---------- 튀르키예어 (내용은 튀르키예어) : [문제, 정답, 오답1, 오답2, 오답3, 지문] ---------- */
+var TURK = {
+  1: [['🍎', 'elma', 'armut', 'kalem', 'kedi'], ['🐱', 'kedi', 'köpek', 'kuş', 'balık'], ['🏠', 'ev', 'okul', 'araba', 'top'], ['🚗', 'araba', 'otobüs', 'uçak', 'gemi'],
+    ['☀️', 'güneş', 'ay', 'yıldız', 'bulut'], ['📚', 'kitap', 'defter', 'kalem', 'silgi'], ['🌳', 'ağaç', 'çiçek', 'ot', 'yaprak'], ['🐟', 'balık', 'kuş', 'at', 'inek'],
+    ['⚽', 'top', 'bebek', 'oyuncak', 'kutu'], ['🍞', 'ekmek', 'peynir', 'süt', 'yumurta'], ['👟', 'ayakkabı', 'çorap', 'şapka', 'mont'], ['💧', 'su', 'süt', 'çay', 'ayran']],
+  2: [['"büyük" kelimesinin zıt anlamlısı hangisi?', 'küçük', 'uzun', 'geniş', 'yeni'], ['"sıcak" kelimesinin zıt anlamlısı hangisi?', 'soğuk', 'ılık', 'kuru', 'ağır'],
+    ['"açık" kelimesinin zıt anlamlısı hangisi?', 'kapalı', 'boş', 'kısa', 'yavaş'], ['"gece" kelimesinin zıt anlamlısı hangisi?', 'gündüz', 'akşam', 'yatak', 'uyku'],
+    ['"hızlı" kelimesinin zıt anlamlısı hangisi?', 'yavaş', 'çabuk', 'uzun', 'yorgun'], ['"kirli" kelimesinin zıt anlamlısı hangisi?', 'temiz', 'yeni', 'boş', 'eski'],
+    ['"okul" kelimesinin eş anlamlısı hangisi?', 'mektep', 'sınıf', 'öğretmen', 'ders'], ['"cevap" kelimesinin eş anlamlısı hangisi?', 'yanıt', 'soru', 'sınav', 'kâğıt'],
+    ['"siyah" kelimesinin eş anlamlısı hangisi?', 'kara', 'beyaz', 'ak', 'gri'], ['"beyaz" kelimesinin eş anlamlısı hangisi?', 'ak', 'kara', 'sarı', 'al'],
+    ['"öğrenci" kelimesinin eş anlamlısı hangisi?', 'talebe', 'öğretmen', 'okul', 'sınıf']],
+  3: [['', 'herkes', 'herkez', 'herkas', 'hergez'], ['', 'yalnız', 'yanlız', 'yalınız', 'yanız'], ['', 'şoför', 'şöför', 'şofer', 'soför'], ['', 'yanlış', 'yalnış', 'yanış', 'yanlıs'],
+    ['', 'tren', 'tiren', 'teren', 'trem'], ['', 'kibrit', 'kibirit', 'kiprit', 'kibrid'], ['', 'sürpriz', 'süpriz', 'sürüpriz', 'surpriz'], ['', 'orijinal', 'orjinal', 'orijinel', 'orıjinal'],
+    ['', 'eşofman', 'eşortman', 'eşofmen', 'esofman'], ['', 'direksiyon', 'direksyon', 'dreksiyon', 'direktion'], ['', 'laboratuvar', 'labaratuvar', 'laboratuar', 'laborotuvar']],
+  4: [['Ali okula nasıl gider?', 'Yürüyerek', 'Otobüsle', 'Arabayla', 'Bisikletle', 'Ali her sabah erkenden kalkar. Kahvaltısını yaptıktan sonra dişlerini fırçalar. Sonra çantasını alıp okula yürür. Okul evine çok yakındır.'],
+    ['Ali kahvaltıdan sonra ne yapar?', 'Dişlerini fırçalar', 'Uyur', 'Oyun oynar', 'Televizyon izler', 'Ali her sabah erkenden kalkar. Kahvaltısını yaptıktan sonra dişlerini fırçalar. Sonra çantasını alıp okula yürür. Okul evine çok yakındır.'],
+    ['Pamuk ne renktir?', 'Beyaz', 'Siyah', 'Sarı', 'Gri', 'Zeynep’in bir kedisi var. Kedinin adı Pamuk. Pamuk bembeyaz ve çok tembeldir. Bütün gün pencerenin önünde güneşlenir.'],
+    ['Pamuk bütün gün ne yapar?', 'Güneşlenir', 'Koşar', 'Yüzer', 'Fare yakalar', 'Zeynep’in bir kedisi var. Kedinin adı Pamuk. Pamuk bembeyaz ve çok tembeldir. Bütün gün pencerenin önünde güneşlenir.'],
+    ['Tatile hangi mevsimde gidilmiş?', 'Yaz', 'Kış', 'Sonbahar', 'İlkbahar', 'Yaz tatilinde ailemle İzmir’e gittik. Denizde yüzdük, kumdan kale yaptık. Akşamları sahilde dondurma yedik. Çok eğlenceli bir tatildi.'],
+    ['Akşamları sahilde ne yemişler?', 'Dondurma', 'Pizza', 'Simit', 'Meyve', 'Yaz tatilinde ailemle İzmir’e gittik. Denizde yüzdük, kumdan kale yaptık. Akşamları sahilde dondurma yedik. Çok eğlenceli bir tatildi.'],
+    ['Arılar balı neyden yapar?', 'Çiçeklerin özünden', 'Yapraklardan', 'Sudan', 'Meyvelerden', 'Arılar çiçekten çiçeğe uçar. Çiçeklerin özünü toplayıp kovanlarına götürürler. Bu özden bal yaparlar. Arılar çok çalışkan hayvanlardır.'],
+    ['Metne göre arılar nasıl hayvanlardır?', 'Çalışkan', 'Tembel', 'Korkak', 'Yavaş', 'Arılar çiçekten çiçeğe uçar. Çiçeklerin özünü toplayıp kovanlarına götürürler. Bu özden bal yaparlar. Arılar çok çalışkan hayvanlardır.'],
+    ['Arkadaşları Murat’a ne hediye etmiş?', 'Top', 'Kitap', 'Bisiklet', 'Oyuncak araba', 'Murat’ın doğum günüydü. Arkadaşları ona bir top hediye etti. Annesi çikolatalı bir pasta yaptı. Murat mumları üfledi ve bir dilek tuttu.'],
+    ['Annesi nasıl bir pasta yapmış?', 'Çikolatalı', 'Çilekli', 'Muzlu', 'Limonlu', 'Murat’ın doğum günüydü. Arkadaşları ona bir top hediye etti. Annesi çikolatalı bir pasta yaptı. Murat mumları üfledi ve bir dilek tuttu.']],
+  5: [['"Damlaya damlaya göl olur." atasözü ne anlatır?', 'Küçük birikimler zamanla büyük olur', 'Yağmur çok yağar', 'Göller sudan oluşur', 'Su çabuk biter'],
+    ['"Ağzı kulaklarına varmak" ne demektir?', 'Çok sevinmek', 'Çok konuşmak', 'Kulağı ağrımak', 'Bağırmak'],
+    ['"Göz kulak olmak" ne demektir?', 'Korumak, gözetmek', 'Dikkatle dinlemek', 'Uyumak', 'Saklanmak'],
+    ['"Kulak asmamak" ne demektir?', 'Önemsememek, dinlememek', 'Çok iyi duymak', 'Kulağını kapatmak', 'Bağırmak'],
+    ['"Bugünün işini yarına bırakma." atasözü ne öğütler?', 'İşlerini zamanında yap', 'Yarın dinlen', 'Az çalış', 'Erken uyu'],
+    ['"Sakla samanı, gelir zamanı." atasözü ne anlatır?', 'Gereksiz görünen bir şey bir gün işe yarayabilir', 'Saman hayvanlar içindir', 'Zaman çabuk geçer', 'Eski eşyalar atılmalıdır'],
+    ['"Üzüm üzüme baka baka kararır." atasözü ne anlatır?', 'İnsanlar birbirinden etkilenir', 'Üzüm güneşte kararır', 'Meyveler çabuk bozulur', 'Bağda çalışmak zordur'],
+    ['Metnin ana fikri nedir?', 'Kitap okumak bilgiyi ve hayal gücünü geliştirir', 'Kütüphane haftada bir açılır', 'Elif çok kelime bilir', 'Hayal kurmak zararlıdır', 'Elif kütüphaneden her hafta yeni bir kitap alır. Okudukça yeni kelimeler öğrenir, farklı yerleri hayal eder. Kitaplar sayesinde hem bilgisi artar hem de hayal gücü gelişir.'],
+    ['Bu metinden hangi ders çıkarılır?', 'Çevreyi temiz tutmak hepimizin görevidir', 'Park oyun oynanacak yerdir', 'Poşetler çok faydalıdır', 'Çöpler parkta kalabilir', 'Mert parkta yere atılmış çöpleri gördü. Hemen bir poşet bulup çöpleri topladı. Arkadaşları da ona yardım etti. Kısa sürede park tertemiz oldu.'],
+    ['"Etekleri zil çalmak" ne demektir?', 'Çok sevinmek', 'Dans etmek', 'Telaşlanmak', 'Üşümek']]
+};
+GEN.turk = function (lv) {
+  var it = bankPick('turk' + lv, TURK[lv]), m = mc(it[1], it.slice(2, 5)), prompt, stem = '';
+  if (lv === 1) { prompt = L('그림에 맞는 튀르키예어 낱말을 고르세요.', 'Resme uygun kelimeyi seç.'); stem = bigEmoji(it[0]); }
+  else if (lv === 3) prompt = L('바르게 쓴 튀르키예어 낱말을 고르세요.', 'Doğru yazılmış kelimeyi seç.');
+  else { prompt = it[0]; if (it[5]) stem = passage(it[5]); }
+  return { prompt: prompt, stem: stem, choices: m.choices, ans: m.ans, exp: L('정답: ', 'Doğrusu: ') + it[1], say: lv === 1 ? it[1] : (it[5] ? it[5] + ' ' + it[0] : prompt), sayLang: 'tr-TR' };
+};
+
+/* ---------- 한국어 (내용은 한국어) ---------- */
+var KOR = {
+  1: [['🍎', '사과', '배', '포도', '수박'], ['🐶', '강아지', '고양이', '토끼', '병아리'], ['🏫', '학교', '병원', '시장', '공원'], ['🚌', '버스', '기차', '택시', '자전거'],
+    ['✏️', '연필', '지우개', '공책', '가위'], ['🌙', '달', '해', '별', '구름'], ['🐘', '코끼리', '기린', '사자', '하마'], ['🍌', '바나나', '딸기', '참외', '귤'],
+    ['☂️', '우산', '모자', '장갑', '가방'], ['👓', '안경', '시계', '반지', '목걸이'], ['🦋', '나비', '벌', '잠자리', '개미'], ['❄️', '눈', '비', '바람', '번개']],
+  2: [['', '깨끗이', '깨끗히', '깨끄시', '깨끋이'], ['', '숟가락', '숫가락', '숟까락', '숫까락'], ['', '읽어요', '일거요', '읽거요', '이거요'], ['', '했어요', '햇어요', '했서요', '해써요'],
+    ['', '놀이터', '노리터', '놀이토', '논이터'], ['', '많이', '만이', '마니', '많히'], ['', '같이', '가치', '갇이', '갓이'], ['', '웃어요', '우서요', '웃서요', '운어요'],
+    ['', '앉아요', '안자요', '안아요', '앉자요'], ['', '선생님', '선생임', '성생님', '선샌님'], ['', '오랜만에', '오랫만에', '오렌만에', '오랜마네']],
+  3: [['"크다"의 반대말은?', '작다', '많다', '높다', '길다'], ['"올라가다"의 반대말은?', '내려가다', '들어가다', '나가다', '지나가다'], ['"기쁘다"의 반대말은?', '슬프다', '즐겁다', '반갑다', '무섭다'],
+    ['"밥"의 높임말은?', '진지', '반찬', '간식', '국'], ['"자다"의 높임말은?', '주무시다', '드시다', '계시다', '가시다'], ['"나이"의 높임말은?', '연세', '성함', '댁', '생신'],
+    ['"말"의 높임말은?', '말씀', '진지', '성함', '연세'], ['토끼가 뛰는 모양을 나타내는 말은?', '깡충깡충', '엉금엉금', '뒤뚱뒤뚱', '살금살금'],
+    ['거북이가 기어가는 모양을 나타내는 말은?', '엉금엉금', '깡충깡충', '훨훨', '펄쩍펄쩍'], ['비가 많이 쏟아지는 소리를 나타내는 말은?', '주룩주룩', '보슬보슬', '쨍쨍', '솔솔']],
+  4: [['이제 집에 가도 (   ).', '돼', '되', '대', '데'], ['나는 아직 밥을 (   ) 먹었어.', '안', '않', '앉', '안해'], ['동생은 숙제를 하지 (   ).', '않았다', '안았다', '않았따', '안앗다'],
+    ['퀴즈의 정답을 모두 (   ).', '맞혔다', '맞췄다', '마쳤다', '맞쳤다'], ['퍼즐 조각을 하나씩 (   ).', '맞췄다', '맞혔다', '마쳤다', '맞쳤다'], ['오늘 숙제를 다 (   ).', '마쳤다', '맞혔다', '맞췄다', '맞쳤다'],
+    ['(   ) 기분이 좋다.', '왠지', '웬지', '왼지', '웬찌'], ['(   )이야? 깜짝 놀랐어!', '웬일', '왠일', '웬지일', '왼일'], ['아이스크림이 (   ) 녹았다.', '금세', '금새', '금쌔', '끔새'], ['(   ) 동안 여행을 다녀왔다.', '며칠', '몇일', '몇칠', '멷일']],
+  5: [['"가는 말이 고와야 오는 말이 곱다"의 뜻은?', '내가 남에게 좋게 말해야 남도 나에게 좋게 말한다', '말을 타고 천천히 가야 한다', '말을 많이 해야 친구가 생긴다', '고운 옷을 입어야 한다'],
+    ['"티끌 모아 태산"의 뜻은?', '작은 것도 모으면 크게 된다', '산은 먼지로 만들어졌다', '청소를 자주 해야 한다', '높은 산에 올라야 한다'],
+    ['"소 잃고 외양간 고친다"의 뜻은?', '일이 벌어진 뒤에 고쳐도 소용없다', '소를 잘 돌봐야 한다', '집은 튼튼해야 한다', '잃어버린 것은 꼭 찾아야 한다'],
+    ['"발 없는 말이 천 리 간다"의 뜻은?', '말은 빨리 멀리 퍼지니 조심해야 한다', '말은 다리가 없어도 빠르다', '멀리 여행을 가야 한다', '걷기는 건강에 좋다'],
+    ['"세 살 버릇 여든까지 간다"의 뜻은?', '어릴 때 든 버릇은 고치기 어렵다', '세 살 때가 가장 중요하다', '여든 살까지 살아야 한다', '나쁜 버릇은 금방 고쳐진다'],
+    ['"우물 안 개구리"는 어떤 사람을 말할까요?', '넓은 세상을 모르고 자기만 옳다고 여기는 사람', '우물에 사는 개구리', '물을 좋아하는 사람', '혼자 있기 좋아하는 사람'],
+    ['"낫 놓고 기역 자도 모른다"의 뜻은?', '아주 쉬운 것도 모를 만큼 무식하다', '농사를 모른다', '글씨를 잘 쓴다', '연장을 잘 다룬다'],
+    ['이 글의 중심 생각은?', '꾸준히 하면 어려운 일도 즐거워질 수 있다', '일기는 저녁에만 써야 한다', '민지는 글쓰기를 싫어한다', '일기장은 비싸다', '민지는 매일 저녁 일기를 쓴다. 처음에는 쓸 말이 없어 힘들었지만, 하루 동안 있었던 일을 떠올리다 보니 점점 쓰는 것이 즐거워졌다. 이제는 일기장을 펼치는 시간이 가장 기다려진다.'],
+    ['민지가 처음에 일기 쓰기를 힘들어한 까닭은?', '쓸 말이 없어서', '시간이 없어서', '일기장이 없어서', '글씨를 못 써서', '민지는 매일 저녁 일기를 쓴다. 처음에는 쓸 말이 없어 힘들었지만, 하루 동안 있었던 일을 떠올리다 보니 점점 쓰는 것이 즐거워졌다. 이제는 일기장을 펼치는 시간이 가장 기다려진다.'],
+    ['글쓴이가 하고 싶은 말은?', '작은 습관으로 물을 아끼자', '지구에는 마실 물이 많다', '샤워를 자주 하자', '컵은 꼭 사야 한다', '지구의 물 가운데 우리가 마실 수 있는 물은 아주 적다. 그래서 양치할 때 컵을 쓰고, 샤워 시간을 줄이는 것처럼 작은 습관으로 물을 아껴야 한다.']]
+};
+GEN.kor = function (lv) {
+  var it = bankPick('kor' + lv, KOR[lv]), m = mc(it[1], it.slice(2, 5)), prompt, stem = '';
+  if (lv === 1) { prompt = L('그림에 맞는 낱말을 고르세요.', 'Resme uygun Korece kelimeyi seç.'); stem = bigEmoji(it[0]); }
+  else if (lv === 2) prompt = L('바르게 쓴 낱말을 고르세요.', 'Doğru yazılmış Korece kelimeyi seç.');
+  else if (lv === 4) prompt = L('(   )에 알맞은 말을 고르세요.\n', 'Boşluğa uygun Korece kelimeyi seç.\n') + it[0];
+  else { prompt = it[0]; if (it[5]) stem = passage(it[5]); }
+  return { prompt: prompt, stem: stem, choices: m.choices, ans: m.ans, exp: L('정답: ', 'Doğrusu: ') + it[1], say: lv === 1 ? it[1] : (it[5] ? it[5] + ' ' + it[0] : it[0] || it[1]), sayLang: 'ko-KR' };
+};
+
+/* ---------- 영어 ---------- */
+var ENGV = {
+  1: [['🍎', 'apple', '사과', 'elma'], ['🐱', 'cat', '고양이', 'kedi'], ['🐶', 'dog', '개', 'köpek'], ['🐟', 'fish', '물고기', 'balık'], ['🍌', 'banana', '바나나', 'muz'], ['🚗', 'car', '자동차', 'araba'],
+    ['🏠', 'house', '집', 'ev'], ['☀️', 'sun', '해', 'güneş'], ['📚', 'book', '책', 'kitap'], ['⚽', 'ball', '공', 'top'], ['🐦', 'bird', '새', 'kuş'], ['🌳', 'tree', '나무', 'ağaç']],
+  2: [['🔴', 'red', '빨간색', 'kırmızı'], ['🔵', 'blue', '파란색', 'mavi'], ['🟢', 'green', '초록색', 'yeşil'], ['🟡', 'yellow', '노란색', 'sarı'], ['👁️', 'eye', '눈', 'göz'], ['👂', 'ear', '귀', 'kulak'],
+    ['✋', 'hand', '손', 'el'], ['🦶', 'foot', '발', 'ayak'], ['3️⃣', 'three', '셋', 'üç'], ['5️⃣', 'five', '다섯', 'beş'], ['🔟', 'ten', '열', 'on'], ['👃', 'nose', '코', 'burun']],
+  3: [['✏️', 'pencil', '연필', 'kalem'], ['🪑', 'chair', '의자', 'sandalye'], ['🚪', 'door', '문', 'kapı'], ['🥛', 'milk', '우유', 'süt'], ['🍞', 'bread', '빵', 'ekmek'], ['🌧️', 'rain', '비', 'yağmur'],
+    ['🕐', 'clock', '시계', 'saat'], ['🎒', 'bag', '가방', 'çanta'], ['🏫', 'school', '학교', 'okul'], ['🌙', 'moon', '달', 'ay'], ['🍳', 'egg', '달걀', 'yumurta'], ['🛏️', 'bed', '침대', 'yatak']]
+};
+var ENGS = [['I ___ a student.', 'am', 'is', 'are', 'be'], ['She ___ a cat.', 'has', 'have', 'am', 'are'], ['They ___ playing football.', 'are', 'is', 'am', 'be'],
+  ['This is ___ apple.', 'an', 'a', 'two', 'many'], ['I like ___. 🍌', 'bananas', 'apples', 'dogs', 'cars'], ['What color is the sky? It is ___.', 'blue', 'green', 'red', 'black'],
+  ['A dog has ___ legs.', 'four', 'two', 'six', 'eight'], ['Good ___! 🌙😴', 'night', 'morning', 'afternoon', 'birthday'], ['I ___ to school every day.', 'go', 'goes', 'going', 'gone'],
+  ['He ___ milk every morning.', 'drinks', 'drink', 'drinking', 'to drink']];
+var ENGR = [['What is the dog’s name?', 'Max', 'Tom', 'Park', 'Brown', 'Tom has a small dog. Its name is Max. Max is brown and white. Every evening, Tom and Max walk in the park.'],
+  ['When do they walk in the park?', 'Every evening', 'Every morning', 'On Sundays', 'At noon', 'Tom has a small dog. Its name is Max. Max is brown and white. Every evening, Tom and Max walk in the park.'],
+  ['What season is it?', 'Winter', 'Summer', 'Spring', 'Autumn', 'It is winter. It is cold and snowy outside. Anna wears a hat and gloves. She makes a snowman with her brother.'],
+  ['What does Anna make?', 'A snowman', 'A cake', 'A kite', 'A sandcastle', 'It is winter. It is cold and snowy outside. Anna wears a hat and gloves. She makes a snowman with her brother.'],
+  ['What time does Leo get up?', 'At seven o’clock', 'At eight o’clock', 'At six o’clock', 'At nine o’clock', 'Leo gets up at seven o’clock. He eats eggs and bread for breakfast. Then he takes the bus to school.'],
+  ['How does Leo go to school?', 'By bus', 'On foot', 'By car', 'By bike', 'Leo gets up at seven o’clock. He eats eggs and bread for breakfast. Then he takes the bus to school.'],
+  ['What does Mia want to be?', 'A vet', 'A teacher', 'A pilot', 'A chef', 'Mia’s favorite subject is science. She loves learning about plants and animals. She wants to be a vet.'],
+  ['What is Mia’s favorite subject?', 'Science', 'Math', 'Music', 'Art', 'Mia’s favorite subject is science. She loves learning about plants and animals. She wants to be a vet.'],
+  ['Who is the shortest?', 'Leo', 'Ben', 'Sam', 'They are all the same', 'Ben is taller than Sam. Sam is taller than Leo.'],
+  ['When does the shop close?', 'At five', 'At nine', 'At noon', 'At seven', 'The shop opens at nine in the morning and closes at five in the afternoon.']];
+GEN.eng = function (lv) {
+  var it, m, others;
+  if (lv <= 3) {
+    var list = ENGV[lv]; it = bankPick('eng' + lv, list);
+    others = shuffle(list.filter(function (x) { return x !== it; })).slice(0, 3);
+    if (lv < 3) {
+      m = mc(it[1], others.map(function (x) { return x[1]; }));
+      return { prompt: L('그림에 맞는 영어 낱말을 고르세요.', 'Resme uygun İngilizce kelimeyi seç.'), stem: bigEmoji(it[0]), choices: m.choices, ans: m.ans, exp: it[0] + ' = ' + it[1] + ' (' + (tr() ? it[3] : it[2]) + ')', say: it[1], sayLang: 'en-US' };
+    }
+    var col = tr() ? 3 : 2;
+    m = mc(it[col], others.map(function (x) { return x[col]; }));
+    return { prompt: L('이 영어 낱말의 뜻은?', 'Bu İngilizce kelimenin anlamı ne?'), stem: '<div class="big" style="font-size:52px;letter-spacing:2px">' + it[1] + '</div>', choices: m.choices, ans: m.ans, exp: it[1] + ' = ' + it[col] + ' ' + it[0], say: it[1], sayLang: 'en-US' };
+  }
+  if (lv === 4) {
+    it = bankPick('eng4', ENGS); m = mc(it[1], it.slice(2, 5));
+    return { prompt: L('빈칸에 알맞은 말을 고르세요.', 'Boşluğa uygun kelimeyi seç.'), stem: '<div class="card center" style="margin:0;font-size:26px;font-weight:900;background:#fff9db">' + esc(it[0]) + '</div>', choices: m.choices, ans: m.ans, exp: it[0].replace('___', it[1]), say: it[0].replace('___', '...'), sayLang: 'en-US' };
+  }
+  it = bankPick('eng5', ENGR); m = mc(it[1], it.slice(2, 5));
+  return { prompt: L('글을 읽고 질문에 답하세요.\n', 'Metni oku ve soruyu cevapla.\n') + it[0], stem: passage(it[5]), choices: m.choices, ans: m.ans, exp: L('정답: ', 'Doğrusu: ') + it[1], say: it[5] + ' ' + it[0], sayLang: 'en-US' };
+};
+
+/* ---------- 생활과 과학 (한국어/튀르키예어 둘 다): [ko문제, ko정답, ko오답×3, tr문제, tr정답, tr오답×3] ---------- */
+var SCI = {
+  1: [['우리는 눈으로 무엇을 할까요?', '보기', '듣기', '맛보기', '냄새 맡기', 'Gözlerimizle ne yaparız?', 'Görürüz', 'Duyarız', 'Tadarız', 'Koklarız'],
+    ['신호등이 빨간불일 때는?', '멈춰요', '건너요', '뛰어가요', '춤을 춰요', 'Trafik ışığı kırmızıyken ne yaparız?', 'Dururuz', 'Karşıya geçeriz', 'Koşarız', 'Dans ederiz'],
+    ['1년에는 계절이 몇 개 있을까요?', '4개', '2개', '3개', '12개', 'Bir yılda kaç mevsim vardır?', '4', '2', '3', '12'],
+    ['1주일은 며칠일까요?', '7일', '5일', '10일', '30일', 'Bir haftada kaç gün vardır?', '7', '5', '10', '30'],
+    ['이를 닦을 때 쓰는 것은?', '칫솔', '빗', '수건', '숟가락', 'Dişlerimizi neyle fırçalarız?', 'Diş fırçası', 'Tarak', 'Havlu', 'Kaşık'],
+    ['몸에 좋은 간식은?', '과일', '사탕', '과자', '탄산음료', 'Hangisi sağlıklı bir atıştırmalıktır?', 'Meyve', 'Şeker', 'Cips', 'Gazlı içecek'],
+    ['눈사람을 만들 수 있는 계절은?', '겨울', '여름', '봄', '가을', 'Kardan adam hangi mevsimde yapılır?', 'Kış', 'Yaz', 'İlkbahar', 'Sonbahar'],
+    ['손은 언제 꼭 씻어야 할까요?', '밥 먹기 전', '물 마신 뒤', '노래 부른 뒤', '책 읽은 뒤', 'Ellerimizi ne zaman mutlaka yıkamalıyız?', 'Yemekten önce', 'Su içtikten sonra', 'Şarkı söyledikten sonra', 'Kitap okuduktan sonra'],
+    ['해는 언제 떠오를까요?', '아침', '밤', '한밤중', '저녁', 'Güneş ne zaman doğar?', 'Sabah', 'Gece', 'Gece yarısı', 'Akşam'],
+    ['우리는 코로 무엇을 할까요?', '냄새 맡기', '보기', '듣기', '맛보기', 'Burnumuzla ne yaparız?', 'Koklarız', 'Görürüz', 'Duyarız', 'Tadarız']],
+  2: [['식물이 자라는 데 꼭 필요한 것은?', '물과 햇빛', '사탕과 우유', '어둠과 소금', '모래만', 'Bitkilerin büyümesi için ne gerekir?', 'Su ve güneş ışığı', 'Şeker ve süt', 'Karanlık ve tuz', 'Sadece kum'],
+    ['물고기는 무엇으로 숨을 쉴까요?', '아가미', '코', '지느러미', '꼬리', 'Balıklar neyle nefes alır?', 'Solungaçlarıyla', 'Burunlarıyla', 'Yüzgeçleriyle', 'Kuyruklarıyla'],
+    ['물이 얼면 무엇이 될까요?', '얼음', '수증기', '모래', '구름', 'Su donunca neye dönüşür?', 'Buza', 'Buhara', 'Kuma', 'Buluta'],
+    ['재활용할 수 있는 것은?', '플라스틱 병', '사용한 휴지', '바나나 껍질', '깨진 거울', 'Hangisi geri dönüştürülebilir?', 'Plastik şişe', 'Kullanılmış peçete', 'Muz kabuğu', 'Kırık ayna'],
+    ['알을 낳는 동물은?', '닭', '개', '고양이', '소', 'Hangi hayvan yumurtlar?', 'Tavuk', 'Köpek', 'Kedi', 'İnek'],
+    ['겨울잠을 자는 동물은?', '곰', '닭', '말', '고양이', 'Hangi hayvan kış uykusuna yatar?', 'Ayı', 'Tavuk', 'At', 'Kedi'],
+    ['밤하늘에서 빛나는 것은?', '달과 별', '해', '무지개', '구름', 'Gece gökyüzünde neler parlar?', 'Ay ve yıldızlar', 'Güneş', 'Gökkuşağı', 'Bulutlar'],
+    ['개구리는 어디에 알을 낳을까요?', '물속', '나무 위', '모래 속', '새 둥지', 'Kurbağalar yumurtalarını nereye bırakır?', 'Suya', 'Ağacın üstüne', 'Kumun içine', 'Kuş yuvasına'],
+    ['비가 그친 뒤 하늘에 생기기도 하는 것은?', '무지개', '번개', '눈', '안개', 'Yağmurdan sonra gökyüzünde bazen ne oluşur?', 'Gökkuşağı', 'Şimşek', 'Kar', 'Sis'],
+    ['우리 몸의 뼈가 하는 일은?', '몸을 받치고 지켜 준다', '음식을 소화한다', '소리를 듣는다', '냄새를 맡는다', 'İskeletimizin görevi nedir?', 'Vücudu taşır ve korur', 'Besinleri sindirir', 'Ses duyar', 'Koku alır']],
+  3: [['물질의 세 가지 상태는?', '고체, 액체, 기체', '뜨거움, 차가움, 미지근함', '큰 것, 작은 것, 중간 것', '얼음, 눈, 비', 'Maddenin üç hâli nedir?', 'Katı, sıvı, gaz', 'Sıcak, soğuk, ılık', 'Büyük, küçük, orta', 'Buz, kar, yağmur'],
+    ['자석에 붙는 것은?', '쇠못', '나무 숟가락', '플라스틱 자', '유리컵', 'Mıknatıs hangisini çeker?', 'Demir çivi', 'Tahta kaşık', 'Plastik cetvel', 'Cam bardak'],
+    ['태양에서 세 번째로 가까운 행성은?', '지구', '화성', '금성', '목성', 'Güneş’e en yakın üçüncü gezegen hangisi?', 'Dünya', 'Mars', 'Venüs', 'Jüpiter'],
+    ['먹이 사슬의 순서가 바른 것은?', '풀 → 메뚜기 → 개구리', '개구리 → 풀 → 메뚜기', '메뚜기 → 개구리 → 풀', '개구리 → 메뚜기 → 풀', 'Hangi besin zinciri doğru?', 'Ot → çekirge → kurbağa', 'Kurbağa → ot → çekirge', 'Çekirge → kurbağa → ot', 'Kurbağa → çekirge → ot'],
+    ['심장이 하는 일은?', '피를 온몸으로 보낸다', '음식을 소화한다', '숨을 쉰다', '소리를 듣는다', 'Kalbin görevi nedir?', 'Kanı vücuda pompalar', 'Besinleri sindirir', 'Nefes alır', 'Ses duyar'],
+    ['숨을 쉴 때 쓰는 기관은?', '폐', '위', '간', '콩팥', 'Nefes almamızı sağlayan organ hangisi?', 'Akciğerler', 'Mide', 'Karaciğer', 'Böbrekler'],
+    ['스스로 빛을 내는 것은?', '태양', '달', '거울', '창문', 'Hangisi kendi ışığını üretir?', 'Güneş', 'Ay', 'Ayna', 'Pencere'],
+    ['물은 몇 도에서 끓을까요?', '100 °C', '0 °C', '50 °C', '200 °C', 'Su kaç derecede kaynar?', '100 °C', '0 °C', '50 °C', '200 °C'],
+    ['물은 몇 도에서 얼까요?', '0 °C', '100 °C', '10 °C', '50 °C', 'Su kaç derecede donar?', '0 °C', '100 °C', '10 °C', '50 °C'],
+    ['소리는 물체가 어떻게 될 때 생길까요?', '떨릴 때', '빛날 때', '식을 때', '녹을 때', 'Ses, cisimler ne yapınca oluşur?', 'Titreşince', 'Parlayınca', 'Soğuyunca', 'Eriyince']],
+  4: [['낮과 밤이 생기는 까닭은?', '지구가 스스로 돌기 때문(자전)', '지구가 태양 주위를 돌기 때문', '달이 해를 가리기 때문', '구름 때문', 'Gece ve gündüz neden oluşur?', 'Dünya’nın kendi ekseni etrafında dönmesi', 'Dünya’nın Güneş etrafında dolanması', 'Ay’ın Güneş’i örtmesi', 'Bulutlar'],
+    ['계절이 바뀌는 까닭은?', '기울어진 지구가 태양 주위를 돌기 때문', '지구가 스스로 돌기 때문', '달 모양이 바뀌기 때문', '바람 때문', 'Mevsimler neden oluşur?', 'Eksen eğikliği ve Dünya’nın Güneş etrafında dolanması', 'Dünya’nın kendi etrafında dönmesi', 'Ay’ın evreleri', 'Rüzgârlar'],
+    ['지구가 태양을 한 바퀴 도는 데 걸리는 시간은?', '약 1년', '하루', '한 달', '일주일', 'Dünya Güneş’in etrafında yaklaşık ne kadar sürede dolanır?', 'Yaklaşık 1 yılda', '1 günde', '1 ayda', '1 haftada'],
+    ['전구에 불이 켜지려면 전기 회로가 어때야 할까요?', '끊어진 곳 없이 이어져야 한다', '중간이 끊어져 있어야 한다', '전지가 없어야 한다', '전선이 한 가닥이어야 한다', 'Ampulün yanması için elektrik devresi nasıl olmalı?', 'Kesintisiz ve kapalı olmalı', 'Ortası açık olmalı', 'Pil olmamalı', 'Tek kablo olmalı'],
+    ['전기가 잘 통하는 것은?', '구리선', '고무장갑', '나무젓가락', '플라스틱 컵', 'Elektriği iyi ileten hangisi?', 'Bakır tel', 'Lastik eldiven', 'Tahta çubuk', 'Plastik bardak'],
+    ['소금물에서 소금을 다시 얻으려면?', '물을 증발시킨다', '얼린다', '거름종이로 거른다', '자석을 쓴다', 'Tuzlu sudan tuzu nasıl geri alırız?', 'Suyu buharlaştırarak', 'Dondurarak', 'Süzgeç kâğıdıyla süzerek', 'Mıknatısla'],
+    ['음식의 소화가 처음 시작되는 곳은?', '입', '위', '작은창자', '큰창자', 'Sindirim nerede başlar?', 'Ağızda', 'Midede', 'İnce bağırsakta', 'Kalın bağırsakta'],
+    ['달의 모양이 바뀌어 보이는 까닭은?', '달이 지구 주위를 돌면서 햇빛 받는 부분이 다르게 보여서', '달이 실제로 작아져서', '구름이 가려서', '매일 지구 그림자가 달을 가려서', 'Ay’ın evreleri neden oluşur?', 'Ay, Dünya’nın etrafında dolanırken aydınlanan kısmını farklı görmemizden', 'Ay’ın gerçekten küçülmesinden', 'Bulutların örtmesinden', 'Her gün Dünya’nın gölgesinin düşmesinden'],
+    ['빛이 곧게 나아가기 때문에 생기는 것은?', '그림자', '무지개', '메아리', '바람', 'Işığın doğrusal yayılması sonucu ne oluşur?', 'Gölge', 'Gökkuşağı', 'Yankı', 'Rüzgâr'],
+    ['화석 연료가 아닌 것은?', '태양 에너지', '석탄', '석유', '천연가스', 'Hangisi fosil yakıt değildir?', 'Güneş enerjisi', 'Kömür', 'Petrol', 'Doğal gaz']],
+  5: [['생물을 이루는 가장 작은 단위는?', '세포', '뼈', '기관', '피부', 'Canlıları oluşturan en küçük birim nedir?', 'Hücre', 'Kemik', 'Organ', 'Deri'],
+    ['태양계에서 가장 큰 행성은?', '목성', '지구', '토성', '화성', 'Güneş sistemindeki en büyük gezegen hangisi?', 'Jüpiter', 'Dünya', 'Satürn', 'Mars'],
+    ['마찰력이 가장 작은 곳은?', '얼음판', '모래밭', '아스팔트', '잔디밭', 'Sürtünme kuvveti en az nerededir?', 'Buz üstünde', 'Kumda', 'Asfaltta', 'Çimde'],
+    ['소리가 전달되지 않는 곳은?', '진공(우주 공간)', '물속', '공기 중', '철', 'Ses nerede yayılmaz?', 'Boşlukta (uzayda)', 'Suda', 'Havada', 'Demirde'],
+    ['식물이 햇빛을 받아 양분을 만드는 과정은?', '광합성', '호흡', '증발', '소화', 'Bitkilerin güneş ışığıyla besin üretmesine ne denir?', 'Fotosentez', 'Solunum', 'Buharlaşma', 'Sindirim'],
+    ['식물이 광합성을 할 때 공기에서 받아들이는 기체는?', '이산화탄소', '산소', '질소', '헬륨', 'Bitkiler fotosentezde havadan hangi gazı alır?', 'Karbondioksit', 'Oksijen', 'Azot', 'Helyum'],
+    ['수증기가 차가운 곳에 닿아 물방울이 되는 현상은?', '응결', '증발', '융해', '승화', 'Su buharının soğuk bir yüzeyde su damlasına dönüşmesine ne denir?', 'Yoğuşma', 'Buharlaşma', 'Erime', 'Süblimleşme'],
+    ['지구를 둘러싼 공기층은?', '대기', '지각', '맨틀', '핵', 'Dünya’yı saran hava katmanına ne denir?', 'Atmosfer', 'Yer kabuğu', 'Manto', 'Çekirdek'],
+    ['무게란 무엇일까요?', '지구가 물체를 끌어당기는 힘의 크기', '물체가 지구를 밀어내는 힘', '바람이 물체를 미는 힘', '자석이 물체를 끄는 힘', 'Ağırlık nedir?', 'Dünya’nın cisimleri kendine çekme kuvveti', 'Cisimlerin Dünya’yı itme kuvveti', 'Rüzgârın cisimleri itme kuvveti', 'Mıknatısın cisimleri çekme kuvveti'],
+    ['피 속에서 산소를 나르는 것은?', '적혈구', '백혈구', '혈소판', '혈장', 'Kanda oksijeni taşıyan hangisidir?', 'Alyuvarlar', 'Akyuvarlar', 'Kan pulcukları', 'Kan plazması'],
+    ['박쥐가 어둠 속에서 길을 찾는 방법은?', '자기가 낸 소리의 메아리를 듣고', '눈에서 빛을 내서', '냄새로만', '자석을 이용해서', 'Yarasalar karanlıkta yolunu nasıl bulur?', 'Çıkardıkları seslerin yankısıyla', 'Gözlerinden ışık çıkararak', 'Sadece kokuyla', 'Mıknatısla']]
+};
+GEN.sci = function (lv) {
+  var it = bankPick('sci' + lv, SCI[lv]), o = tr() ? 5 : 0, m = mc(it[o + 1], it.slice(o + 2, o + 5));
+  return { prompt: it[o], stem: '', choices: m.choices, ans: m.ans, exp: L('정답: ', 'Doğrusu: ') + it[o + 1], say: it[o] };
+};
+
+/* ---------- 수학 (규칙으로 새로 만들기) ---------- */
+function clockSVG(h, m) {
+  var s = '<svg viewBox="0 0 120 120" style="width:190px;height:190px"><circle cx="60" cy="60" r="56" fill="#fff" stroke="#364fc7" stroke-width="5"/>';
+  for (var i = 1; i <= 12; i++) { var a = (i * 30 - 90) * Math.PI / 180; s += '<text x="' + (60 + 44 * Math.cos(a)).toFixed(1) + '" y="' + (60 + 44 * Math.sin(a) + 5).toFixed(1) + '" text-anchor="middle" font-size="13" font-weight="900" fill="#343a40" font-family="Nunito,sans-serif">' + i + '</text>'; }
+  var ha = ((h % 12) * 30 + m * 0.5 - 90) * Math.PI / 180, ma = (m * 6 - 90) * Math.PI / 180;
+  s += '<line x1="60" y1="60" x2="' + (60 + 26 * Math.cos(ha)).toFixed(1) + '" y2="' + (60 + 26 * Math.sin(ha)).toFixed(1) + '" stroke="#e03131" stroke-width="6" stroke-linecap="round"/>';
+  s += '<line x1="60" y1="60" x2="' + (60 + 40 * Math.cos(ma)).toFixed(1) + '" y2="' + (60 + 40 * Math.sin(ma)).toFixed(1) + '" stroke="#1971c2" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="60" r="4" fill="#343a40"/></svg>';
+  return s;
+}
+function pieSVG(n, k, color) {
+  var s = '<svg viewBox="0 0 120 120" style="width:170px;height:170px">';
+  for (var i = 0; i < n; i++) {
+    var a0 = (i * 360 / n - 90) * Math.PI / 180, a1 = ((i + 1) * 360 / n - 90) * Math.PI / 180;
+    s += '<path d="M60 60 L' + (60 + 52 * Math.cos(a0)).toFixed(2) + ' ' + (60 + 52 * Math.sin(a0)).toFixed(2) + ' A52 52 0 0 1 ' + (60 + 52 * Math.cos(a1)).toFixed(2) + ' ' + (60 + 52 * Math.sin(a1)).toFixed(2) + ' Z" fill="' + (i < k ? color : '#fff') + '" stroke="#343a40" stroke-width="2.5"/>';
+  }
+  return s + '</svg>';
+}
+function hm(h, m) { return h + ':' + ('0' + m).slice(-2); }
+function uniq4(ans, pool) { var out = [ans]; shuffle(pool).forEach(function (x) { if (out.length < 4 && out.indexOf(x) < 0) out.push(x); }); return out; }
+GEN.math = function (lv) {
+  var r = Math.random(), a, b, c, ans, list, o, prompt, stem = '', exp;
+  function pack(ans, pool) { list = uniq4(ans, pool); o = shuffle(list); return { choices: o.map(String), ans: o.indexOf(ans) }; }
+  var out;
+  if (lv === 1) {
+    if (r < 0.55) { a = 1 + rnd(9); b = 1 + rnd(Math.min(9, 20 - a)); ans = a + b; stem = a + b <= 10 ? '<div style="font-size:30px">' + Array(a + 1).join('🍎') + ' ➕ ' + Array(b + 1).join('🍎') + '</div>' : ''; stem += '<div class="big">' + a + ' + ' + b + ' = <span style="color:#f08c00">?</span></div>'; exp = a + ' + ' + b + ' = ' + ans; }
+    else { a = 5 + rnd(16); b = 1 + rnd(a); ans = a - b; stem = '<div class="big">' + a + ' − ' + b + ' = <span style="color:#f08c00">?</span></div>'; exp = a + ' − ' + b + ' = ' + ans; }
+    out = pack(ans, [ans + 1, ans - 1, ans + 2, ans - 2, ans + 3].filter(function (x) { return x >= 0; }));
+    prompt = L('계산해 보세요.', 'İşlemi yap.');
+  } else if (lv === 2) {
+    if (r < 0.35) { a = 10 + rnd(90); ans = Math.floor(a / 10) * 10; prompt = L(a + '에서 십의 자리 숫자 ' + Math.floor(a / 10) + '은(는) 얼마를 나타낼까요?', a + ' sayısındaki ' + Math.floor(a / 10) + ' rakamının basamak değeri kaçtır?'); stem = '<div class="big">' + a + '</div>'; out = pack(ans, [Math.floor(a / 10), a % 10, a, ans + 10]); exp = a + ' = ' + ans + ' + ' + (a % 10); }
+    else if (r < 0.7) { a = 10 + rnd(80); b = 5 + rnd(Math.min(60, 99 - a) - 4); ans = a + b; prompt = L('계산해 보세요.', 'İşlemi yap.'); stem = '<div class="big">' + a + ' + ' + b + ' = <span style="color:#f08c00">?</span></div>'; out = pack(ans, [ans + 10, ans - 10, ans + 1, ans - 1]); exp = a + ' + ' + b + ' = ' + ans; }
+    else { a = 30 + rnd(70); b = 5 + rnd(a - 10); ans = a - b; prompt = L('계산해 보세요.', 'İşlemi yap.'); stem = '<div class="big">' + a + ' − ' + b + ' = <span style="color:#f08c00">?</span></div>'; out = pack(ans, [ans + 10, ans - 10, ans + 1, ans - 1, ans + 2].filter(function (x) { return x >= 0; })); exp = a + ' − ' + b + ' = ' + ans; }
+  } else if (lv === 3) {
+    if (r < 0.45) {
+      var h = 1 + rnd(12), m = pick([0, 15, 30, 45]); ans = hm(h, m);
+      var mh = m === 0 ? 12 : m / 5, swapM = (h % 12) * 5;
+      out = pack(ans, [hm(h % 12 + 1, m), hm(h, (m + 15) % 60), hm(mh, swapM), hm(h === 1 ? 12 : h - 1, m), hm(h, (m + 30) % 60)]);
+      prompt = L('시계는 몇 시 몇 분을 가리킬까요?', 'Saat kaçı gösteriyor?'); stem = clockSVG(h, m);
+      exp = L('짧은 바늘(빨강)은 시, 긴 바늘(파랑)은 분을 가리켜요: ', 'Kısa (kırmızı) akrep saati, uzun (mavi) yelkovan dakikayı gösterir: ') + ans;
+    } else if (r < 0.7) {
+      var d = shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9]).slice(0, 3), perms = [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]].map(function (p) { return d[p[0]] * 100 + d[p[1]] * 10 + d[p[2]]; });
+      ans = Math.max.apply(null, perms); out = pack(ans, perms.filter(function (x) { return x !== ans; }));
+      prompt = L('가장 큰 수는?', 'En büyük sayı hangisi?'); exp = L('백의 자리부터 비교해요: ', 'Önce yüzler basamağını karşılaştır: ') + ans;
+    } else {
+      a = 12 + rnd(40); b = 5 + rnd(20); c = 3 + rnd(b - 2); ans = a + b - c;
+      prompt = L('구슬이 ' + a + '개 있었어요. ' + b + '개를 더 받고, ' + c + '개를 동생에게 주었어요. 지금 구슬은 몇 개일까요?', a + ' bilyem vardı. ' + b + ' bilye daha aldım, ' + c + ' tanesini kardeşime verdim. Şimdi kaç bilyem var?');
+      stem = '<div style="font-size:54px">🔮</div>'; out = pack(ans, [a + b, a - c, ans + 1, ans - 1]); exp = a + ' + ' + b + ' − ' + c + ' = ' + ans;
+    }
+  } else if (lv === 4) {
+    if (r < 0.5) {
+      var n = pick([2, 3, 4, 5, 6, 8]), k = 1 + rnd(n - 1); ans = k + '/' + n;
+      out = pack(ans, [(n - k) + '/' + n, k + '/' + (n + 1), ((k % n) + 1) + '/' + n, n + '/' + k, (k === 1 ? 2 : k - 1) + '/' + n]);
+      prompt = L('색칠한 부분은 전체의 얼마일까요?', 'Boyalı kısım bütünün kaçta kaçıdır?'); stem = pieSVG(n, k, pick(COLORS));
+      exp = L('전체 ' + n + '조각 중 ' + k + '조각 → ' + ans, n + ' eş parçadan ' + k + ' tanesi → ' + ans);
+    } else {
+      a = 3 + rnd(10); b = 2 + rnd(8); if (a === b) a++; ans = 2 * (a + b);
+      prompt = L('가로 ' + a + 'cm, 세로 ' + b + 'cm인 직사각형의 둘레는 몇 cm일까요?', 'Uzun kenarı ' + Math.max(a, b) + ' cm, kısa kenarı ' + Math.min(a, b) + ' cm olan dikdörtgenin çevresi kaç cm?');
+      stem = '<svg viewBox="0 0 160 110" style="width:220px"><rect x="20" y="15" width="' + (a * 9 > 120 ? 120 : a * 9) + '" height="' + (b * 8 > 70 ? 70 : b * 8) + '" fill="#d0ebff" stroke="#1971c2" stroke-width="3"/></svg>';
+      out = pack(ans, [a * b, a + b, ans + 2, 2 * a + b]); exp = '2 × (' + a + ' + ' + b + ') = ' + ans;
+    }
+  } else {
+    if (r < 0.34) {
+      a = 4 + rnd(12); b = 3 + rnd(10); ans = a * b;
+      prompt = L('가로 ' + a + 'm, 세로 ' + b + 'm인 직사각형 텃밭의 넓이는 몇 ㎡일까요?', 'Kenarları ' + a + ' m ve ' + b + ' m olan dikdörtgen bahçenin alanı kaç m²?');
+      stem = '<div style="font-size:54px">🥕🌱</div>'; out = pack(ans, [2 * (a + b), ans + a, ans - b, a + b]); exp = a + ' × ' + b + ' = ' + ans;
+    } else if (r < 0.67) {
+      a = 12 + rnd(38); b = 3 + rnd(7); ans = a * b;
+      prompt = L('계산해 보세요.', 'İşlemi yap.'); stem = '<div class="big">' + a + ' × ' + b + ' = <span style="color:#f08c00">?</span></div>';
+      out = pack(ans, [ans + b, ans - b, ans + 10, ans - 10]); exp = Math.floor(a / 10) * 10 + ' × ' + b + ' + ' + (a % 10) + ' × ' + b + ' = ' + ans;
+    } else {
+      var dv = 3 + rnd(7), q = 3 + rnd(7), rm = 1 + rnd(dv - 1), nn = dv * q + rm;
+      function f(x, y) { return x + L(' 나머지 ', ' kalan ') + y; }
+      ans = f(q, rm);
+      out = pack(ans, [f(q, rm + 1 < dv ? rm + 1 : rm - 1), f(q + 1, rm), f(q - 1, rm + dv), f(q, 0)].filter(function (x) { return x !== ans; }));
+      prompt = L('나눗셈의 몫과 나머지는?', 'Bölümü ve kalanı bul.'); stem = '<div class="big">' + nn + ' ÷ ' + dv + '</div>';
+      exp = dv + ' × ' + q + ' = ' + (dv * q) + ', ' + nn + ' − ' + (dv * q) + ' = ' + rm + L(' → 몫 ', ' → bölüm ') + q + L(', 나머지 ', ', kalan ') + rm;
+    }
+  }
+  return { prompt: prompt, stem: stem, choices: out.choices, ans: out.ans, exp: exp };
+};
+
 /* ================= 진행 상태 ================= */
 var pendingLv = null;
 var view = 'home', sess = null, world = null, logOK = false, syncState = '', pushTimer = null, pwInput = '';
@@ -832,6 +1122,7 @@ function startGame(type, lv) {
   if (!S.seen[type]) { world = type; pendingLv = lv; view = 'learn'; render(); window.scrollTo(0, 0); return; }
   if (type === 'span') return startSpan(lv);
   if (type === 'code') return startCode(lv);
+  USED = {};
   sess = { kind: 'q', type: type, lv: lv, n: 5, i: 0, first: 0, coins: 0, marks: [], t0: Date.now() };
   newQ(); view = 'play'; render();
 }
@@ -847,7 +1138,7 @@ function newQ() {
   var type = sess.mock ? sess.plan[sess.i] : sess.type;
   var lv = sess.mock ? mockLv(sess.i) : sess.lv;
   sess.cur = GEN[type](lv); sess.cur.type = type; sess.wrong = []; sess.state = 'ask';
-  if (S.tts) setTimeout(function () { speak(sess.cur.say || sess.cur.prompt); }, 250);
+  if (S.tts) setTimeout(function () { speak(sess.cur.say || sess.cur.prompt, sess.cur.sayLang); }, 250);
 }
 function logOne(type, lv, ok) {
   S.log.push({ d: isoDay(), t: type, lv: lv, ok: ok });
@@ -1034,7 +1325,7 @@ function vHome() {
     tile('#e5dbff', GAMES[rec].e, t('tRec'), "openWorld('" + rec + "')", gname(rec), 'NEW') + '</div>';
   h += sec('#7048e8', t('secThink')) + '<div class="tiles">' + ['matrix', 'series', 'mirror', 'odd', 'cubes'].map(gtile).join('') + '</div>';
   h += sec('#f76707', t('secWord')) + '<div class="tiles">' + ['verbal', 'span', 'code'].map(gtile).join('') + '</div>';
-  h += sec('#0ca678', t('secSchool')) + '<div class="tiles">' + ['mult', 'seq'].map(gtile).join('') + tile('#d0ebff', '📚', t('tLib'), "go('lib')") + '</div>';
+  h += sec('#0ca678', t('secSchool')) + '<div class="tiles">' + ['turk', 'math', 'sci', 'eng', 'kor', 'mult', 'seq'].map(gtile).join('') + tile('#d0ebff', '📚', t('tLib'), "go('lib')") + '</div>';
   h += sec('#1c7ed6', t('secMine')) + '<div class="tiles">' + tile('#fcc2d7', '🎁', t('tAlbum'), "go('album')") + tile('#d3f9d8', '📅', t('tPlan'), "go('plan')") + tile('#e9ecef', '👨‍👩‍👦', t('navParent'), "go('parent')", '🔒') + '</div>';
   return h;
 }
@@ -1096,10 +1387,11 @@ function vPlay() {
   var q = sess.cur, g = GAMES[q.type];
   var dots = ''; for (var i = 0; i < sess.n; i++) dots += '<i class="' + (sess.marks[i] || (i === sess.i ? 'now' : '')) + '"></i>';
   var h = '<div class="qbar"><span style="font-size:30px">' + (sess.mock ? '📝' : g.e) + '</span><div class="dots">' + dots + '</div><button class="btn alt sm" onclick="quit()">' + t('quit') + '</button></div>';
-  h += '<div class="card" style="border-top:8px solid ' + g.c + '"><div class="prompt"><p>' + esc(q.prompt) + '</p><button class="say" onclick="speak(sess.cur.say||sess.cur.prompt)" aria-label="' + t('listen') + '">🔊</button></div>';
+  h += '<div class="card" style="border-top:8px solid ' + g.c + '"><div class="prompt"><p>' + esc(q.prompt) + '</p><button class="say" onclick="speak(sess.cur.say||sess.cur.prompt,sess.cur.sayLang)" aria-label="' + t('listen') + '">🔊</button></div>';
   if (q.stem) h += '<div class="stem">' + q.stem + '</div>';
   var done = sess.state === 'right' || sess.state === 'shown';
-  h += '<div class="opts' + (q.four ? ' four' : '') + '">' + q.choices.map(function (c, i) {
+  var longOpt = !q.four && q.choices.some(function (c) { return c.replace(/<[^>]*>/g, '').length > 14; });
+  h += '<div class="opts' + (q.four ? ' four' : '') + (longOpt ? ' one' : '') + '">' + q.choices.map(function (c, i) {
     var cls = 'opt';
     if (sess.wrong.indexOf(i) >= 0) cls += ' bad';
     if (done && i === q.ans) cls += ' ok';
@@ -1200,6 +1492,9 @@ function ddayHTML() {
 function vPlan() {
   var h = '<button class="btn alt sm" onclick="go(\'home\')">' + t('back') + '</button>' + ddayHTML();
   h += '<div class="card"><div class="ttl">' + t('planTitle') + '</div><p class="muted">' + t('planHint') + '</p></div>';
+  var rot = [['math', L('월', 'Pzt')], ['turk', L('화', 'Sal')], ['sci', L('수', 'Çar')], ['eng', L('목', 'Per')], ['kor', L('금', 'Cum')]];
+  h += '<div class="card"><b style="font-size:18px">📚 ' + L('과목 공부 (하루 1과목, 10분)', 'Ders çalışması (günde 1 ders, 10 dakika)') + '</b><p class="muted">' + L('BİLSEM 놀이를 한 뒤 요일별 과목을 하나 해요. 1단계를 별 2개 이상 받으면 다음 단계로 올라가세요.', 'BİLSEM oyunundan sonra günün dersini yap. Bir seviyede 2 yıldız alınca sonrakine geç.') + '</p>' +
+    rot.map(function (x) { var g = GAMES[x[0]]; return '<div class="chk"><span>' + x[1] + ' · ' + g.e + ' ' + gname(x[0]) + '</span><button class="btn alt sm" onclick="openWorld(\'' + x[0] + '\')">' + t('start') + '</button></div>'; }).join('') + '</div>';
   PLANS[WHO].forEach(function (w, wi) {
     h += '<div class="card"><b style="font-size:18px">' + w[S.lang] + '</b>';
     w.d.forEach(function (tok, di) {
