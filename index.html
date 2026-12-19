@@ -138,6 +138,14 @@ input.txt,textarea.txt{width:100%;font-size:16px;padding:10px;border-radius:12px
 .sw:after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s}
 .sw.on{background:#51cf66}.sw.on:after{left:28px}
 .warn{background:#fff4e6;border-radius:14px;padding:12px;color:#a6550c;font-size:14px;line-height:1.5}
+.tilegrid{display:flex;flex-direction:column;gap:8px;max-width:340px;margin:14px auto}
+.trow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;height:86px}
+.tcell{border:none;border-radius:14px;cursor:default;font-size:0}
+.tcell.black{background:#343a40}
+.tcell.white{background:#fff;border:2px solid #dee2e6}
+.tcell.act.black{background:#1c7ed6;box-shadow:0 0 0 4px #a5d8ff;cursor:pointer}
+.tcell.act.white{cursor:pointer}
+.tmsg{font-size:20px;font-weight:700;min-height:30px;margin:6px 0}
 </style>
 </head>
 <body>
@@ -1324,9 +1332,58 @@ function vHome() {
     tile('#ffe3e3', '📝', t('tMock'), "go('mock')", S.mocks.length ? (S.mocks[S.mocks.length - 1].s + '/' + S.mocks[S.mocks.length - 1].n) : '') +
     tile('#e5dbff', GAMES[rec].e, t('tRec'), "openWorld('" + rec + "')", gname(rec), 'NEW') + '</div>';
   h += sec('#7048e8', t('secThink')) + '<div class="tiles">' + ['matrix', 'series', 'mirror', 'odd', 'cubes'].map(gtile).join('') + '</div>';
-  h += sec('#f76707', t('secWord')) + '<div class="tiles">' + ['verbal', 'span', 'code'].map(gtile).join('') + '</div>';
+  h += sec('#f76707', t('secWord')) + '<div class="tiles">' + ['verbal', 'span', 'code'].map(gtile).join('') + tile('#ffe8cc', '🎹', L('음표 타일', 'Nota Tabletleri'), 'startTiles()', L('손가락 게임', 'Parmak oyunu')) + '</div>';
   h += sec('#0ca678', t('secSchool')) + '<div class="tiles">' + ['turk', 'math', 'sci', 'eng', 'kor', 'mult', 'seq'].map(gtile).join('') + tile('#d0ebff', '📚', t('tLib'), "go('lib')") + '</div>';
   h += sec('#1c7ed6', t('secMine')) + '<div class="tiles">' + tile('#fcc2d7', '🎁', t('tAlbum'), "go('album')") + tile('#d3f9d8', '📅', t('tPlan'), "go('plan')") + tile('#e9ecef', '👨‍👩‍👦', t('navParent'), "go('parent')", '🔒') + '</div>';
+  return h;
+}
+/* ---------------- 음표 타일 (매직 타일) ---------------- */
+var TL = null;
+function startTiles() {
+  sndTap();
+  var n = WHO === 'song' ? 15 : 10, rows = [];
+  for (var i = 0; i < n; i++) rows.push(rnd(4));
+  TL = { rows: rows, idx: 0, total: n, miss: 0, msg: '', done: false };
+  view = 'tiles'; render(); window.scrollTo(0, 0);
+}
+function tilesTap(c) {
+  if (!TL || TL.done) return;
+  if (TL.rows[TL.idx] === c) {
+    TL.idx++; TL.msg = '';
+    var notes = [262, 330, 392, 523];
+    tone([notes[c]], 0.2, 'triangle');
+    if (TL.idx >= TL.total) {
+      TL.done = true; addCoins(WHO === 'song' ? 5 : 3); save();
+      TL.msg = msg(END_GOOD); sndWin();
+    } else { TL.msg = msg(PRAISE); }
+  } else {
+    TL.miss++; tone([180], 0.2, 'sawtooth');
+    TL.msg = msg(TRY);
+  }
+  render();
+}
+function vTiles() {
+  if (!TL) return '';
+  var h = '<div class="card center"><div class="ttl">' + L('음표 타일', 'Nota Tabletleri') + '</div>' +
+    '<p class="muted">' + L('검은 칸만 눌러요. 흰 칸을 누르면 안 돼요!', 'Sadece siyah kareye dokunun. Beyaz kareye basmayın!') + '</p>' +
+    '<p class="stat">' + Math.min(TL.idx, TL.total) + ' / ' + TL.total + '</p>';
+  if (!TL.done) {
+    h += '<div class="tilegrid">';
+    for (var r = TL.idx + 4; r >= TL.idx; r--) {
+      if (r >= TL.total) continue;
+      var active = r === TL.idx;
+      h += '<div class="trow">' + [0, 1, 2, 3].map(function (c) {
+        var black = TL.rows[r] === c;
+        var cls = 'tcell ' + (black ? 'black' : 'white') + (active ? ' act' : '');
+        return '<button class="' + cls + '"' + (active ? ' onclick="tilesTap(' + c + ')"' : ' disabled') + '>.</button>';
+      }).join('') + '</div>';
+    }
+    h += '</div><p class="tmsg">' + TL.msg + '</p>';
+  } else {
+    h += '<div class="tmsg">' + TL.msg + '</div><p class="muted">' + L('실수: ', 'Hata: ') + TL.miss + '</p>' +
+      '<button class="btn" onclick="startTiles()">' + L('다시 하기', 'Tekrar oyna') + '</button>';
+  }
+  h += '<button class="btn alt" onclick="TL=null;go(\'home\')">' + L('홈으로', 'Ana sayfa') + '</button></div>';
   return h;
 }
 function openWorld(k) { sndTap(); world = k; view = 'world'; render(); window.scrollTo(0, 0); }
@@ -1628,9 +1685,9 @@ function render() {
   document.getElementById('coinChip').textContent = '🪙 ' + S.coins;
   document.getElementById('whoBtn').textContent = S.buddy + ' ' + NAME + ' ⇄';
   var tabs = [['home', '🏠', 'navHome'], ['map', '🗺️', 'navMap'], ['album', '🎁', 'navAlbum'], ['parent', '👨‍👩‍👦', 'navParent']];
-  var active = { world: 'home', learn: 'home', lib: 'home', plan: 'home', mock: 'home', play: 'map', result: 'map' }[view] || view;
+  var active = { world: 'home', learn: 'home', lib: 'home', plan: 'home', mock: 'home', play: 'map', result: 'map', tiles: 'home' }[view] || view;
   document.getElementById('nav').innerHTML = tabs.map(function (x) { return '<button class="' + (active === x[0] ? 'on' : '') + '" onclick="if(sess&&sess.timer)clearInterval(sess.timer);sess=null;go(\'' + x[0] + '\')"><i>' + x[1] + '</i>' + t(x[2]) + '</button>'; }).join('');
-  var V = { who: vWho, home: vHome, world: vWorld, learn: vLearn, map: vMap, mock: vMock, play: vPlay, result: vResult, album: vAlbum, lib: vLib, plan: vPlan, parent: vParent }[view] || vHome;
+  var V = { who: vWho, home: vHome, world: vWorld, learn: vLearn, map: vMap, mock: vMock, play: vPlay, result: vResult, album: vAlbum, lib: vLib, plan: vPlan, parent: vParent, tiles: vTiles }[view] || vHome;
   if (view === 'play' && !sess) V = vHome;
   if (view === 'result' && !RES) V = vHome;
   document.getElementById('app').innerHTML = V();
