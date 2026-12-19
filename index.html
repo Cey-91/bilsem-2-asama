@@ -158,6 +158,13 @@ input.txt,textarea.txt{width:100%;font-size:16px;padding:10px;border-radius:12px
 .tmode{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;width:100%;text-align:left;border:3px solid #e9ecef;background:#fff;border-radius:16px;padding:10px 12px;margin:6px 0;font-size:19px}
 .tmode .ti{font-size:30px}.tmode .muted{flex-basis:100%;font-size:14px}
 .tmode.on{border-color:#5c7cfa;background:#edf2ff}
+.tmodes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tmodes .tmode{margin:0}
+@media(max-width:520px){.tmodes{grid-template-columns:1fr}}
+.tbarw{height:12px;background:#e9ecef;border-radius:8px;overflow:hidden;max-width:360px;margin:4px auto}
+.tbarw i{display:block;height:100%;background:#40c057}
+.tchip{border:2px solid #dee2e6;background:#fff;border-radius:999px;padding:7px 13px;margin:3px;font-size:15px;font-weight:800;color:#495057}
+.tchip.on{background:#5c7cfa;border-color:#5c7cfa;color:#fff}
 .mpad{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:340px;margin:12px auto;touch-action:manipulation}
 .mbtn{height:130px;border:none;border-radius:22px;font-size:26px;font-weight:900;color:#fff;opacity:.55;transition:opacity .08s,transform .08s;-webkit-user-select:none;user-select:none}
 .mbtn.lit{opacity:1;transform:scale(1.06);box-shadow:0 0 0 6px rgba(255,255,255,.9),0 0 24px rgba(0,0,0,.25)}
@@ -1347,51 +1354,107 @@ function vHome() {
     tile('#ffe3e3', '📝', t('tMock'), "go('mock')", S.mocks.length ? (S.mocks[S.mocks.length - 1].s + '/' + S.mocks[S.mocks.length - 1].n) : '') +
     tile('#e5dbff', GAMES[rec].e, t('tRec'), "openWorld('" + rec + "')", gname(rec), 'NEW') + '</div>';
   h += sec('#7048e8', t('secThink')) + '<div class="tiles">' + ['matrix', 'series', 'mirror', 'odd', 'cubes'].map(gtile).join('') + '</div>';
-  h += sec('#f76707', t('secWord')) + '<div class="tiles">' + ['verbal', 'span', 'code'].map(gtile).join('') + tile('#ffe8cc', '🎹', L('음표 타일', 'Nota Karoları'), 'startTiles()', L('노래·계산·기억', 'Şarkı · işlem · hafıza'), '🎵') + '</div>';
+  h += sec('#f76707', t('secWord')) + '<div class="tiles">' + ['verbal', 'span', 'code'].map(gtile).join('') + tile('#ffe8cc', '🎹', L('음표 타일', 'Nota Karoları'), 'startTiles()', L('노래 23곡 · 놀이 7가지', '23 şarkı · 7 oyun'), '🎵') + '</div>';
   h += sec('#0ca678', t('secSchool')) + '<div class="tiles">' + ['turk', 'math', 'sci', 'eng', 'kor', 'mult', 'seq'].map(gtile).join('') + tile('#d0ebff', '📚', t('tLib'), "go('lib')") + '</div>';
   h += sec('#1c7ed6', t('secMine')) + '<div class="tiles">' + tile('#fcc2d7', '🎁', t('tAlbum'), "go('album')") + tile('#d3f9d8', '📅', t('tPlan'), "go('plan')") + tile('#e9ecef', '👨‍👩‍👦', t('navParent'), "go('parent')", '🔒') + '</div>';
   return h;
 }
-/* ---------------- 음표 타일 (노래 · 계산 · 기억) ---------------- */
-var NOTE_F = { G3: 196, A3: 220, B3: 246.94, C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392, A4: 440, B4: 493.88, C5: 523.25 };
+/* ---------------- 음표 타일 (노래 · 스피드 · 계산 · 단어 · 악보 · 소리 · 기억) ---------------- */
+function noteFreq(p) {
+  var m = /^([A-G])(#?)(\d)$/.exec(p); if (!m) return 440;
+  var midi = 12 * (+m[3] + 1) + { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[m[1]] + (m[2] ? 1 : 0);
+  return 440 * Math.pow(2, (midi - 69) / 12);
+}
 var SOLF = { C: ['도', 'Do'], D: ['레', 'Re'], E: ['미', 'Mi'], F: ['파', 'Fa'], G: ['솔', 'Sol'], A: ['라', 'La'], B: ['시', 'Si'] };
 var LANE_C = ['#ff6b6b', '#fcc419', '#51cf66', '#4dabf7'];
-/* 모두 저작권이 끝난 옛 선율(1900년 이전)만 씁니다. 가사는 넣지 않고 계이름만 보여 줍니다. */
+/* 모두 저작권이 끝난 옛 선율(1900년 이전)만 씁니다. 가사는 넣지 않고 계이름만 보여 줍니다.
+   형식: 음이름+옥타브[:박자] — 박자를 안 쓰면 1박 */
 var SONGS = [
-  { id: 'star', e: '⭐', n: ['작은 별', 'Küçük Yıldız'],
-    src: 'C4 C4 G4 G4 A4 A4 G4:2 F4 F4 E4 E4 D4 D4 C4:2 G4 G4 F4 F4 E4 E4 D4:2 G4 G4 F4 F4 E4 E4 D4:2 C4 C4 G4 G4 A4 A4 G4:2 F4 F4 E4 E4 D4 D4 C4:2',
-    fact: ['18세기 프랑스 노래의 선율이에요. 모차르트는 이 선율 하나로 12가지 변주곡을 만들었어요. 같은 선율을 조금씩 바꿔 연주하는 것을 "변주"라고 해요.',
-      '18. yüzyıldan kalma bir Fransız şarkısının ezgisi. Mozart bu tek ezgiden 12 çeşitleme yazdı. Aynı ezgiyi biraz değiştirerek çalmaya "çeşitleme" denir.'] },
-  { id: 'lamb', e: '🐑', n: ['메리의 어린 양', 'Mary\'nin Kuzusu'],
+  /* ---- 동요·세계 민요 ---- */
+  { id: 'hcb', cat: 'kid', lv: 1, e: '🥐', n: ['핫 크로스 번', 'Sıcak Çörekler'],
+    src: 'E4 D4 C4:2 E4 D4 C4:2 C4:.5 C4:.5 C4:.5 C4:.5 D4:.5 D4:.5 D4:.5 D4:.5 E4 D4 C4:2',
+    fact: ['옛날 영국 길거리에서 빵 장수가 부르던 노래예요. 미·레·도 세 음만 쓰기 때문에 리코더를 처음 배울 때 가장 먼저 연습하는 곡이에요.', 'Eski İngiltere\'de sokakta çörek satıcılarının söylediği bir şarkı. Sadece Mi, Re, Do seslerini kullandığı için blok flütte ilk öğrenilen parçalardandır.'] },
+  { id: 'lamb', cat: 'kid', lv: 1, e: '✈️', n: ['떴다 떴다 비행기', 'Mary\'nin Kuzusu'],
     src: 'E4 D4 C4 D4 E4 E4 E4:2 D4 D4 D4:2 E4 G4 G4:2 E4 D4 C4 D4 E4 E4 E4 E4 D4 D4 E4 D4 C4:2',
-    fact: ['1830년 미국에서 나온 노래예요. 에디슨이 1877년에 축음기를 처음 시험할 때 이 노래의 가사를 녹음했어요. 한국에서는 같은 선율로 "떴다 떴다 비행기"를 불러요.',
-      '1830\'da Amerika\'da ortaya çıkan bir şarkı. Edison 1877\'de fonografı ilk denediğinde bu şarkının sözlerini kaydetti.'] },
-  { id: 'nabi', e: '🦋', n: ['나비야', 'Hänschen Klein'],
+    fact: ['원래는 1830년 미국 노래 "메리의 어린 양"이에요. 에디슨이 1877년에 축음기를 처음 시험할 때 이 노래의 가사를 녹음했어요. 한국에서는 같은 선율로 "떴다 떴다 비행기"를 불러요.', 'Aslı 1830\'da Amerika\'da çıkan "Mary\'nin Kuzusu" şarkısı. Edison 1877\'de fonografı ilk denediğinde bu şarkının sözlerini kaydetti.'] },
+  { id: 'star', cat: 'kid', lv: 1, e: '⭐', n: ['작은 별', 'Küçük Yıldız'],
+    src: 'C4 C4 G4 G4 A4 A4 G4:2 F4 F4 E4 E4 D4 D4 C4:2 G4 G4 F4 F4 E4 E4 D4:2 G4 G4 F4 F4 E4 E4 D4:2 C4 C4 G4 G4 A4 A4 G4:2 F4 F4 E4 E4 D4 D4 C4:2',
+    fact: ['18세기 프랑스 노래의 선율이에요. 모차르트는 이 선율 하나로 12가지 변주곡을 만들었어요. 영어 알파벳 노래(ABC 송)도 같은 선율이에요.', '18. yüzyıldan bir Fransız şarkısının ezgisi. Mozart bu tek ezgiden 12 çeşitleme yazdı. İngilizce alfabe şarkısı (ABC) da aynı ezgiyle söylenir.'] },
+  { id: 'nabi', cat: 'kid', lv: 1, e: '🦋', n: ['나비야', 'Hänschen Klein'],
     src: 'G4 E4 E4:2 F4 D4 D4:2 C4 D4 E4 F4 G4 G4 G4:2 G4 E4 E4 E4 F4 D4 D4 D4 C4 E4 G4 G4 E4 E4 E4:2 D4 D4 D4 D4 D4 E4 F4:2 E4 E4 E4 E4 E4 F4 G4:2 G4 E4 E4 E4 F4 D4 D4 D4 C4 E4 G4 G4 C4:2',
-    fact: ['독일의 옛 민요 "헨셴 클라인"의 선율이에요. 한국 사람들은 이 선율에 "나비야" 가사를 붙여 불러요. 하나의 선율이 나라마다 다른 노래가 되기도 해요.',
-      'Eski bir Alman halk şarkısı olan "Hänschen Klein"ın ezgisi. Korede aynı ezgi "Nabiya" (Kelebek) adıyla söylenir. Bir ezgi, her ülkede başka bir şarkıya dönüşebilir.'] },
-  { id: 'jacq', e: '🔔', n: ['프레르 자크 (돌림노래)', 'Tembel Çocuk'],
-    src: 'C4 D4 E4 C4 C4 D4 E4 C4 E4 F4 G4:2 E4 F4 G4:2 G4:.5 A4:.5 G4:.5 F4:.5 E4 C4 G4:.5 A4:.5 G4:.5 F4:.5 E4 C4 C4 G3 C4:2 C4 G3 C4:2',
-    fact: ['프랑스의 옛 돌림노래예요. 돌림노래는 한 사람이 먼저 부르고, 다른 사람이 조금 뒤에 같은 노래를 따라 시작해서 소리가 겹치게 부르는 노래예요.',
-      'Eski bir Fransız kanonu. Kanonda bir kişi şarkıya başlar, biraz sonra başka biri aynı şarkıya baştan başlar; sesler üst üste biner. Türkiye\'de bu ezgi "Tembel Çocuk" olarak bilinir.'] },
-  { id: 'farm', e: '🐮', n: ['올드 맥도널드', 'Ali Baba\'nın Çiftliği'],
+    fact: ['독일의 옛 민요 "헨셴 클라인"의 선율이에요. 한국 사람들은 이 선율에 "나비야" 가사를 붙여 불러요. 하나의 선율이 나라마다 다른 노래가 되기도 해요.', 'Eski bir Alman halk şarkısı olan "Hänschen Klein"ın ezgisi. Kore\'de aynı ezgi "Nabiya" (Kelebek) adıyla söylenir. Bir ezgi her ülkede başka bir şarkıya dönüşebilir.'] },
+  { id: 'farm', cat: 'kid', lv: 1, e: '🐮', n: ['올드 맥도널드', 'Ali Baba\'nın Çiftliği'],
     src: 'G4 G4 G4 D4 E4 E4 D4:2 B4 B4 A4 A4 G4:2 D4 G4 G4 G4 D4 E4 E4 D4:2 B4 B4 A4 A4 G4:2',
-    fact: ['영국과 미국의 옛 민요예요. 농장 동물의 울음소리를 차례로 흉내 내며 불러요. 영어로는 소가 "moo", 오리가 "quack", 양이 "baa" 하고 울어요.',
-      'Eski bir İngiliz-Amerikan halk şarkısı. Çiftlik hayvanlarının seslerini sırayla taklit ederek söylenir. Türkiye\'de "Ali Baba\'nın Çiftliği" olarak bilinir. İngilizcede inek "moo", ördek "quack", koyun "baa" der.'] },
-  { id: 'joy', e: '🎻', n: ['환희의 송가', 'Neşeye Övgü'],
+    fact: ['영국과 미국의 옛 민요예요. 농장 동물의 울음소리를 차례로 흉내 내며 불러요. 영어로 소는 "moo", 오리는 "quack", 양은 "baa" 하고 울어요.', 'Eski bir İngiliz-Amerikan halk şarkısı; Türkiye\'de "Ali Baba\'nın Çiftliği" olarak bilinir. İngilizcede inek "moo", ördek "quack", koyun "baa" der.'] },
+  { id: 'lond', cat: 'kid', lv: 1, e: '🌉', n: ['런던 다리', 'Londra Köprüsü'],
+    src: 'G4:1.5 A4:.5 G4 F4 E4 F4 G4:2 D4 E4 F4:2 E4 F4 G4:2 G4:1.5 A4:.5 G4 F4 E4 F4 G4:2 D4:2 G4:2 E4 C4:2',
+    fact: ['수백 년 전부터 영국 아이들이 두 사람이 팔로 다리를 만들고 그 밑을 지나가며 부른 놀이 노래예요. 런던 다리는 템스강 위에 실제로 있는 다리예요.', 'Yüzyıllardır İngiliz çocuklarının, iki kişi kollarıyla köprü kurup altından geçerken söylediği bir oyun şarkısı. Londra Köprüsü, Thames Nehri üzerinde gerçekten var.'] },
+  { id: 'jacq', cat: 'kid', lv: 2, e: '🔔', n: ['프레르 자크 (돌림노래)', 'Tembel Çocuk'],
+    src: 'C4 D4 E4 C4 C4 D4 E4 C4 E4 F4 G4:2 E4 F4 G4:2 G4:.5 A4:.5 G4:.5 F4:.5 E4 C4 G4:.5 A4:.5 G4:.5 F4:.5 E4 C4 C4 G3 C4:2 C4 G3 C4:2',
+    fact: ['프랑스의 옛 돌림노래예요. 한 사람이 먼저 부르고 다른 사람이 조금 뒤에 처음부터 따라 부르면 소리가 겹쳐서 화음이 돼요.', 'Eski bir Fransız kanonu; Türkiye\'de "Tembel Çocuk" olarak bilinir. Bir kişi başlar, diğeri biraz sonra baştan başlar; sesler üst üste binip uyum oluşturur.'] },
+  { id: 'row', cat: 'kid', lv: 2, e: '🚣', n: ['노를 저어라', 'Kürek Çek'],
+    src: 'C4:1.5 C4:1.5 C4 D4:.5 E4:1.5 E4 D4:.5 E4 F4:.5 G4:3 C5:.5 C5:.5 C5:.5 G4:.5 G4:.5 G4:.5 E4:.5 E4:.5 E4:.5 C4:.5 C4:.5 C4:.5 G4 F4:.5 E4 D4:.5 C4:3',
+    fact: ['1852년 미국에서 처음 책에 실린 노래예요. 이 노래도 돌림노래로 자주 불러요. 음이 계단처럼 도·레·미·파·솔로 올라갔다가 내려와요.', 'İlk kez 1852\'de Amerika\'da bir kitapta yayımlandı. Bu şarkı da sıkça kanon olarak söylenir. Sesler merdiven gibi Do, Re, Mi, Fa, Sol diye çıkıp iner.'] },
+  { id: 'lune', cat: 'kid', lv: 2, e: '🌙', n: ['달빛 아래서', 'Ay Işığında'],
+    src: 'C4 C4 C4 D4 E4:2 D4:2 C4 E4 D4 D4 C4:4 C4 C4 C4 D4 E4:2 D4:2 C4 E4 D4 D4 C4:4 D4 D4 D4 D4 A3:2 A3:2 D4 C4 B3 A3 G3:4 C4 C4 C4 D4 E4:2 D4:2 C4 E4 D4 D4 C4:4',
+    fact: ['18세기 프랑스 노래 "오 클레르 드 라 륀"이에요. 1860년에 사람 목소리를 기계로 처음 기록했을 때 부른 노래가 바로 이 노래예요.', '18. yüzyıl Fransız şarkısı "Au clair de la lune". 1860\'ta insan sesi bir makineyle ilk kez kaydedildiğinde söylenen şarkı buydu.'] },
+  { id: 'yank', cat: 'kid', lv: 2, e: '🥁', n: ['양키 두들', 'Yankee Doodle'],
+    src: 'C4 C4 D4 E4 C4 E4 D4 G3 C4 C4 D4 E4 C4:2 B3:2 C4 C4 D4 E4 F4 E4 D4 C4 B3 G3 A3 B3 C4:2 C4:2',
+    fact: ['18세기 미국 독립 전쟁 무렵 많이 불린 행진 노래예요. 북과 피리로 연주하기 좋은, 씩씩한 박자의 노래예요.', '18. yüzyılda Amerikan Bağımsızlık Savaşı sıralarında çok söylenen bir yürüyüş şarkısı. Davul ve kavalla çalmaya uygun, neşeli bir ritmi var.'] },
+  { id: 'susa', cat: 'kid', lv: 3, e: '🪕', n: ['오 수재너', 'Oh Susanna'],
+    src: 'C4:.5 D4:.5 E4 G4 G4:1.5 A4:.5 G4 E4 C4:1.5 D4:.5 E4 E4 D4 C4 D4:3 C4:.5 D4:.5 E4 G4 G4:1.5 A4:.5 G4 E4 C4:1.5 D4:.5 E4 E4 D4 D4 C4:3 F4:2 F4 A4:2 A4 G4 G4 E4 C4 D4:3 C4:.5 D4:.5 E4 G4 G4:1.5 A4:.5 G4 E4 C4:1.5 D4:.5 E4 E4 D4 D4 C4:3',
+    fact: ['1848년 미국의 작곡가 스티븐 포스터가 만든 노래예요. 금을 찾아 서부로 떠나던 사람들이 이 노래를 많이 불렀어요. 반조라는 악기와 잘 어울려요.', '1848\'de Amerikalı besteci Stephen Foster\'ın yazdığı şarkı. Altın aramak için batıya giden insanlar bu şarkıyı çok söyledi. Banjo çalgısıyla çok güzel olur.'] },
+  { id: 'bday', cat: 'kid', lv: 2, e: '🎂', n: ['생일 축하 노래', 'İyi ki Doğdun'],
+    src: 'G3:.75 G3:.25 A3 G3 C4 B3:2 G3:.75 G3:.25 A3 G3 D4 C4:2 G3:.75 G3:.25 G4 E4 C4 B3 A3:2 F4:.75 F4:.25 E4 C4 D4 C4:2',
+    fact: ['1893년 미국의 힐 자매가 만든 "모두 좋은 아침" 노래의 선율이에요. 지금은 세계 여러 나라 말로 부르는, 가장 유명한 노래 가운데 하나예요.', 'Ezgisi 1893\'te Amerikalı Hill kardeşlerin yazdığı "Good Morning to All" şarkısından gelir. Bugün dünyanın pek çok dilinde söylenen en ünlü şarkılardan biri.'] },
+  /* ---- 크리스마스 ---- */
+  { id: 'jing', cat: 'xmas', lv: 2, e: '🛷', n: ['징글벨', 'Jingle Bells'],
+    src: 'E4 E4 E4:2 E4 E4 E4:2 E4 G4 C4:1.5 D4:.5 E4:4 F4 F4 F4:1.5 F4:.5 F4 E4 E4 E4:.5 E4:.5 E4 D4 D4 E4 D4:2 G4:2 E4 E4 E4:2 E4 E4 E4:2 E4 G4 C4:1.5 D4:.5 E4:4 F4 F4 F4:1.5 F4:.5 F4 E4 E4 E4:.5 E4:.5 G4 G4 F4 D4 C4:4',
+    fact: ['1857년 미국의 제임스 피어폰트가 만든 노래예요. 1965년에는 우주선을 탄 우주 비행사들이 하모니카로 이 노래를 연주해서, 우주에서 연주된 첫 노래가 되었어요.', '1857\'de Amerikalı James Pierpont\'un yazdığı şarkı. 1965\'te uzay gemisindeki astronotlar bu şarkıyı mızıkayla çaldı; böylece uzayda çalınan ilk şarkı oldu.'] },
+  { id: 'wish', cat: 'xmas', lv: 2, e: '🎄', n: ['기쁜 성탄', 'Mutlu Noeller'],
+    src: 'G3 C4 C4:.5 D4:.5 C4:.5 B3:.5 A3 A3 A3 D4 D4:.5 E4:.5 D4:.5 C4:.5 B3 G3 B3 E4 E4:.5 F4:.5 E4:.5 D4:.5 C4 A3 G3:.5 G3:.5 A3 D4 B3 C4:2',
+    fact: ['수백 년 전 영국 서쪽 지방에서 불리던 옛 캐럴이에요. 캐럴은 성탄절을 기뻐하며 부르는 노래를 말해요.', 'Yüzyıllar önce İngiltere\'nin batısında söylenen eski bir Noel ilahisi (carol). Carol, Noel sevincini anlatan şarkı demektir.'] },
+  { id: 'deck', cat: 'xmas', lv: 3, e: '🎀', n: ['데크 더 홀', 'Deck the Halls'],
+    src: 'G4:1.5 F4:.5 E4 D4 C4 D4 E4 C4 D4:.5 E4:.5 F4:.5 D4:.5 E4:1.5 D4:.5 C4 B3 C4:2 G4:1.5 F4:.5 E4 D4 C4 D4 E4 C4 D4:.5 E4:.5 F4:.5 D4:.5 E4:1.5 D4:.5 C4 B3 C4:2 D4:1.5 E4:.5 F4 D4 E4:1.5 F4:.5 G4 D4 E4:.5 F#4:.5 G4 A4:.5 B4:.5 C5 B4 A4 G4:2 G4:1.5 F4:.5 E4 D4 C4 D4 E4 C4 A4:.5 A4:.5 A4:.5 A4:.5 G4:1.5 F4:.5 E4 D4 C4:2',
+    fact: ['영국 웨일스 지방의 옛 선율이에요. 노래 중간에 "팔라라라라" 하고 신나게 부르는 부분이 있어요. 파#처럼 반음 올린 음도 한 번 나와요.', 'Galler bölgesinden (Birleşik Krallık) eski bir ezgi. Ortasında neşeyle "fa la la la la" diye söylenen bir bölüm var. Bir kez Fa# gibi yarım ses yükseltilmiş bir nota da geçer.'] },
+  { id: 'silent', cat: 'xmas', lv: 3, e: '🕯️', n: ['고요한 밤', 'Sessiz Gece'],
+    src: 'G4:1.5 A4:.5 G4 E4:3 G4:1.5 A4:.5 G4 E4:3 D5:2 D5 B4:3 C5:2 C5 G4:3 A4:2 A4 C5:1.5 B4:.5 A4 G4:1.5 A4:.5 G4 E4:3 A4:2 A4 C5:1.5 B4:.5 A4 G4:1.5 A4:.5 G4 E4:3 D5:2 D5 F5:1.5 D5:.5 B4 C5:3 E5:3 C5:1.5 G4:.5 E4 G4:1.5 F4:.5 D4 C4:3',
+    fact: ['1818년 오스트리아의 작은 마을 교회에서 처음 불린 성탄 노래예요. 프란츠 그루버가 곡을 붙였고, 그날 기타 반주로 불렀다고 전해져요. 지금은 수백 개의 언어로 불려요.', '1818\'de Avusturya\'da küçük bir köy kilisesinde ilk kez söylenen Noel şarkısı. Bestesini Franz Gruber yaptı; o gece gitar eşliğinde söylendiği anlatılır. Bugün yüzlerce dilde söyleniyor.'] },
+  /* ---- 클래식 ---- */
+  { id: 'brahms', cat: 'cls', lv: 2, e: '🌛', n: ['브람스의 자장가', 'Brahms\'ın Ninnisi'],
+    src: 'E4:.5 E4:.5 G4:3 E4:.5 E4:.5 G4:3 E4:.5 G4:.5 C5 B4:1.5 A4:.5 A4 G4 D4:.5 E4:.5 F4 D4 D4:.5 E4:.5 F4:2 D4:.5 F4:.5 B4 A4 G4 B4 C5:3',
+    fact: ['1868년 독일의 작곡가 브람스가 친구에게 아기가 태어난 것을 축하하며 만든 자장가예요. 그래서 지금도 아기를 재울 때 가장 많이 듣는 음악 가운데 하나예요.', '1868\'de Alman besteci Brahms, bir arkadaşının bebeği doğunca onu kutlamak için bu ninniyi yazdı. Bugün de bebekleri uyuturken en çok dinlenen müziklerden biri.'] },
+  { id: 'joy', cat: 'cls', lv: 2, e: '🎻', n: ['환희의 송가', 'Neşeye Övgü'],
     src: 'E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 E4:1.5 D4:.5 D4:2 E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 D4:1.5 C4:.5 C4:2 D4 D4 E4 C4 D4 E4:.5 F4:.5 E4 C4 D4 E4:.5 F4:.5 E4 D4 C4 D4 G3:2 E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 D4:1.5 C4:.5 C4:2',
-    fact: ['베토벤의 9번 교향곡(1824년)에 나오는 선율이에요. 베토벤은 귀가 거의 들리지 않게 된 뒤에 이 곡을 썼어요. 지금은 유럽연합의 노래로도 쓰여요.',
-      'Beethoven\'ın 9. Senfonisi\'nden (1824) bir ezgi. Beethoven bu eseri neredeyse hiç duyamaz hâldeyken yazdı. Bugün Avrupa Birliği\'nin marşı olarak da kullanılıyor.'] }
+    fact: ['베토벤의 9번 교향곡(1824년)에 나오는 선율이에요. 베토벤은 귀가 거의 들리지 않게 된 뒤에 이 곡을 썼어요. 지금은 유럽연합의 노래로도 쓰여요.', 'Beethoven\'ın 9. Senfonisi\'nden (1824) bir ezgi. Beethoven bu eseri neredeyse hiç duyamaz hâldeyken yazdı. Bugün Avrupa Birliği\'nin marşı olarak da kullanılıyor.'] },
+  { id: 'kleine', cat: 'cls', lv: 2, e: '🌃', n: ['작은 밤 음악', 'Küçük Bir Gece Müziği'],
+    src: 'G4:2 D4 G4:2 D4 G4 D4 G4 B4 D5:3 C5:2 A4 C5:2 A4 C5 A4 F#4 A4 D4:3',
+    fact: ['1787년 모차르트가 만든 곡이에요. 독일어 제목 "아이네 클라이네 나흐트무지크"는 "작은 밤 음악"이라는 뜻이에요. 현악기들이 함께 연주해요.', 'Mozart\'ın 1787\'de yazdığı eser. Almanca adı "Eine kleine Nachtmusik", "küçük bir gece müziği" demektir. Yaylı çalgılar birlikte çalar.'] },
+  { id: 'cancan', cat: 'cls', lv: 3, e: '💃', n: ['캉캉', 'Kankan'],
+    src: 'C4:2 D4:.5 F4:.5 E4:.5 D4:.5 G4 G4 G4:.5 A4:.5 E4:.5 F4:.5 D4 D4 D4:.5 F4:.5 E4:.5 D4:.5 C4:.5 C5:.5 B4:.5 A4:.5 G4:.5 F4:.5 E4:.5 D4:.5 C4:2 D4:.5 F4:.5 E4:.5 D4:.5 G4 G4 G4:.5 A4:.5 E4:.5 F4:.5 D4 D4 D4:.5 G4:.5 F4:.5 E4:.5 D4:.5 E4:.5 D4:.5 C4:.5 C4:2',
+    fact: ['1858년 프랑스의 작곡가 오펜바흐가 쓴 오페레타 "지옥의 오르페우스"에 나오는 곡이에요. 아주 빠르고 신나서 다리를 높이 차올리는 캉캉 춤에 쓰여요.', '1858\'de Fransız besteci Offenbach\'ın "Cehennemdeki Orfeus" adlı operetinden bir parça. Çok hızlı ve neşeli olduğu için bacakların yükseğe atıldığı kankan dansında kullanılır.'] },
+  { id: 'minuet', cat: 'cls', lv: 3, e: '🎹', n: ['미뉴에트 G장조', 'Sol Majör Menuet'],
+    src: 'D5 G4:.5 A4:.5 B4:.5 C5:.5 D5 G4 G4 E5 C5:.5 D5:.5 E5:.5 F#5:.5 G5 G4 G4 C5 D5:.5 C5:.5 B4:.5 A4:.5 B4 C5:.5 B4:.5 A4:.5 G4:.5 F#4 G4:.5 A4:.5 B4:.5 G4:.5 A4:3',
+    fact: ['바흐의 아내 안나 막달레나의 음악 공책에 실린 곡이에요. 오랫동안 바흐의 곡으로 알려졌지만, 나중에 크리스티안 페촐트라는 작곡가의 곡이라는 것이 밝혀졌어요.', 'Bach\'ın eşi Anna Magdalena\'nın müzik defterinde yer alan bir parça. Uzun süre Bach\'ın sanıldı; sonradan Christian Petzold adlı bir bestecinin olduğu anlaşıldı.'] },
+  { id: 'elise', cat: 'cls', lv: 3, e: '💌', n: ['엘리제를 위하여', 'Für Elise'],
+    src: 'E5:.5 D#5:.5 E5:.5 D#5:.5 E5:.5 B4:.5 D5:.5 C5:.5 A4 C4:.5 E4:.5 A4:.5 B4 E4:.5 G#4:.5 B4:.5 C5 E4:.5 E5:.5 D#5:.5 E5:.5 D#5:.5 E5:.5 B4:.5 D5:.5 C5:.5 A4 C4:.5 E4:.5 A4:.5 B4 E4:.5 C5:.5 B4:.5 A4:2',
+    fact: ['1810년 베토벤이 쓴 피아노곡이에요. 베토벤이 세상을 떠나고 40년쯤 뒤에 악보가 발견되어 세상에 알려졌어요. "엘리제"가 누구인지는 아직도 수수께끼예요.', 'Beethoven\'ın 1810\'da yazdığı piyano parçası. Notaları Beethoven öldükten yaklaşık 40 yıl sonra bulunup yayımlandı. "Elise"in kim olduğu hâlâ bir bilmece.'] },
+  { id: 'turca', cat: 'cls', lv: 3, e: '🥁', n: ['터키 행진곡', 'Türk Marşı'],
+    src: 'B4:.5 A4:.5 G#4:.5 A4:.5 C5:2 D5:.5 C5:.5 B4:.5 C5:.5 E5:2 F5:.5 E5:.5 D#5:.5 E5:.5 B5:.5 A5:.5 G#5:.5 A5:.5 B5:.5 A5:.5 G#5:.5 A5:.5 C6:2',
+    fact: ['1783년쯤 모차르트가 쓴 피아노 소나타의 마지막 부분이에요. 그 시절 유럽 사람들은 오스만 제국 군악대 "메흐테르"의 힘찬 북소리를 아주 신기해했고, 모차르트도 그 소리를 피아노로 흉내 냈어요.', 'Mozart\'ın 1783 civarında yazdığı bir piyano sonatının son bölümü. O dönemde Avrupalılar Osmanlı mehter takımının güçlü davul seslerine hayrandı; Mozart da bu sesi piyanoda taklit etti.'] }
 ];
+var SCAT = [['all', '🎶', '전체', 'Hepsi'], ['kid', '🧸', '동요·민요', 'Çocuk'], ['xmas', '🎄', '크리스마스', 'Noel'], ['cls', '🎻', '클래식', 'Klasik']];
+
 function songNotes(sg) {
   if (sg._n) return sg._n;
   var arr = sg.src.split(' ').map(function (x) { var p = x.split(':'); return { p: p[0], d: p[1] ? +p[1] : 1 }; });
   var uniq = []; arr.forEach(function (n) { if (uniq.indexOf(n.p) < 0) uniq.push(n.p); });
-  uniq.sort(function (a, b) { return NOTE_F[a] - NOTE_F[b]; });
+  uniq.sort(function (a, b) { return noteFreq(a) - noteFreq(b); });
   arr.forEach(function (n) { n.lane = Math.min(3, Math.floor(uniq.indexOf(n.p) * 4 / uniq.length)); });
   sg._n = arr; return arr;
 }
-function solf(p) { return SOLF[p[0]][tr() ? 1 : 0]; }
+function solf(p) { return SOLF[p[0]][tr() ? 1 : 0] + (p[1] === '#' ? '♯' : ''); }
+function sname(sg) { return sg.n[tr() ? 1 : 0]; }
 
 /* 피아노 느낌 소리 */
 function pnote(f, dur, when) {
@@ -1410,26 +1473,51 @@ function pnote(f, dur, when) {
     });
   } catch (e) {}
 }
-function tlRec() { S.tl = S.tl || { songs: {}, math: 0, mem: 0 }; S.tl.songs = S.tl.songs || {}; return S.tl; }
-
-var TL = null, TLT = [];
-function tlClear() { TLT.forEach(clearTimeout); TLT = []; }
-function startTiles() { sndTap(); tlClear(); TL = { stage: 'menu', mode: 'song' }; view = 'tiles'; render(); window.scrollTo(0, 0); }
-function tlMode(m) { sndTap(); TL.mode = m; render(); }
-
-/* 먼저 들어보기 */
-function tlListen(i) {
-  tlClear();
-  var ns = songNotes(SONGS[i]), beat = 0.42, acc = 0;
-  ns.forEach(function (n, k) {
-    pnote(NOTE_F[n.p], n.d * beat * 0.95, acc);
-    (function (kk, at) { TLT.push(setTimeout(function () { var el = document.getElementById('lis' + i); if (el) el.textContent = '🎵 ' + (kk + 1) + '/' + ns.length; }, at * 1000)); })(k, acc);
-    acc += n.d * beat;
-  });
-  TLT.push(setTimeout(function () { var el = document.getElementById('lis' + i); if (el) el.textContent = '🔊'; }, acc * 1000 + 200));
+function tlRec() {
+  S.tl = S.tl || {}; var r = S.tl;
+  r.done = r.done || {}; r.speed = r.speed || {};
+  if (r.songs) { Object.keys(r.songs).forEach(function (k) { r.done['song:' + k] = Math.max(r.done['song:' + k] || 0, r.songs[k]); }); delete r.songs; }
+  ['mem', 'ear', 'games'].forEach(function (k) { r[k] = r[k] || 0; });
+  return r;
 }
 
-/* ---- 문제 만들기 (계산 타일) ---- */
+/* ---- 단어 (그림 → 낱말) ---- */
+var VOCAB = [
+  ['🐶', '개', 'köpek', 'dog', 'a'], ['🐱', '고양이', 'kedi', 'cat', 'a'], ['🐮', '소', 'inek', 'cow', 'a'], ['🐔', '닭', 'tavuk', 'chicken', 'a'],
+  ['🐴', '말', 'at', 'horse', 'a'], ['🐑', '양', 'koyun', 'sheep', 'a'], ['🐟', '물고기', 'balık', 'fish', 'a'], ['🐦', '새', 'kuş', 'bird', 'a'],
+  ['🐰', '토끼', 'tavşan', 'rabbit', 'a'], ['🐻', '곰', 'ayı', 'bear', 'a'], ['🦁', '사자', 'aslan', 'lion', 'a'], ['🐘', '코끼리', 'fil', 'elephant', 'a'],
+  ['🐒', '원숭이', 'maymun', 'monkey', 'a'], ['🐸', '개구리', 'kurbağa', 'frog', 'a'], ['🐢', '거북', 'kaplumbağa', 'turtle', 'a'], ['🦋', '나비', 'kelebek', 'butterfly', 'a'],
+  ['🐝', '벌', 'arı', 'bee', 'a'], ['🐍', '뱀', 'yılan', 'snake', 'a'], ['🦆', '오리', 'ördek', 'duck', 'a'],
+  ['🍎', '사과', 'elma', 'apple', 'f'], ['🍌', '바나나', 'muz', 'banana', 'f'], ['🍇', '포도', 'üzüm', 'grapes', 'f'], ['🍓', '딸기', 'çilek', 'strawberry', 'f'],
+  ['🍉', '수박', 'karpuz', 'watermelon', 'f'], ['🍊', '오렌지', 'portakal', 'orange', 'f'], ['🍋', '레몬', 'limon', 'lemon', 'f'], ['🍞', '빵', 'ekmek', 'bread', 'f'],
+  ['🧀', '치즈', 'peynir', 'cheese', 'f'], ['🥚', '달걀', 'yumurta', 'egg', 'f'], ['🥛', '우유', 'süt', 'milk', 'f'], ['🍯', '꿀', 'bal', 'honey', 'f'],
+  ['🥕', '당근', 'havuç', 'carrot', 'f'], ['🍅', '토마토', 'domates', 'tomato', 'f'], ['🥔', '감자', 'patates', 'potato', 'f'], ['🧅', '양파', 'soğan', 'onion', 'f'],
+  ['🍰', '케이크', 'pasta', 'cake', 'f'], ['🍪', '쿠키', 'kurabiye', 'cookie', 'f'],
+  ['👁️', '눈', 'göz', 'eye', 'b'], ['👂', '귀', 'kulak', 'ear', 'b'], ['👃', '코', 'burun', 'nose', 'b'], ['👄', '입', 'ağız', 'mouth', 'b'],
+  ['✋', '손', 'el', 'hand', 'b'], ['🦶', '발', 'ayak', 'foot', 'b'], ['🦷', '이', 'diş', 'tooth', 'b'], ['🦵', '다리', 'bacak', 'leg', 'b'], ['❤️', '심장', 'kalp', 'heart', 'b'],
+  ['🏠', '집', 'ev', 'house', 'h'], ['🚪', '문', 'kapı', 'door', 'h'], ['🪟', '창문', 'pencere', 'window', 'h'], ['🛏️', '침대', 'yatak', 'bed', 'h'],
+  ['🪑', '의자', 'sandalye', 'chair', 'h'], ['🔑', '열쇠', 'anahtar', 'key', 'h'], ['⏰', '시계', 'saat', 'clock', 'h'], ['📱', '전화기', 'telefon', 'phone', 'h'],
+  ['⚽', '공', 'top', 'ball', 'h'], ['🎈', '풍선', 'balon', 'balloon', 'h'], ['🎁', '선물', 'hediye', 'gift', 'h'],
+  ['☀️', '해', 'güneş', 'sun', 'n'], ['🌙', '달', 'ay', 'moon', 'n'], ['⭐', '별', 'yıldız', 'star', 'n'], ['☁️', '구름', 'bulut', 'cloud', 'n'],
+  ['🌧️', '비', 'yağmur', 'rain', 'n'], ['❄️', '눈(雪)', 'kar', 'snow', 'n'], ['🌳', '나무', 'ağaç', 'tree', 'n'], ['🌸', '꽃', 'çiçek', 'flower', 'n'],
+  ['🌊', '바다', 'deniz', 'sea', 'n'], ['⛰️', '산', 'dağ', 'mountain', 'n'], ['🔥', '불', 'ateş', 'fire', 'n'], ['🌈', '무지개', 'gökkuşağı', 'rainbow', 'n'],
+  ['🚗', '자동차', 'araba', 'car', 'v'], ['🚌', '버스', 'otobüs', 'bus', 'v'], ['🚲', '자전거', 'bisiklet', 'bike', 'v'], ['✈️', '비행기', 'uçak', 'plane', 'v'],
+  ['🚢', '배', 'gemi', 'ship', 'v'], ['🚂', '기차', 'tren', 'train', 'v'],
+  ['👕', '티셔츠', 'tişört', 'T-shirt', 'c'], ['👗', '원피스', 'elbise', 'dress', 'c'], ['👞', '신발', 'ayakkabı', 'shoe', 'c'], ['🧦', '양말', 'çorap', 'socks', 'c'],
+  ['🧢', '모자', 'şapka', 'hat', 'c'], ['🧤', '장갑', 'eldiven', 'gloves', 'c'], ['🧥', '외투', 'mont', 'coat', 'c'],
+  ['📚', '책', 'kitap', 'book', 's'], ['✏️', '연필', 'kalem', 'pencil', 's'], ['🎒', '가방', 'çanta', 'bag', 's'], ['✂️', '가위', 'makas', 'scissors', 's'], ['🏫', '학교', 'okul', 'school', 's']
+];
+var WL = { ko: [1, 'ko-KR', '한국어', 'Korece'], tr: [2, 'tr-TR', '튀르키예어', 'Türkçe'], en: [3, 'en-US', '영어', 'İngilizce'] };
+function wordQ(lang) {
+  var ix = WL[lang][0], it = pick(VOCAB);
+  var same = VOCAB.filter(function (v) { return v !== it && v[4] === it[4]; });
+  var pool = WHO === 'song' && same.length >= 3 ? shuffle(same) : shuffle(VOCAB.filter(function (v) { return v !== it; }));
+  var opts = [];
+  pool.forEach(function (v) { if (opts.length < 3 && v[ix] !== it[ix] && opts.indexOf(v[ix]) < 0) opts.push(v[ix]); });
+  return { q: it[0], ans: it[ix], opts: opts, say: it[ix] };
+}
+
+/* ---- 계산 문제 ---- */
 function tlQuestion() {
   var a, b, q, ans, pool;
   if (WHO === 'song') {
@@ -1445,52 +1533,143 @@ function tlQuestion() {
   var opts = [];
   shuffle(pool).forEach(function (x) { if (x >= 0 && x !== ans && opts.indexOf(x) < 0 && opts.length < 3) opts.push(x); });
   while (opts.length < 3) { var y = ans + 3 + opts.length; if (opts.indexOf(y) < 0) opts.push(y); }
-  return { q: q, ans: ans, opts: opts };
+  return { q: q + ' = ?', ans: ans, opts: opts };
 }
 
-/* ---- 시작 ---- */
+/* ---- 악보 읽기: 음이름 보기 ---- */
+function staffQ(n) {
+  var names = ['C', 'D', 'E', 'F', 'G', 'A', 'B'], me = n.p.replace(/\d/, '');
+  var opts = shuffle(names.filter(function (x) { return x !== me[0]; })).slice(0, 3).map(function (x) { return x + '4'; });
+  return { ans: solf(n.p), opts: opts.map(solf) };
+}
+function staffSVG(ns, idx) {
+  var W = 340, H = 150, top = 40, gap = 14, from = Math.max(0, idx - 2), to = Math.min(ns.length, from + 6);
+  function step(p) { var m = /^([A-G])#?(\d)$/.exec(p); return +m[2] * 7 + 'CDEFGAB'.indexOf(m[1]); }
+  function y(st) { return top + 4 * gap - (st - 30) * gap / 2; }
+  var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" style="max-width:420px">';
+  for (var l = 0; l < 5; l++) s += '<line x1="10" x2="' + (W - 10) + '" y1="' + (top + l * gap) + '" y2="' + (top + l * gap) + '" stroke="#495057" stroke-width="1.6"/>';
+  s += '<text x="14" y="' + (top + 4 * gap + 10) + '" font-size="64" fill="#495057" font-family="serif">𝄞</text>';
+  for (var k = from; k < to; k++) {
+    var st = step(ns[k].p), x = 80 + (k - from) * 44, yy = y(st), cur = k === idx, col = cur ? '#364fc7' : '#adb5bd';
+    for (var ls = 28; ls >= st; ls -= 2) s += '<line x1="' + (x - 14) + '" x2="' + (x + 14) + '" y1="' + y(ls) + '" y2="' + y(ls) + '" stroke="' + col + '" stroke-width="1.6"/>';
+    for (var lu = 40; lu <= st; lu += 2) s += '<line x1="' + (x - 14) + '" x2="' + (x + 14) + '" y1="' + y(lu) + '" y2="' + y(lu) + '" stroke="' + col + '" stroke-width="1.6"/>';
+    if (ns[k].p[1] === '#') s += '<text x="' + (x - 26) + '" y="' + (yy + 6) + '" font-size="20" fill="' + col + '">♯</text>';
+    s += '<ellipse cx="' + x + '" cy="' + yy + '" rx="9" ry="6.5" transform="rotate(-20 ' + x + ' ' + yy + ')" fill="' + col + '"/>';
+    s += '<line x1="' + (x + 8) + '" x2="' + (x + 8) + '" y1="' + yy + '" y2="' + (yy - 38) + '" stroke="' + col + '" stroke-width="2"/>';
+    if (cur) s += '<text x="' + x + '" y="' + (H - 4) + '" text-anchor="middle" font-size="18">⬆️</text>';
+  }
+  return s + '</svg>';
+}
+
+/* ---- 모드 정의 ---- */
+var TMODES = [
+  ['song', '🎵', ['노래 연주', 'Şarkı çal'], ['검은 칸을 누르면 노래가 돼요. 칸에 쓰인 계이름을 읽어요.', 'Siyah karelere dokununca şarkı çalar. Üstündeki nota adını oku.']],
+  ['speed', '⚡', ['스피드 도전', 'Hız yarışı'], ['시간 안에 눌러야 해요! 갈수록 빨라져요. 하트 3개.', 'Süre bitmeden dokun! Gittikçe hızlanır. 3 can.']],
+  ['math', '➕', ['계산 타일', 'İşlem karoları'], ['문제의 답을 누르면 노래가 이어져요.', 'Sorunun cevabına dokun, şarkı devam etsin.']],
+  ['word', '🔤', ['단어 타일', 'Kelime karoları'], ['그림에 맞는 낱말을 누르면 노래가 이어져요. 영어·튀르키예어·한국어.', 'Resme uyan kelimeye dokun, şarkı devam etsin. İngilizce, Türkçe, Korece.']],
+  ['staff', '🎼', ['악보 읽기', 'Nota okuma'], ['오선 위 음표의 이름을 맞히면 그 노래를 직접 연주하게 돼요.', 'Porte üstündeki notanın adını bul; şarkıyı kendin çalmış olursun.']],
+  ['ear', '👂', ['소리 찾기', 'Sesi bul'], ['소리를 듣고 어느 칸 소리인지 맞혀요. (음감 연습)', 'Sesi dinle, hangi karenin sesi olduğunu bul. (Kulak eğitimi)']],
+  ['mem', '🧠', ['기억 타일', 'Hafıza karoları'], ['불빛과 소리의 순서를 기억했다가 똑같이 눌러요. (BİLSEM 기억력)', 'Işık ve ses sırasını hatırla, aynısını çal. (BİLSEM hafıza)']]
+];
+function tmode(m) { for (var i = 0; i < TMODES.length; i++) if (TMODES[i][0] === m) return TMODES[i]; return TMODES[0]; }
+var TLP = { mode: 'song', cat: 'all', wlang: 'en' };
+var TL = null, TLT = [];
+function tlClear() { TLT.forEach(clearTimeout); TLT = []; if (TL) TL.run = 0; }
+function tlMenu() { tlClear(); TL = { stage: 'menu' }; render(); }
+function startTiles() { sndTap(); tlClear(); TL = { stage: 'menu' }; view = 'tiles'; render(); window.scrollTo(0, 0); }
+function tlMode(m) { sndTap(); TLP.mode = m; render(); }
+function tlCat(c) { sndTap(); TLP.cat = c; render(); }
+function tlLang(l) { sndTap(); TLP.wlang = l; render(); }
+
+/* 먼저 들어보기 */
+function tlListen(i) {
+  tlClear();
+  var ns = songNotes(SONGS[i]), beat = 0.42, acc = 0;
+  ns.forEach(function (n, k) {
+    pnote(noteFreq(n.p), n.d * beat * 0.95, acc);
+    (function (kk, at) { TLT.push(setTimeout(function () { var el = document.getElementById('lis' + i); if (el) el.textContent = '🎵' + (kk + 1); }, at * 1000)); })(k, acc);
+    acc += n.d * beat;
+  });
+  TLT.push(setTimeout(function () { var el = document.getElementById('lis' + i); if (el) el.textContent = '🔊'; }, acc * 1000 + 200));
+}
+
+/* ---- 노래 기반 모드 시작 ---- */
+function cutSong(ns, minQ) {
+  for (var k = minQ - 1; k < ns.length; k++) if (ns[k].d >= 2) return ns.slice(0, k + 1);
+  return ns;
+}
 function tlPlay(i) {
   tlClear(); sndTap();
-  var sg = SONGS[i], ns = songNotes(sg).slice();
-  if (TL.mode === 'math') {
-    var minQ = WHO === 'song' ? 16 : 12, cut = ns.length;
-    for (var k = minQ - 1; k < ns.length; k++) if (ns[k].d >= 2) { cut = k + 1; break; }
-    ns = ns.slice(0, cut);
-  }
-  TL = { stage: 'play', mode: TL.mode, si: i, ns: ns, idx: 0, miss: 0, msg: '', bad: -1, qs: [] };
-  if (TL.mode === 'math') TL.qs = ns.map(function (n) {
-    var Q = tlQuestion(), cells = [], o = Q.opts.slice();
+  var mode = TLP.mode, sg = SONGS[i], ns = songNotes(sg).slice();
+  if (mode === 'math' || mode === 'word' || mode === 'staff') ns = cutSong(ns, WHO === 'song' ? 16 : 12);
+  TL = { stage: 'play', mode: mode, si: i, ns: ns, idx: 0, miss: 0, msg: '', bad: -1, qs: null, run: 0 };
+  if (mode === 'math' || mode === 'word' || mode === 'staff') TL.qs = ns.map(function (n) {
+    var Q = mode === 'math' ? tlQuestion() : mode === 'word' ? wordQ(TLP.wlang) : staffQ(n), o = Q.opts.slice(), cells = [];
     for (var c = 0; c < 4; c++) cells.push(c === n.lane ? Q.ans : o.shift());
     Q.cells = cells; return Q;
   });
+  if (mode === 'speed') {
+    TL.lives = 3; TL.hit = 0; TL.t0 = WHO === 'song' ? 1.6 : 2.2; TL.t1 = WHO === 'song' ? 0.55 : 0.9;
+    TL.deadline = 0; TL.msg = L('첫 칸을 누르면 시작해요!', 'İlk kareye dokununca başlar!');
+  }
   render();
 }
+function speedLimit() { return (TL.t0 - (TL.t0 - TL.t1) * TL.idx / TL.ns.length) * 1000; }
+function tlTick(run) {
+  if (!TL || TL.stage !== 'play' || TL.run !== run) return;
+  var now = Date.now(), left = TL.deadline - now, bar = document.getElementById('tbar');
+  if (bar) { var p = Math.max(0, left / speedLimit() * 100); bar.style.width = p + '%'; bar.style.background = p < 30 ? '#fa5252' : '#40c057'; }
+  if (left <= 0) {
+    TL.lives--; TL.miss++; sndTry(); TL.idx++;
+    if (TL.lives <= 0 || TL.idx >= TL.ns.length) return tlFinish();
+    TL.msg = L('조금 늦었어요! ⏰', 'Biraz geç kaldın! ⏰'); TL.deadline = now + speedLimit(); tlDraw(true);
+  }
+  requestAnimationFrame(function () { tlTick(run); });
+}
 function tlTap(c, ev) {
-  if (ev) ev.preventDefault();
+  if (ev && ev.preventDefault) ev.preventDefault();
   if (!TL || TL.stage !== 'play') return;
   var n = TL.ns[TL.idx];
   if (c === n.lane) {
-    pnote(NOTE_F[n.p], 0.5);
+    pnote(noteFreq(n.p), 0.5);
+    if (TL.mode === 'word') speak(TL.qs[TL.idx].say, WL[TLP.wlang][1]);
     TL.idx++; TL.bad = -1;
+    if (TL.mode === 'speed') {
+      TL.hit++;
+      if (!TL.run) { TL.run = Date.now() + Math.random(); var r0 = TL.run; requestAnimationFrame(function () { tlTick(r0); }); }
+      TL.deadline = Date.now() + speedLimit();
+    }
     if (TL.idx >= TL.ns.length) return tlFinish();
-    var step = TL.mode === 'math' ? 4 : 10;
+    var step = TL.mode === 'song' || TL.mode === 'speed' ? 10 : 4;
     TL.msg = TL.idx % step === 0 ? msg(PRAISE) : '';
   } else {
     TL.miss++; TL.bad = c; sndTry();
+    if (TL.mode === 'speed') { TL.lives--; if (TL.lives <= 0) return tlFinish(); }
     TL.msg = msg(TRY);
+    if (TL.mode === 'word' || TL.mode === 'staff' || TL.mode === 'math') TL.msg += ' ' + L('정답을 찾아봐요!', 'Doğruyu bul!');
   }
   tlDraw(true);
 }
 function tlFinish() {
-  var r = tlRec(), sg = SONGS[TL.si], coins;
-  if (TL.mode === 'math') { coins = TL.miss === 0 ? 6 : 4; r.math = (r.math || 0) + 1; }
-  else { coins = TL.miss === 0 ? 5 : 3; r.songs[sg.id] = Math.max(r.songs[sg.id] || 0, TL.miss === 0 ? 2 : 1); }
-  addCoins(coins); save();
-  TL.stage = 'done'; TL.coins = coins; TL.msg = TL.miss === 0 ? msg(END_GOOD) : msg(PRAISE);
+  var r = tlRec(), sg = SONGS[TL.si], m = TL.mode, coins, key = m + ':' + sg.id;
+  TL.run = 0;
+  if (m === 'speed') {
+    var full = TL.idx >= TL.ns.length && TL.lives > 0;
+    TL.score = TL.hit; TL.full = full;
+    TL.newBest = TL.hit > (r.speed[sg.id] || 0); if (TL.newBest) r.speed[sg.id] = TL.hit;
+    if (full) r.done[key] = Math.max(r.done[key] || 0, TL.miss === 0 ? 2 : 1);
+    coins = full ? (TL.miss === 0 ? 8 : 5) : Math.max(1, Math.floor(TL.hit / 10));
+  } else {
+    r.done[key] = Math.max(r.done[key] || 0, TL.miss === 0 ? 2 : 1);
+    coins = m === 'song' ? (TL.miss === 0 ? 5 : 3) : (TL.miss === 0 ? 6 : 4);
+  }
+  r.games++; addCoins(coins); save();
+  TL.stage = 'done'; TL.coins = coins;
+  TL.msg = (m === 'speed' && !TL.full) ? msg(END_TRY) : TL.miss === 0 ? msg(END_GOOD) : msg(PRAISE);
   sndWin(); render();
 }
 
-/* ---- 기억 타일 (사이먼) ---- */
+/* ---- 기억 타일 ---- */
 var MEM_P = ['C4', 'E4', 'G4', 'C5'];
 function tlMemStart() {
   tlClear(); sndTap();
@@ -1504,15 +1683,15 @@ function tlMemShow() {
   TL.busy = true; TL.pos = 0; TL.msg = L('잘 보고 잘 들어요…', 'İyi bak, iyi dinle…'); tlDraw();
   var gap = WHO === 'song' ? 520 : 650;
   for (var i = 0; i < TL.len; i++) (function (i) {
-    TLT.push(setTimeout(function () { if (!TL || TL.stage !== 'mem') return; TL.lit = TL.seq[i]; pnote(NOTE_F[MEM_P[TL.lit]], 0.4); tlDraw(); }, i * gap));
+    TLT.push(setTimeout(function () { if (!TL || TL.stage !== 'mem') return; TL.lit = TL.seq[i]; pnote(noteFreq(MEM_P[TL.lit]), 0.4); tlDraw(); }, i * gap));
     TLT.push(setTimeout(function () { if (!TL || TL.stage !== 'mem') return; TL.lit = -1; tlDraw(); }, i * gap + gap * 0.6));
   })(i);
   TLT.push(setTimeout(function () { if (!TL || TL.stage !== 'mem') return; TL.busy = false; TL.msg = L('이제 {n} 차례! 같은 순서로 눌러요 👆', 'Şimdi sıra sende {n}! Aynı sırayla dokun 👆').replace('{n}', NAME); tlDraw(); }, TL.len * gap + 100));
 }
 function tlMemTap(c, ev) {
-  if (ev) ev.preventDefault();
+  if (ev && ev.preventDefault) ev.preventDefault();
   if (!TL || TL.stage !== 'mem' || TL.busy) return;
-  pnote(NOTE_F[MEM_P[c]], 0.35);
+  pnote(noteFreq(MEM_P[c]), 0.35);
   TL.lit = c; tlDraw(); TLT.push(setTimeout(function () { if (TL && TL.lit === c) { TL.lit = -1; tlDraw(); } }, 220));
   if (c === TL.seq[TL.pos]) {
     TL.pos++;
@@ -1532,30 +1711,80 @@ function tlMemTap(c, ev) {
 }
 function tlMemEnd() {
   tlClear();
-  var r = tlRec(), best = TL.best, coins = Math.max(1, best - TL.start + 2);
-  r.mem = Math.max(r.mem || 0, best); addCoins(coins); save();
-  TL = { stage: 'done', mode: 'mem', best: best, coins: coins, msg: best >= (WHO === 'song' ? 9 : 7) ? msg(END_GOOD) : msg(END_TRY) };
+  var r = tlRec(), best = TL.best, coins = Math.max(1, best - TL.start + 2), goal = TL.goal;
+  r.mem = Math.max(r.mem || 0, best); r.games++; addCoins(coins); save();
+  TL = { stage: 'done', mode: 'mem', best: best, coins: coins, msg: best >= goal ? msg(END_GOOD) : msg(END_TRY) };
+  sndWin(); render();
+}
+
+/* ---- 소리 찾기 (음감) ---- */
+function earPads() { return WHO === 'song' ? ['C4', 'D4', 'E4', 'G4'] : ['C4', 'E4', 'G4', 'C5']; }
+function tlEarStart() {
+  tlClear(); sndTap();
+  TL = { stage: 'ear', mode: 'ear', round: 0, total: 10, first: 0, tried: false, busy: true, lit: -1, target: rnd(4), msg: L('먼저 네 소리를 들어 봐요 🎹', 'Önce dört sesi dinle 🎹') };
+  render(); TLT.push(setTimeout(earRef, 500));
+}
+function earLight(c, at, len) {
+  TLT.push(setTimeout(function () { if (!TL || TL.stage !== 'ear') return; TL.lit = c; pnote(noteFreq(earPads()[c]), 0.45); tlDraw(); }, at));
+  TLT.push(setTimeout(function () { if (!TL || TL.stage !== 'ear') return; TL.lit = -1; tlDraw(); }, at + len));
+}
+function earRef() {
+  if (!TL || TL.stage !== 'ear') return;
+  TL.busy = true; tlDraw();
+  for (var c = 0; c < 4; c++) earLight(c, c * 550, 380);
+  TLT.push(setTimeout(earPlay, 4 * 550 + 600));
+}
+function earPlay() {
+  if (!TL || TL.stage !== 'ear') return;
+  TL.busy = false; TL.msg = L('🔊 이 소리는 어느 칸일까요?', '🔊 Bu ses hangi karenin?'); tlDraw();
+  pnote(noteFreq(earPads()[TL.target]), 0.6);
+}
+function tlEarTap(c, ev) {
+  if (ev && ev.preventDefault) ev.preventDefault();
+  if (!TL || TL.stage !== 'ear' || TL.busy) return;
+  pnote(noteFreq(earPads()[c]), 0.4);
+  if (c === TL.target) {
+    if (!TL.tried) TL.first++;
+    TL.round++; TL.tried = false; TL.busy = true; TL.lit = c;
+    if (TL.round >= TL.total) { TLT.push(setTimeout(tlEarEnd, 600)); TL.msg = msg(PRAISE); tlDraw(); return; }
+    TL.msg = msg(PRAISE); tlDraw();
+    TL.target = rnd(4);
+    TLT.push(setTimeout(function () { if (TL && TL.stage === 'ear') { TL.lit = -1; earPlay(); } }, 1100));
+  } else {
+    TL.tried = true; sndTry();
+    TL.msg = (noteFreq(earPads()[c]) < noteFreq(earPads()[TL.target]) ? L('더 높은 소리예요 ⬆️ 다시 들어 봐요', 'Daha ince (tiz) bir ses ⬆️ Tekrar dinle') : L('더 낮은 소리예요 ⬇️ 다시 들어 봐요', 'Daha kalın (pes) bir ses ⬇️ Tekrar dinle'));
+    tlDraw(); TL.busy = true;
+    TLT.push(setTimeout(earPlay, 900));
+  }
+}
+function tlEarEnd() {
+  tlClear();
+  var r = tlRec(), first = TL.first, coins = Math.max(1, Math.round(first / 2));
+  r.ear = Math.max(r.ear || 0, first); r.games++; addCoins(coins); save();
+  TL = { stage: 'done', mode: 'ear', first: first, total: 10, coins: coins, msg: first >= 8 ? msg(END_GOOD) : msg(END_TRY) };
   sndWin(); render();
 }
 
 /* ---- 화면 ---- */
+function cellFont(s) { s = String(s); return s.length > 8 ? 13 : s.length > 6 ? 15 : s.length > 4 ? 18 : 24; }
 function tlGridHTML(anim) {
+  var qmode = !!TL.qs;
   var h = '<div class="tlwrap"><div class="tilegrid' + (anim ? ' drop' : '') + '">';
   for (var r = Math.min(TL.idx + 3, TL.ns.length - 1); r >= TL.idx; r--) {
     var n = TL.ns[r], active = r === TL.idx;
     h += '<div class="trow">';
     for (var c = 0; c < 4; c++) {
-      var label = '', black = false, cls = 'tcell';
-      if (TL.mode === 'math') {
-        label = TL.qs[r].cells[c]; cls += active ? ' num' : ' white';
-        if (active && TL.bad === c) cls += ' bad';
+      var label = '', cls = 'tcell', st = '';
+      if (qmode) {
+        cls += active ? ' num' : ' white';
+        if (active) { label = TL.qs[r].cells[c]; st = ' style="font-size:' + cellFont(label) + 'px"'; }
       } else {
-        black = n.lane === c; cls += black ? ' black' : ' white';
+        var black = n.lane === c; cls += black ? ' black' : ' white';
         if (black) label = solf(n.p);
-        if (active && TL.bad === c) cls += ' bad';
       }
+      if (active && TL.bad === c) cls += ' bad';
       if (active) cls += ' act';
-      h += '<button class="' + cls + '"' + (active ? ' onpointerdown="tlTap(' + c + ',event)"' : ' tabindex="-1"') + '>' + (active || TL.mode !== 'math' ? label : '') + '</button>';
+      h += '<button class="' + cls + '"' + st + (active ? ' onpointerdown="tlTap(' + c + ',event)"' : ' tabindex="-1"') + '>' + esc(label) + '</button>';
     }
     h += '</div>';
   }
@@ -1569,68 +1798,96 @@ function tlStrip() {
   }
   return h + '</div>';
 }
+function padsHTML(notes, fn, lit) {
+  var h = '<div class="mpad">';
+  for (var c = 0; c < 4; c++) h += '<button class="mbtn' + (lit === c ? ' lit' : '') + '" style="background:' + LANE_C[c] + '" onpointerdown="' + fn + '(' + c + ',event)">' + solf(notes[c]) + '</button>';
+  return h + '</div>';
+}
 function tlBody(anim) {
   if (TL.stage === 'play') {
-    var h = '<div class="tlbar"><span class="stat">' + TL.idx + ' / ' + TL.ns.length + '</span><span class="stat">' + L('실수 ', 'Hata ') + TL.miss + '</span></div>';
-    if (TL.mode === 'math') h += '<div class="tq">' + TL.qs[TL.idx].q + ' = ?</div>';
+    var h = '<div class="tlbar"><span class="stat">' + TL.idx + ' / ' + TL.ns.length + '</span>';
+    if (TL.mode === 'speed') h += '<span class="stat">' + '❤️'.repeat(Math.max(0, TL.lives)) + '🤍'.repeat(3 - Math.max(0, TL.lives)) + '</span>';
+    else h += '<span class="stat">' + L('실수 ', 'Hata ') + TL.miss + '</span>';
+    h += '</div>';
+    if (TL.mode === 'speed') h += '<div class="tbarw"><i id="tbar" style="width:100%"></i></div>';
+    if (TL.mode === 'math') h += '<div class="tq">' + TL.qs[TL.idx].q + '</div>';
+    else if (TL.mode === 'word') h += '<div class="tq" style="font-size:64px">' + TL.qs[TL.idx].q + '</div>';
+    else if (TL.mode === 'staff') h += '<div>' + staffSVG(TL.ns, TL.idx) + '</div>';
     else h += tlStrip();
     h += tlGridHTML(anim) + '<p class="tmsg">' + (TL.msg || '&nbsp;') + '</p>';
     return h;
   }
   if (TL.stage === 'mem') {
     var hh = '<div class="tlbar"><span class="stat">' + L('길이 ', 'Uzunluk ') + TL.len + '</span><span class="stat">' + '❤️'.repeat(TL.lives) + '🤍'.repeat(3 - TL.lives) + '</span><span class="stat">🎯 ' + TL.goal + '</span></div>';
-    hh += '<div class="mpad">';
-    for (var c = 0; c < 4; c++) hh += '<button class="mbtn' + (TL.lit === c ? ' lit' : '') + '" style="background:' + LANE_C[c] + '" onpointerdown="tlMemTap(' + c + ',event)">' + solf(MEM_P[c]) + '</button>';
-    hh += '</div><p class="tmsg">' + TL.msg + '</p>';
-    if (!TL.busy) hh += '<p class="muted">' + (TL.pos) + ' / ' + TL.len + '</p>';
+    hh += padsHTML(MEM_P, 'tlMemTap', TL.lit) + '<p class="tmsg">' + TL.msg + '</p>';
+    if (!TL.busy) hh += '<p class="muted">' + TL.pos + ' / ' + TL.len + '</p>';
     return hh;
+  }
+  if (TL.stage === 'ear') {
+    var he = '<div class="tlbar"><span class="stat">' + (TL.round + 1 > TL.total ? TL.total : TL.round + 1) + ' / ' + TL.total + '</span><span class="stat">🎯 ' + TL.first + '</span></div>';
+    he += padsHTML(earPads(), 'tlEarTap', TL.lit) + '<p class="tmsg">' + TL.msg + '</p>';
+    he += '<button class="btn alt sm" onclick="if(TL&&!TL.busy)pnote(noteFreq(earPads()[TL.target]),0.6)">🔊 ' + L('다시 듣기', 'Tekrar dinle') + '</button>' +
+      '<button class="btn alt sm" onclick="if(TL&&!TL.busy){tlClear();TL.run=0;earRef()}">🎹 ' + L('네 소리 다시', 'Dört sesi tekrar') + '</button>';
+    return he;
   }
   return '';
 }
 function tlDraw(anim) { var el = document.getElementById('tlbody'); if (el) el.innerHTML = tlBody(anim); }
+function lvStars(sg) { return '⭐'.repeat(sg.lv); }
 
 function vTiles() {
-  if (!TL) TL = { stage: 'menu', mode: 'song' };
+  if (!TL) TL = { stage: 'menu' };
   var back = '<button class="btn alt" onclick="tlClear();TL=null;go(\'home\')">' + L('홈으로', 'Ana sayfa') + '</button>';
-  var r = tlRec();
+  var r = tlRec(), M = TLP.mode;
   if (TL.stage === 'menu') {
-    var modes = [
-      ['song', '🎵', L('노래 연주', 'Şarkı çal'), L('검은 칸을 누르면 노래가 돼요. 칸에 쓰인 계이름을 읽어요.', 'Siyah karelere dokununca şarkı çalar. Üstündeki nota adını oku.')],
-      ['math', '➕', L('계산 타일', 'İşlem karoları'), WHO === 'song' ? L('곱셈·나눗셈·두 자리 계산의 답을 누르면 노래가 이어져요.', 'Çarpma, bölme ve iki basamaklı işlemlerin cevabına dokun; şarkı devam etsin.') : L('20까지 덧셈·뺄셈의 답을 누르면 노래가 이어져요.', '20\'ye kadar toplama-çıkarmanın cevabına dokun; şarkı devam etsin.')],
-      ['mem', '🧠', L('기억 타일', 'Hafıza karoları'), L('불빛과 소리의 순서를 기억했다가 똑같이 눌러요. (BİLSEM 기억력 연습)', 'Işık ve ses sırasını hatırla, aynısını çal. (BİLSEM hafıza çalışması)')]
-    ];
-    var h = '<div class="card center"><div class="buddy" style="font-size:64px">🎹</div><div class="ttl">' + L('음표 타일', 'Nota Karoları') + '</div>' +
-      '<p class="muted">' + L('왼쪽은 낮은 소리, 오른쪽은 높은 소리예요. 피아노 건반과 같아요!', 'Sol taraf kalın (pes) ses, sağ taraf ince (tiz) ses. Tıpkı piyano tuşları gibi!') + '</p></div>';
-    h += '<div class="card">' + modes.map(function (m) {
-      return '<button class="tmode' + (TL.mode === m[0] ? ' on' : '') + '" onclick="tlMode(\'' + m[0] + '\')"><span class="ti">' + m[1] + '</span><b>' + m[2] + '</b><span class="muted">' + m[3] + '</span></button>';
+    var h = '<div class="card center"><div class="buddy" style="font-size:60px">🎹</div><div class="ttl">' + L('음표 타일', 'Nota Karoları') + '</div>' +
+      '<p class="muted">' + L('왼쪽은 낮은 소리, 오른쪽은 높은 소리예요. 피아노 건반과 같아요!', 'Sol taraf kalın (pes) ses, sağ taraf ince (tiz) ses. Tıpkı piyano tuşları gibi!') + '</p>' +
+      '<p class="stat" style="display:inline-block">🎮 ' + r.games + L('판', ' oyun') + ' · ✔️ ' + Object.keys(r.done).length + '</p></div>';
+    h += '<div class="card"><div class="tmodes">' + TMODES.map(function (m) {
+      return '<button class="tmode' + (M === m[0] ? ' on' : '') + '" onclick="tlMode(\'' + m[0] + '\')"><span class="ti">' + m[1] + '</span><b>' + m[2][tr() ? 1 : 0] + '</b><span class="muted">' + m[3][tr() ? 1 : 0] + '</span></button>';
     }).join('') + '</div>';
-    if (TL.mode === 'mem') {
-      h += '<div class="card center"><p class="muted">' + L('최고 기록: ', 'En iyi: ') + (r.mem || 0) + L('개', ' adım') + ' · 🎯 ' + (WHO === 'song' ? 9 : 7) + '</p><button class="btn green" onclick="tlMemStart()">' + t('start') + '</button></div>';
-    } else {
-      h += '<div class="card"><b style="font-size:18px">' + L('노래 고르기', 'Şarkı seç') + '</b>' + SONGS.map(function (sg, i) {
-        var mark = r.songs[sg.id] === 2 ? '🏆' : r.songs[sg.id] ? '✔️' : '';
-        return '<div class="chk"><span>' + sg.e + ' ' + sg.n[tr() ? 1 : 0] + ' ' + mark + '<br><small class="muted">' + songNotes(sg).length + L('음', ' nota') + '</small></span>' +
-          '<span><button class="btn alt sm" id="lis' + i + '" onclick="tlListen(' + i + ')">🔊</button><button class="btn sm" onclick="tlPlay(' + i + ')">' + t('start') + '</button></span></div>';
-      }).join('') + '<p class="muted">' + L('🔊로 먼저 들어 보고 시작하면 더 쉬워요. 🏆는 실수 없이 끝낸 노래예요.', 'Önce 🔊 ile dinleyip başlarsan daha kolay olur. 🏆 hatasız bitirilen şarkı demek.') + '</p></div>';
+    if (M === 'math') h += '<p class="muted">' + (WHO === 'song' ? L('쏭 문제: 곱셈·나눗셈·두 자리 덧셈과 뺄셈', '쏭 soruları: çarpma, bölme, iki basamaklı toplama-çıkarma') : L('쭌쭌 문제: 20까지 덧셈과 뺄셈', '쭌쭌 soruları: 20\'ye kadar toplama-çıkarma')) + '</p>';
+    h += '</div>';
+    if (M === 'mem') {
+      return h + '<div class="card center"><p class="muted">' + L('최고 기록: ', 'En iyi: ') + r.mem + L('개', ' adım') + ' · 🎯 ' + (WHO === 'song' ? 9 : 7) + '</p><button class="btn green" onclick="tlMemStart()">' + t('start') + '</button></div><div class="center">' + back + '</div>';
     }
+    if (M === 'ear') {
+      return h + '<div class="card center"><p class="muted">' + L('최고 기록: 10문제 중 ', 'En iyi: 10 sorudan ') + r.ear + (tr() ? '' : '개') + '</p><p class="muted">' + L('소리: ', 'Sesler: ') + earPads().map(solf).join(' · ') + '</p><button class="btn green" onclick="tlEarStart()">' + t('start') + '</button></div><div class="center">' + back + '</div>';
+    }
+    if (M === 'word') h += '<div class="card center"><b>' + L('어떤 말로 할까요?', 'Hangi dilde?') + '</b><div>' + ['en', 'tr', 'ko'].map(function (l) {
+      return '<button class="tchip' + (TLP.wlang === l ? ' on' : '') + '" onclick="tlLang(\'' + l + '\')">' + WL[l][tr() ? 3 : 2] + '</button>';
+    }).join('') + '</div></div>';
+    var list = SONGS.map(function (sg, i) { return [sg, i]; }).filter(function (x) { return TLP.cat === 'all' || x[0].cat === TLP.cat; });
+    if (WHO !== 'song') list.sort(function (a, b) { return a[0].lv - b[0].lv; });
+    h += '<div class="card"><div style="margin-bottom:6px">' + SCAT.map(function (c) {
+      return '<button class="tchip' + (TLP.cat === c[0] ? ' on' : '') + '" onclick="tlCat(\'' + c[0] + '\')">' + c[1] + ' ' + c[tr() ? 3 : 2] + '</button>';
+    }).join('') + '</div>' + list.map(function (x) {
+      var sg = x[0], i = x[1], d = r.done[M + ':' + sg.id], mark = d === 2 ? '🏆' : d ? '✔️' : '';
+      var sub = lvStars(sg) + ' · ' + songNotes(sg).length + L('음', ' nota') + (M === 'speed' && r.speed[sg.id] ? ' · ⚡' + r.speed[sg.id] : '');
+      return '<div class="chk"><span>' + sg.e + ' ' + sname(sg) + ' ' + mark + '<br><small class="muted">' + sub + '</small></span>' +
+        '<span style="white-space:nowrap"><button class="btn alt sm" id="lis' + i + '" onclick="tlListen(' + i + ')">🔊</button><button class="btn sm" onclick="tlPlay(' + i + ')">' + t('start') + '</button></span></div>';
+    }).join('') + '<p class="muted">' + L('⭐ 쉬움 · ⭐⭐ 보통 · ⭐⭐⭐ 어려움. 🔊로 먼저 들어 보면 더 쉬워요. 🏆는 실수 없이 끝낸 노래예요.', '⭐ kolay · ⭐⭐ orta · ⭐⭐⭐ zor. Önce 🔊 ile dinlemek işi kolaylaştırır. 🏆 hatasız bitirilen şarkı.') + '</p></div>';
     return h + '<div class="center">' + back + '</div>';
   }
   if (TL.stage === 'done') {
-    var d = '<div class="card center"><div class="buddy" style="font-size:72px">🥳</div><div class="tmsg">' + TL.msg + '</div>';
+    var d = '<div class="card center"><div class="buddy" style="font-size:72px">' + ((TL.mode === 'speed' && !TL.full) ? '💪' : '🥳') + '</div><div class="tmsg">' + TL.msg + '</div>';
     if (TL.mode === 'mem') d += '<p class="stat">🧠 ' + TL.best + L('개 기억', ' adım') + '</p>';
-    else d += '<p class="stat">' + SONGS[TL.si].e + ' ' + SONGS[TL.si].n[tr() ? 1 : 0] + ' · ' + L('실수 ', 'Hata ') + TL.miss + '</p>';
+    else if (TL.mode === 'ear') d += '<p class="stat">👂 ' + TL.first + ' / ' + TL.total + L(' 한 번에 맞힘', ' ilk denemede') + '</p>';
+    else if (TL.mode === 'speed') d += '<p class="stat">' + SONGS[TL.si].e + ' ' + sname(SONGS[TL.si]) + ' · ⚡ ' + TL.score + ' / ' + TL.ns.length + (TL.newBest ? L(' · 새 기록!', ' · Yeni rekor!') : '') + '</p>';
+    else d += '<p class="stat">' + SONGS[TL.si].e + ' ' + sname(SONGS[TL.si]) + ' · ' + L('실수 ', 'Hata ') + TL.miss + '</p>';
     d += '<p class="stat">🪙 +' + TL.coins + '</p></div>';
-    if (TL.mode !== 'mem') {
+    if (TL.si !== undefined) {
       var f = SONGS[TL.si].fact[tr() ? 1 : 0];
       d += '<div class="card"><b>📚 ' + L('노래 이야기', 'Şarkının hikâyesi') + '</b><p class="muted" style="font-size:17px">' + f + '</p><button class="say" onclick="speak(' + esc(JSON.stringify(f)) + ')">🔊</button></div>';
     }
-    d += '<div class="center">' + (TL.mode === 'mem' ? '<button class="btn" onclick="tlMemStart()">' + L('다시 하기', 'Tekrar') + '</button>' : '<button class="btn" onclick="var m=TL.mode,s=TL.si;TL={stage:\'menu\',mode:m};tlPlay(s)">' + L('다시 하기', 'Tekrar') + '</button>') +
-      '<button class="btn alt" onclick="var m=TL.mode;TL={stage:\'menu\',mode:m};render()">' + L('다른 노래', 'Başka şarkı') + '</button>' + back + '</div>';
+    var again = TL.mode === 'mem' ? 'tlMemStart()' : TL.mode === 'ear' ? 'tlEarStart()' : 'tlPlay(' + TL.si + ')';
+    d += '<div class="center"><button class="btn" onclick="' + again + '">' + L('다시 하기', 'Tekrar') + '</button>' +
+      '<button class="btn alt" onclick="tlMenu()">' + L('다른 놀이', 'Başka oyun') + '</button>' + back + '</div>';
     return d;
   }
-  var title = TL.mode === 'mem' ? L('기억 타일', 'Hafıza karoları') : SONGS[TL.si].e + ' ' + SONGS[TL.si].n[tr() ? 1 : 0];
-  return '<div class="card center"><div class="ttl" style="font-size:22px">' + title + '</div><div id="tlbody">' + tlBody(false) + '</div>' +
-    '<button class="btn alt sm" onclick="tlClear();var m=TL.mode;TL={stage:\'menu\',mode:m};render()">' + L('그만하기', 'Bırak') + '</button></div>';
+  var title = TL.mode === 'mem' ? '🧠 ' + L('기억 타일', 'Hafıza karoları') : TL.mode === 'ear' ? '👂 ' + L('소리 찾기', 'Sesi bul') : tmode(TL.mode)[1] + ' ' + SONGS[TL.si].e + ' ' + sname(SONGS[TL.si]);
+  return '<div class="card center"><div class="ttl" style="font-size:21px">' + title + '</div><div id="tlbody">' + tlBody(false) + '</div>' +
+    '<button class="btn alt sm" onclick="tlMenu()">' + L('그만하기', 'Bırak') + '</button></div>';
 }
 
 function openWorld(k) { sndTap(); world = k; view = 'world'; render(); window.scrollTo(0, 0); }
