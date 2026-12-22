@@ -1,0 +1,215 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BİLSEM · 쭌쭌</title><style>body{font:18px/1.55 system-ui;background:#f5f5ff;color:#203052;margin:16px auto;padding:0 12px;max-width:720px}.card{padding:18px;margin:12px 0;border-radius:20px;background:white}.ttl{font-weight:800;font-size:23px}.btn,.opt{background:#eae5ff;border:2px solid #c8c5e7;padding:10px 15px;font:bold 17px system-ui;border-radius:15px;color:#372d70;cursor:pointer}.green{background:#136d5c;color:white;border-color:#136d5c}.center{text-align:center}summary{cursor:pointer}</style><button class="btn" onclick="S.lang=tr()?'ko':'tr';save();render()">한국어 / Türkçe</button><main id="app"></main><script>
+var WHO='jun',view='home',S={lang:'ko',done:{}};
+try{S=JSON.parse(localStorage.getItem('junTrialOffline'))||S}catch{}
+function save(){try{localStorage.setItem('junTrialOffline',JSON.stringify(S))}catch{}}
+function tr(){return S.lang==='tr'}function L(k,t){return tr()?t:k}
+function esc(x){return String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')}
+function vHome(){return ''}function vMock(){}function ddayHTML(){}
+function render(){document.getElementById('app').innerHTML=vHome()}
+function go(v){view=v;render()}
+/* 쭌쭌 · 일반지능 사전평가 연습 */
+(function () {
+  'use strict';
+  const archive=['ABABCDDCBD','ABCDBDDABC'];
+  const mode='junTrial';
+  const key='junTrial2026';
+  const pdf=n=>'https://odsgm.meb.gov.tr/meb_iys_dosyalar/2015_03/24052838_2_snf_'+(n===3?'a':'b')+'.pdf#page=10';
+  const video='https://orgm.meb.gov.tr/www/bilim-ve-sanat-merkezleri-ogrenci-tanilama-ve-yerlestirme-surecine-iliskin-islemler-1-2-ve-3-sinif-duzeyinde-genel-zihinsel-resim-ve-muzik-yetenek-alanlarinda-basladi/icerik/3714';
+  const titles=['A','B','C','2015 A','2015 B'];
+  const glyph=['●','▲','■','◆','★','⬟'];
+  const arrows=['↑','→','↓','←'];
+  const letters='ABCD';
+  const pair=(ko,tu)=>[ko,tu];
+  const loc=p=>p[tr()?1:0];
+  const kinds=[pair('반복','Örüntü'),pair('회전','Dönüş'),pair('기호 암호','Şifre'),pair('행과 열','Satır ve sütun'),pair('수 규칙','Sayı dizisi'),pair('거울','Ayna'),pair('짝 관계','Eşleme'),pair('순서','Sıralama'),pair('빈칸','Eksik sayı'),pair('겹치기','Birleştirme')];
+  function problem(n,j){
+    if(n>=3){
+      const right=archive[n-3][j];
+      return {kind:pair('교육부 기출','MEB arşivi'),ask:pair('공식 시험지의 일반능력 '+(j+1)+'번 답을 골라요.','Kitapçığın Genel Yetenek bölümündeki '+(j+1)+'. soruyu işaretle.'),stem:'2015 · '+titles[n].slice(-1)+' · '+(j+1),opts:[...letters],right,why:pair('교육부 정답표 17쪽 · '+right,'MEB cevap anahtarı, s. 17 · '+right)};
+    }
+    const k=j%10, v=n*2+Math.floor(j/10), a=glyph[v],b=glyph[(v+1)%6],c=glyph[(v+2)%6],d=glyph[(v+3)%6];
+    let stem,opts,ask=pair('물음표에 들어갈 것은?','Soru işaretinin yerine ne gelir?'),why;
+    const line=x=>x.join('   ');
+    const nums=x=>[x,x-1,x+1,x+3].map(String);
+    const shift=(i,m=4)=>(i+m*8)%m;
+    switch(k){
+    case 0: {
+      const seq=[[a,b,b],[a,b,c],[a,a,b,c],[a,b,c,b],[a,b,b,c,a],[a,b,c,c,b]][v];
+      const pos=(v+1)%seq.length;
+      stem=line([...seq,...seq,...seq.slice(0,pos),'?']);
+      const right=seq[pos];
+      opts=[right,...[a,b,c,d].filter(x=>x!==right)];
+      why=pair(line(seq)+' 묶음이 반복돼요.',line(seq)+' grubu tekrarlanır.');break;
+    }
+    case 1: {
+      const angle=v%2? -1:1, start=Math.floor(v/2);
+      const seq=Array.from({length:6},(_,i)=>arrows[shift(start+i*angle)]);
+      stem=line(seq.slice(0,5))+'   ?';
+      opts=[seq[5],...arrows.filter(x=>x!==seq[5])];
+      why=angle===1?pair('시계 방향으로 한 칸씩 돌아요.','Her adımda saat yönünde çeyrek tur döner.'):pair('시계 반대 방향으로 한 칸씩 돌아요.','Her adımda saat yönünün tersine çeyrek tur döner.');break;
+    }
+    case 2: {
+      const x=String(2+v),y=String(9-v),z=String(v<3?1:8);
+      stem=a+' = '+x+'    '+b+' = '+y+'    '+c+' = '+z+'\n'+c+b+a+b+'   →   ?';
+      opts=[z+y+x+y,z+x+y+x,x+y+z+y,y+z+x+y];
+      why=pair('왼쪽부터 기호를 숫자로 바꿔요. ','Soldan sağa her simgenin sayısını yaz. ').map(s=>s+line([z,y,x,y]));break;
+    }
+    case 3:
+      stem=[line([a,b,c]),line([c,a,b]),line([b,c,'?'])].join('\n');
+      opts=[a,b,c,d];ask=pair('각 줄과 세로 칸에 세 모양이 한 번씩 있어요. 빈자리는?','Her satır ve sütunda üç şekil birer kez yer alır. Eksik şekil hangisi?');
+      why=pair('마지막 줄에는 '+b+'와 '+c+'가 있으니 '+a+'가 남아요.','Son satırda '+b+' ve '+c+' var. Eksik şekil '+a+'.');break;
+    case 4: {
+      const step=2+v, first=3+v;
+      stem=line(Array.from({length:5},(_,i)=>first+step*i))+'   ?';
+      opts=nums(first+5*step);ask=pair('매번 같은 수를 더해요. 다음 수는?','Her adımda aynı sayı ekleniyor. Sonraki sayı kaçtır?');
+      why=pair('매번 '+step+'씩 더해요.','Her adımda '+step+' ekle.');break;
+    }
+    case 5:
+      stem=line([a,b,c])+'    ┃    ?';
+      ask=pair('오른쪽에 세운 거울에 비친 순서는?','Sağdaki dik aynada soldan sağa hangi sıra görünür?');
+      opts=[c+b+a,a+b+c,b+a+c,c+a+b];why=pair('거울에 가까운 것부터 '+line([c,b,a])+' 순서예요.','Aynaya en yakın olandan başla. '+line([c,b,a]));break;
+    case 6:
+      stem=a+b+'  →  '+b+a+'\n'+a+c+'  →  '+c+a+'\n'+d+b+'  →  ?';
+      opts=[b+d,d+b,d+d,b+b];why=pair('두 기호가 자리를 바꿔요.','İki simge yer değiştirir.');break;
+    case 7: {
+      const order=['Ada','Can','Ece','Ali','Oya','Cem','Efe','Mert','Nil'].slice(v,v+4);
+      const [p,q,r,s]=order;
+      stem=p+'  →  '+q+'\n'+r+'  →  '+s+'\n'+q+'  →  '+r;
+      const target=[1,2,0,3,2,1][v];
+      ask=pair('화살표는 바로 다음 사람을 가리켜요. '+(target+1)+'번째는 누구일까요?','Ok hemen sonraki kişiyi gösteriyor. '+(target+1)+'. sırada kim var?');
+      opts=[order[target],...order.filter((_,i)=>i!==target)];why=pair(order.join(' → '),order.join(' → '));break;
+    }
+    case 8: {
+      const x=3+v,y=7+v;
+      stem=x+' + '+a+' = '+(x+y)+'\n'+a+' + '+a+' = ?';
+      opts=nums(2*y);why=pair(a+' = '+y+'이므로 '+y+' + '+y+' = '+2*y,a+' = '+y+' olduğundan '+y+' + '+y+' = '+2*y);break;
+    }
+    case 9: {
+      const cells=t=>Array.from({length:4},(_,i)=>(t>>i)&1?'■':'□').join('').replace(/(..)(..)/,'$1\n$2');
+      const [x,y]=[[1,4],[2,1],[4,8],[8,2],[5,2],[10,4]][v];
+      const [x1,x2]=cells(x).split('\n'),[y1,y2]=cells(y).split('\n');
+      stem=x1+'       '+y1+'\n'+x2+'       '+y2;
+      ask=pair('두 판을 포개요. 한쪽이라도 검으면 검은 칸이에요. 결과는?','İki tabloyu üst üste koy. En az birinde dolu olan kare dolu kalır. Sonuç hangisi?');
+      opts=[x|y,x,y,15].map(cells);why=pair('두 판의 검은 칸을 같은 위치에 모두 표시해요.','İki tablodaki dolu kareleri yerlerini değiştirmeden işaretle.');break;
+    }}
+    const right=opts[0];
+    const pos=[2,0,3,1,1,3,0,2,3,0,1,2,0,2,1,3,2,1,3,0][j];
+    const slot=(pos+n)%4;
+    [opts[0],opts[slot]]=[opts[slot],opts[0]];
+    return {kind:kinds[k],ask,stem,opts,right,why};
+  }
+
+  const card=h=>'<section class="card" style="line-height:1.55;overflow-wrap:anywhere">'+h+'</section>';
+  const btn=(label,act,cls='btn alt')=>'<button type="button" class="'+cls+'" style="min-height:50px;margin:4px;white-space:normal" onclick="JunTrial.'+act+'">'+esc(label)+'</button>';
+  const link=(url,title)=>'<a href="'+url+'" target="_blank" rel="noopener" style="display:inline-block;padding:12px;color:#4c35af;font-weight:900">'+esc(title)+' ↗</a>';
+  const title=t=>'<div class="ttl">'+esc(t)+'</div>';
+  const length=n=>n>=3?10:20;
+  const display=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+  function state(){return S.done[key]||(S.done[key]={records:{},current:null});}
+  function launch(){
+    return card(title('BİLSEM · '+L('쭌쭌의 시험 연습','Genel yetenek denemeleri'))+
+      '<p>'+L('12월 25일 사전평가 준비 · 초2','25 Aralık ön değerlendirme hazırlığı · 2. sınıf')+'</p>'+
+      btn(L('시험 모드 열기','Denemeleri aç'),'show()','btn green'));
+  }
+  function menu(){
+    const x=state(),cur=x.current;
+    let h=btn(L('‹ 홈','‹ Ana sayfa'),'home()')+title(L('3일간 실전 연습','Üç günlük prova'));
+    if(cur)h+=card(title(titles[cur.n]+' · '+cur.picks.length+' / '+cur.ids.length)+btn(L('이어서 풀기','Devam et'),'resume()','btn green'));
+    h+=card('<b>'+L('1일차 A · 2일차 B · 3일차 C','1. gün A · 2. gün B · 3. gün C')+'</b><p>'+L('보기를 고르고 확인을 누르면 다음으로 넘어가요. 답과 해설은 마지막에 볼 수 있어요. 시간은 연습용으로만 재요.','Bir seçenek seç ve onayla. Sonuç ve çözümler en sonda görünür. Süre yalnızca alıştırma içindir.')+'</p>'+link(video,L('교육부 일반지능 안내 영상 찾기','MEB genel zihinsel yetenek tanıtımı')));
+    for(let n=0;n<5;n++){
+      if(n===3)h+=card(title(L('교육부 공개 기출 · 2015','MEB arşivi · 2015'))+L('초2 A·B형은 같은 시험의 두 책자예요. 한 권을 열고 10쪽부터 일반능력 1~10번을 푼 뒤 여기에 답을 표시해요. 당시 지필시험 자료예요.','A ve B aynı yazılı sınavın iki kitapçığıdır. Birini aç. 10. sayfadan itibaren Genel Yetenek 1–10 sorularının cevaplarını buraya işaretle.'));
+      const r=x.records[n];
+      h+=card(title(titles[n]+' · '+(n<3?L('예상 20문항','20 özgün soru'):L('기출 답안지 10문항','10 soruluk cevap formu')))+
+        (n>=3?link(pdf(n),L('원본 시험지 열기','Kitapçığı aç')):'')+
+        (r?'<p>'+r.score+' / '+r.ids.length+' · '+display(r.sec)+'</p>'+btn(L('결과와 해설','Sonuçlar'),'review('+n+')'):'')+
+        (!cur?btn(r?L('다시 풀기','Tekrar çöz'):L('시작','Başla'),'start('+n+')','btn green'):''));
+    }
+    if(cur)h+=card(btn(L('진행 중인 회차 그만두기','Denemeyi bırak'),'cancel()'));
+    return h;
+  }
+  let section='menu',last=0,selection=-1,stamp=0;
+  function jump(to){section=to;view=mode;selection=-1;stamp++;render();window.scrollTo(0,0);}
+  function tick(){
+    const cur=WHO==='jun'&&S.done[key]&&S.done[key].current;
+    if(!cur||view!==mode||section!=='play'||document.hidden){last=0;return;}
+    const now=Date.now();
+    if(last)cur.ms+=Math.max(0,now-last);
+    last=now;
+    const clock=document.getElementById('junElapsed');
+    if(clock)clock.textContent=display(Math.floor(cur.ms/1000));
+  }
+  setInterval(tick,1000);
+  document.addEventListener('visibilitychange',tick);
+  function board(t){return '<div style="font:700 clamp(23px,5vw,34px)/1.55 system-ui,sans-serif;white-space:pre;text-align:center;background:#f2f4ff;border-radius:18px;padding:18px 4px;color:#24355a;overflow-x:auto">'+esc(t)+'</div>';}
+  function play(){
+    const cur=state().current;
+    if(!cur)return menu();
+    const i=cur.picks.length,q=problem(cur.n,cur.ids[i]);
+    let h='<div style="display:flex;align-items:center;justify-content:space-between">'+btn(L('잠시 멈춤','Ara ver'),'show()')+'<b>'+titles[cur.n]+' · '+(i+1)+' / '+cur.ids.length+'</b><span id="junElapsed">'+display(Math.floor(cur.ms/1000))+'</span></div>';
+    h+='<progress style="width:100%" value="'+i+'" max="'+cur.ids.length+'"></progress>';
+    if(cur.n>=3)h+=link(pdf(cur.n),L('원본 시험지','Kitapçık'));
+    h+='<p style="font-size:20px;font-weight:bold">'+esc(loc(q.ask))+'</p>'+board(q.stem);
+    h+='<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0">'+q.opts.map((a,k)=>'<button type="button" class="opt" aria-pressed="'+(selection===k)+'" style="min-height:86px;white-space:pre;display:flex;align-items:center;justify-content:center;gap:10px;font:700 clamp(21px,5vw,30px)/1.25 system-ui;background:'+(selection===k?'#dfd7ff;border:3px solid #7048e8':'white')+'" onclick="JunTrial.pick('+k+','+stamp+')"><small style="font-size:14px">'+letters[k]+'</small><span>'+esc(a)+'</span></button>').join('')+'</div>';
+    return card(h+'<div class="center">'+(selection<0?L('하나를 골라요.','Birini seç.'):btn(i+1===cur.ids.length?L('제출하고 결과 보기','Bitir ve sonucu gör'):L('확인하고 다음','Onayla ve geç'),'next('+stamp+')','btn green'))+'</div>');
+  }
+  let resultId=0;
+  function result(){
+    const original=state().records[resultId];
+    const r=original&&original.latest||original;
+    if(!r)return menu();
+    const missed=r.ids.filter((id,i)=>{const q=problem(resultId,id);return q.opts[r.picks[i]]!==q.right;});
+    return btn(L('‹ 시험 목록','‹ Denemeler'),'show()')+card(title(titles[resultId]+' · '+r.score+' / '+r.ids.length+' · '+display(r.sec))+
+      L('쭌쭌아, 끝까지 풀었구나! 별표가 있는 문제부터 함께 살펴보자.','Aferin! Denemeyi bitirdin. Önce yıldızlı sorulara bakalım.')+
+      (missed.length&&!state().current?btn(L('틀린 문제만 다시','Yanlışları tekrar çöz'),'retry()','btn green'):'')+(resultId>=3?link(pdf(resultId),L('시험지와 정답표','Kitapçık ve cevap anahtarı')):''))+
+      r.ids.map((id,i)=>{
+        const q=problem(resultId,id),a=q.opts[r.picks[i]];
+        return card('<details><summary style="cursor:pointer;padding:10px">'+(a===q.right?'✓':'⭐')+' '+(id+1)+' · '+esc(loc(q.kind))+'</summary><p>'+esc(loc(q.ask))+'</p>'+board(q.stem)+'<p style="white-space:pre-wrap">'+L('내 답 ','Cevabım ')+esc(a)+'\n'+L('정답 ','Doğru cevap ')+esc(q.right)+'</p>'+esc(loc(q.why))+'</details>');
+      }).join('');
+  }
+  function begin(n,ids,retry){
+    if(WHO!=='jun'||state().current||!ids.length)return;
+    state().current={n,ids,picks:[],ms:0,retry};
+    last=Date.now();save();jump('play');
+  }
+  window.JunTrial={
+    show(){if(WHO!=='jun')return;tick();last=0;save();jump('menu');},
+    home(){go('home');},
+    start(n){if(Number.isInteger(n)&&titles[n])begin(n,Array.from({length:length(n)},(_,i)=>i),false);},
+    resume(){if(WHO==='jun'&&state().current){last=Date.now();jump('play');}},
+    cancel(){if(WHO==='jun'&&confirm(L('풀던 회차의 답만 지울까요?','Yalnızca devam eden denemenin cevapları silinsin mi?'))){state().current=null;save();jump('menu');}},
+    pick(k,s){if(WHO==='jun'&&view===mode&&section==='play'&&stamp===s&&letters[k]){selection=k;render();}},
+    next(s){
+      if(WHO!=='jun'||view!==mode||section!=='play'||stamp!==s||selection<0)return;
+      tick();
+      const x=state(),r=x.current;
+      r.picks.push(selection);
+      if(r.picks.length<r.ids.length){save();jump('play');return;}
+      r.score=r.ids.reduce((n,id,i)=>{const q=problem(r.n,id);return n+Number(q.right===q.opts[r.picks[i]]);},0);
+      r.sec=Math.floor(r.ms/1000);
+      resultId=r.n;
+      if(r.retry){
+        const original=x.records[r.n];
+        original.latest=r;
+        original.retryScore=r.score;
+        original.retryCount=r.ids.length;
+      }else x.records[r.n]=r;
+      x.current=null;last=0;save();jump('result');
+    },
+    review(n){if(WHO==='jun'&&state().records[n]){resultId=n;delete state().records[n].latest;jump('result');}},
+    retry(){
+      if(WHO!=='jun')return;
+      const record=state().records[resultId];
+      const r=record.latest||record;
+      begin(resultId,r.ids.filter((id,i)=>{const q=problem(resultId,id);return q.opts[r.picks[i]]!==q.right;}),true);
+    }
+  };
+  const home=vHome,mock=vMock,calendar=ddayHTML;
+  vHome=function(){
+    if(WHO==='jun'&&view===mode)return section==='play'?play():section==='result'?result():menu();
+    return (WHO==='jun'&&view==='home'?launch():'')+home();
+  };
+  vMock=function(){return (WHO==='jun'?launch():'')+mock();};
+  ddayHTML=function(){return WHO==='jun'?card(title(L('12월 25일 · 사전평가 준비','25 Aralık · Ön değerlendirme hazırlığı'))+L('정확한 시간과 장소는 입실 안내문에서 확인해요.','Saat ve yer için sınav giriş belgenize bakın.')):calendar();};
+})();
+
+JunTrial.show();</script></html>
