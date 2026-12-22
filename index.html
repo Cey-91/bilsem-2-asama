@@ -272,6 +272,40 @@ body.playing .wrap{padding-top:max(10px,env(safe-area-inset-top))}
 .hero .dress .hat{top:-.5em}.hero{overflow:hidden}.shophero{padding-top:44px}
 .stem .big{white-space:normal;line-height:1.35}@media (max-width:560px){.q-seq .stem .big{font-size:min(38px,9vw)!important}}
 .opts{grid-template-columns:repeat(2,minmax(0,1fr))}.opts.four{grid-template-columns:repeat(4,minmax(0,1fr))}.opts.one{grid-template-columns:minmax(0,1fr)}.opt{min-width:0;overflow-wrap:anywhere}.album{grid-template-columns:repeat(5,minmax(0,1fr))}.bdg{grid-template-columns:repeat(3,minmax(0,1fr))}.bdg b{overflow-wrap:anywhere}@media (max-width:520px){.opts.four{grid-template-columns:repeat(2,minmax(0,1fr))}.opts.txt .opt{font-size:21px}.opts.one .opt{font-size:18px}}@media (max-width:380px){.album button{font-size:32px}}
+/* ================= 림림이 놀이터 ================= */
+.rl{font-style:normal;font-weight:900;font-family:Nunito,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+.rbar{display:flex;align-items:center;gap:8px;margin-bottom:10px;min-height:48px}.rbar>b{flex:1;text-align:center;font-size:20px}.rbar .hx{border:0;background:#fff;border-radius:50%;width:48px;height:48px;font-size:18px;font-weight:900;color:#7048e8;box-shadow:0 3px 0 rgba(0,0,0,.1);flex:none}
+.rbar .hs{border:0;min-height:44px}
+.rtiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:14px}@media(min-width:640px){.rtiles{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(min-width:980px){.rtiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.rtile{border:0;border-radius:28px;padding:16px 8px 14px;min-height:138px;box-shadow:0 6px 0 rgba(0,0,0,.1);color:#2b2d42;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;transition:transform .08s}.rtile:active,.rbig:active{transform:translateY(5px);box-shadow:none}
+.rtile>span{font-size:54px;line-height:1.1}.rtile>span .rl{font-size:42px;color:#7048e8}.rtile b{font-size:18px;line-height:1.25}.rtile small{font-weight:800;color:#7048e8}
+.rbig{display:flex;align-items:center;gap:16px;width:100%;border:0;border-radius:28px;padding:18px 20px;margin-bottom:14px;text-align:left;color:#fff;background:linear-gradient(100deg,#e64980,#7048e8);box-shadow:0 6px 0 rgba(112,72,232,.35)}.rbig span{font-size:62px;line-height:1}.rbig b{display:block;font-size:24px}.rbig small{font-size:15px;font-weight:800}
+.rgoal{padding:12px 14px}.rgoal>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}.rgoal button{border:0;border-radius:18px;background:#f8f0fc;font-weight:900;font-size:14px;padding:8px 2px;color:#5f3dc4}.rgoal button span{display:block;font-size:34px}.rgoal .on{background:#d3f9d8;color:#2b8a3e}
+.rbtn{font-size:19px!important;min-height:56px}.rl2{font-size:28px;font-weight:900;margin:6px}
+.rdots{letter-spacing:2px;font-size:22px!important}.rdots i{font-style:normal}
+.rq{padding:16px 12px}.rask{font-size:22px;font-weight:900;margin:2px 0 10px;line-height:1.4}.remo{font-size:104px;line-height:1.15}.remo.shadow{filter:brightness(0) opacity(.8)}.rword{font-size:34px;font-weight:900;margin:6px 0}.rword .rl{font-size:92px;color:#7048e8;line-height:1.1}.rword u{color:#f76707;text-decoration:none;border-bottom:5px solid #f76707;padding:0 6px}.rtext{font-size:20px;font-weight:800}
+.rsw{display:inline-block;width:74px;height:74px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 3px #ced4da,inset -7px -9px 0 rgba(0,0,0,.1)}
+.rmix{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:10px 0}.rmix b{font-size:32px}.rmix .rl{font-size:58px;background:#f3f0ff;border-radius:18px;padding:2px 16px;color:#5f3dc4}.rmade{border:0;background:#ffe066;border-radius:24px;font-size:80px;font-weight:900;line-height:1.1;padding:4px 20px;box-shadow:0 5px 0 #fab005;color:#2b2d42}
+.ropts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}.ropts:has(button:nth-child(4)),.ropts.two{grid-template-columns:repeat(2,minmax(0,1fr))}.ropts button{border:4px solid #e5dbff;background:#fff;border-radius:26px;min-height:112px;padding:8px 4px;box-shadow:0 5px 0 #e5dbff;color:#2b2d42;display:flex;align-items:center;justify-content:center}.ropts .rl{font-size:58px;line-height:1.1}.ropts em{font-style:normal;font-size:62px}
+.ropts svg{max-width:100%}.ropts .bad{opacity:.25;animation:shake .35s}.ropts .ok{border-color:#40c057;background:#d3f9d8;animation:rok .6s}@keyframes rok{40%{transform:scale(1.14) rotate(-3deg)}}
+.ropts.txt{grid-template-columns:minmax(0,1fr)!important}.ropts.txt button{min-height:66px;justify-content:flex-start;gap:12px;padding:8px 16px;text-align:left}.ropts.txt p{margin:0;font-size:18px;font-weight:800;line-height:1.35}.ropts.txt small{background:#7048e8;color:#fff;border-radius:50%;width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;flex:none}
+.rcount{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;max-width:330px;margin:0 auto}.rcount i{font-style:normal;font-size:50px;line-height:1.15}.rcount.sm i{font-size:40px}.rcount .ate{opacity:.18;filter:grayscale(1)}.ropts .rcount i{font-size:34px}.radd{display:flex;align-items:center;justify-content:center;gap:8px}.radd .rcount{margin:0;background:#fff9db;border-radius:18px;padding:8px}.radd .rcount i{font-size:34px}.radd b{font-size:34px}
+.rpat{font-size:44px;letter-spacing:4px;margin:14px 0;white-space:nowrap}@media(max-width:400px){.rpat{font-size:36px;letter-spacing:1px}}.rpat b,.rtrain b{color:#f76707}.rtrain{display:flex;gap:8px;justify-content:center;margin:16px 0}.rtrain i,.rtrain b{font-style:normal;font-weight:900;font-size:38px;width:68px;height:68px;border-radius:18px;background:#d0ebff;display:flex;align-items:center;justify-content:center}.rtrain b{background:#fff3bf;border:4px dashed #f76707}
+.rcardbig button{border:0;background:none;display:flex;gap:18px;align-items:center;justify-content:center;width:100%;color:#7048e8}.rkeys{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:9px;margin-bottom:14px}.rkeys button{border:0;border-radius:18px;min-height:62px;font-size:27px;font-weight:900;background:#fff;color:#2b2d42;box-shadow:0 4px 0 rgba(0,0,0,.1)}.rkeys .on{background:#7048e8;color:#fff}.rkeys.v button{background:#fff3bf}.rkeys.v .on{background:#f76707}
+.rslots{display:flex;gap:7px;justify-content:center;flex-wrap:wrap}.rslots span{min-width:46px;height:54px;border-radius:14px;border:3px dashed #ced4da;font-size:26px;font-weight:900;display:flex;align-items:center;justify-content:center;color:#adb5bd}.rslots .on{border:3px solid #7048e8;background:#f3f0ff;color:#5f3dc4;animation:pop .4s}
+.rballs{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;padding:14px 0}.rballs button{width:92px;height:104px;border:0;border-radius:50% 50% 48% 48%;background:var(--c);color:#fff;font-size:42px;font-weight:900;box-shadow:inset -8px -10px 0 rgba(0,0,0,.12);animation:breathe 2.2s ease-in-out infinite;text-shadow:0 2px 3px rgba(0,0,0,.25)}.rballs .gone{visibility:hidden}.rballs .bad{animation:shake .35s}.rballs.day button{width:132px;height:126px;border-radius:26px;background:#fff;color:#2b2d42;border:5px solid var(--c);text-shadow:none;box-shadow:none}.rballs.day em{font-style:normal;font-size:50px;display:block;line-height:1.1}.rballs.day small{font-size:14px;font-weight:900}
+.rtrace{position:relative;width:min(320px,82vw);height:min(320px,82vw);margin:0 auto;border-radius:26px;background:#fff;box-shadow:inset 0 0 0 5px #e5dbff}.rtrace canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:26px}#tu{touch-action:none;opacity:.8;cursor:crosshair}#tok{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-size:140px;pointer-events:none}#tok.on{display:flex;animation:pop .5s}
+.rspot{position:relative;height:clamp(196px,31vh,330px);border-radius:24px;overflow:hidden;margin-bottom:10px;box-shadow:inset 0 0 0 5px #fff,0 4px 12px rgba(60,60,110,.18)}.rspot button{position:absolute;transform:translate(-50%,-50%);width:23%;height:31%;border:0;background:none;padding:0;font-size:clamp(38px,6vh,62px);line-height:1;border-radius:50%}.rspot i{font-style:normal;display:inline-block}.rspot .f:after{content:"";position:absolute;left:50%;top:50%;width:66px;height:66px;margin:-33px;border:6px solid #f03e3e;border-radius:50%;box-shadow:0 0 0 3px #fff;animation:pop .4s}.rspot .w i{animation:shake .35s}.rspot .h{animation:party .8s 3}
+.rmem{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:560px;margin:0 auto}.rmem.n8{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:480px){.rmem.n8{grid-template-columns:repeat(2,minmax(0,1fr))}}.rmem button{border:0;border-radius:24px;min-height:110px;font-size:54px;background:linear-gradient(135deg,#b197fc,#f783ac);box-shadow:0 5px 0 rgba(0,0,0,.12)}.rmem.n12 button{min-height:92px}.rmem .up{background:#fff;animation:flip .3s}@keyframes flip{from{transform:rotateY(90deg)}}.rmem .ok{background:#d3f9d8}.rmem .gone{visibility:hidden}.rmem .bad{animation:shake .4s}
+.rpic{width:100%;max-width:min(520px,56vh);display:block;margin:0 auto;border-radius:18px;touch-action:manipulation}.pics .rpic{max-width:150px;pointer-events:none}.rpal{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;max-width:560px;margin:0 auto 10px}.rpal button{aspect-ratio:1;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #ced4da}.rpal .on{box-shadow:0 0 0 5px #7048e8;transform:scale(1.12)}
+.rdress{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}@media(min-width:720px){.rdress{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}#doll{text-align:center}#doll .rdoll{height:min(50vh,600px);border-radius:26px;box-shadow:0 5px 16px rgba(60,60,110,.2)}.rtabs{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 8px}.rtabs button{flex:none;width:52px;height:52px;border:0;border-radius:18px;background:#fff;font-size:27px;box-shadow:0 3px 0 rgba(0,0,0,.1)}.rtabs .on{background:#7048e8}
+.ropt2{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:8px}.ropt2 button{border:4px solid #e9ecef;background:#fff;border-radius:20px;height:96px;padding:0;overflow:hidden;display:flex;align-items:center;justify-content:center}.ropt2 .on{border-color:#7048e8;background:#f3f0ff}.dz{display:block;width:100%;height:100%;overflow:hidden;position:relative}.dz svg{position:absolute;left:0;top:0;width:100%;height:auto;pointer-events:none}.z-hr svg,.z-cr svg{width:170%;left:-35%;top:-8%}.z-nk svg{width:300%;left:-100%;top:-150%}.z-sh svg{width:220%;left:-60%;top:auto;bottom:-6%}.z-it svg{width:200%;left:-88%;top:-122%}.z-dr svg,.z-pt svg{top:-30%}.z-bk svg{top:-28%}
+.ralbum{display:flex;gap:10px;overflow-x:auto;margin-top:8px}.ralbum button{border:0;background:none;padding:0;flex:none}.ralbum svg{height:150px;border-radius:14px;border:5px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.18)}
+.rcheck{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}@media(min-width:700px){.rcheck{grid-template-columns:repeat(2,minmax(0,1fr))}}.rcheck button{display:flex;align-items:center;gap:12px;border:0;border-radius:22px;background:#fff;padding:12px 16px;text-align:left;box-shadow:0 4px 0 rgba(0,0,0,.08);color:#2b2d42}.rcheck span{font-size:40px;line-height:1}.rcheck b{flex:1;font-size:18px}.rcheck i{font-style:normal;font-size:32px}.rcheck .on{background:#fff9db;box-shadow:0 4px 0 #ffe066}.rbagv{font-size:84px;line-height:1.1}
+.rshelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:4px 0 16px}@media(min-width:640px){.rshelf{grid-template-columns:repeat(4,minmax(0,1fr))}}.rshelf button{border:0;background:#fff;border-radius:22px;padding:8px 8px 12px;box-shadow:0 5px 0 rgba(0,0,0,.1);color:#2b2d42}.rshelf .cv{position:relative;display:block;aspect-ratio:1;border-radius:16px;overflow:hidden;background:#f8f9fa}.rshelf img{width:100%;height:100%;object-fit:cover}.rshelf em{font-style:normal;display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:84px}.rshelf u{position:absolute;right:6px;top:2px;font-size:30px;text-decoration:none}.rshelf b{display:block;font-size:16px;margin-top:8px;line-height:1.3}
+.rbook{background:#fff;border-radius:28px;padding:10px;box-shadow:0 6px 20px rgba(60,60,110,.16)}.bpic{--u:min(.27vw,.17vh);border-radius:20px;overflow:hidden;text-align:center;background:#fff}@media(min-width:780px){.bpic{--u:min(2.2px,.17vh)}}.bpic img{max-width:100%;height:min(50vh,96vw);object-fit:contain;display:block;margin:0 auto}.bscene{position:relative;height:min(46vh,90vw);border-radius:20px;overflow:hidden}.bscene span{position:absolute;transform:translateX(-50%);line-height:1;cursor:pointer}.bscene .jump{animation:rj .6s}@keyframes rj{30%{transform:translateX(-50%) translateY(-22px) rotate(-8deg)}60%{transform:translateX(-50%) scale(1.12)}}
+.btext{font-size:clamp(20px,3.4vh,28px);font-weight:900;line-height:1.55;text-align:center;padding:14px 8px 8px;color:#2b2d42;word-break:keep-all}.btext.t0{font-size:clamp(26px,4.4vh,38px);color:#7048e8}.bnav{display:flex;align-items:center;justify-content:space-between;margin:12px 4px}.bnav button{border:0;border-radius:50%;width:76px;height:76px;font-size:32px;background:#7048e8;color:#fff;box-shadow:0 5px 0 #5f3dc4}.bnav button:disabled{opacity:.25}.bnav span{font-weight:900;font-size:20px}
+.rcr{font-size:12px;font-weight:700;color:#868e96;line-height:1.5;margin:12px 0}.rcr a{color:#1971c2}.rlinks a{display:block;font-weight:900;font-size:17px;color:#1971c2;margin-top:10px}.rlinks small{color:#868e96}
 </style>
 </head>
 <body>
@@ -292,7 +326,8 @@ var EXAM_DAY = new Date(2027, 3, 12); // 12 Nisan 2027: bireysel değerlendirme 
 /* ---------------- 저장 ---------------- */
 var PROFILES = {
   jun: { id: 'jun', name: '쭌쭌', key: 'bilsem-v4', lv: [1, 2, 3], buddy: '🐣', age: 7, mockN: 12, color: '#fff3bf' },
-  song: { id: 'song', name: '쏭', key: 'bilsem-v4-song', lv: [3, 4, 5], buddy: '🦊', age: 9, mockN: 15, color: '#e5dbff' }
+  song: { id: 'song', name: '쏭', key: 'bilsem-v4-song', lv: [3, 4, 5], buddy: '🦊', age: 9, mockN: 15, color: '#e5dbff' },
+  rim: { id: 'rim', name: '림림', key: 'bilsem-v4-rim', lv: [1, 2, 3], buddy: '🐰', age: 5, mockN: 12, color: '#ffdeeb' }
 };
 var WHO = null, PROF = null, NAME = '', S = null;
 function loadState(id) {
@@ -306,7 +341,7 @@ function loadState(id) {
   function dflt(k, v) { if (S[k] === undefined || S[k] === null) S[k] = v; }
   dflt('lang', 'ko'); dflt('stars', {}); dflt('log', []); dflt('coins', 0); dflt('totalCoins', 0);
   dflt('mocks', []); dflt('days', []); dflt('mission', { d: '', n: 0, done: false }); dflt('seen', {});
-  dflt('done', {}); dflt('openAll', true); dflt('sound', true); dflt('tts', false); dflt('buddy', P0.buddy);
+  dflt('done', {}); dflt('openAll', true); dflt('sound', true); dflt('tts', id === 'rim'); dflt('buddy', P0.buddy);
   if (!S.syncId) S.syncId = newSyncId();
   return migrateState(S, S.syncId);
 }
@@ -361,7 +396,7 @@ function speak(text, lang) {
 /* ---------------- 문구 ---------------- */
 var T = {
   ko: {
-    title: '{n}의 BİLSEM 마을', lang: 'Türkçe', navHome: '메인', navMap: '모험 지도', navAlbum: '스티커', navParent: '부모',
+    title: '{n}의 BİLSEM 마을', lang: 'Türkçe', navHome: '메인', navMap: '모험 지도', navBooks: '그림책', navAlbum: '스티커', navParent: '부모',
     hiMorning: '좋은 아침, {n}!', hiDay: '안녕, {n}!', hiEvening: '좋은 저녁, {n}!',
     streak: '일 연속', mission: '오늘의 미션: 놀이 3개 끝내기', missionDone: '오늘의 미션 완료! 🎉 보너스 코인 +3',
     secBilsem: 'BİLSEM 준비', secThink: '생각 놀이', secWord: '말과 기억', secSchool: '과목 공부', secMine: '내 보물',
@@ -389,7 +424,7 @@ var T = {
     buddyMsg: '안녕! 오늘도 같이 놀자!', who: '누가 할까요?', whoHint: '내 이름을 눌러요!', ageMode: '살 모드', kids: '아이별 요약', switchKid: '아이 바꾸기'
   },
   tr: {
-    title: 'BİLSEM Köyü · {n}', lang: '한국어', navHome: 'Ana sayfa', navMap: 'Harita', navAlbum: 'Çıkartma', navParent: 'Ebeveyn',
+    title: 'BİLSEM Köyü · {n}', lang: '한국어', navHome: 'Ana sayfa', navMap: 'Harita', navBooks: 'Kitaplar', navAlbum: 'Çıkartma', navParent: 'Ebeveyn',
     hiMorning: 'Günaydın, {n}!', hiDay: 'Merhaba, {n}!', hiEvening: 'İyi akşamlar, {n}!',
     streak: ' gün üst üste', mission: 'Günün görevi: 3 oyunu bitir', missionDone: 'Günün görevi tamam! 🎉 Bonus +3 jeton',
     secBilsem: 'BİLSEM hazırlık', secThink: 'Düşünme oyunları', secWord: 'Kelime ve hafıza', secSchool: 'Dersler', secMine: 'Hazinelerim',
@@ -1779,6 +1814,436 @@ function fallHit(lane, H) {
   if (TL.idx >= TL.ns.length) { var me = TL; TL.run = 0; setTimeout(function () { if (TL === me) tlFinish(); }, 450); }
 }
 
+var RB = [{"id":"0087","cat":"fam","t":["나는 책 읽기를 좋아해요","Okumayı seviyorum"],"q":["림림이는 누구에게 책을 읽어 주고 싶어?","Sen kime kitap okumak istersin?"],"lic":"by","cr":["Letta Machoga","Wiehan de Jager","Michelle Kim","Nahide Büşra Ertekin"],"p":[[2,"나는 책 읽기를 좋아해요.","Okumayı seviyorum."],[3,"누구에게 읽어 줄까?","Kime okuyabilirim?"],[4,"내 동생은 쿨쿨 자고 있어요.","Kız kardeşim uyuyor."],[5,"누구에게 읽어 줄까?","Kime okuyabilirim?"],[6,"엄마랑 할머니는 바빠요.","Annem ve büyükannem meşguller."],[7,"누구에게 읽어 줄까?","Kime okuyabilirim?"],[8,"아빠랑 할아버지도 바빠요.","Babam ve büyükbabam da meşguller."],[9,"누구에게 읽어 줄까? 나한테 읽어 줘야지!","Kime okuyabilirim? Kendime okuyabilirim!"]]},{"id":"0243","cat":"fam","t":["할머니와 함께하는 방학","Büyükanne ile tatil"],"q":["림림이는 할머니, 할아버지와 무엇을 하고 싶어?","Büyükannen ve büyükbabanla ne yapmak istersin?"],"lic":"by","cr":["Violet Otieno","Catherine Groenewald","Scarlet Kim (김새봄)","Nahide Büşra Ertekin"],"p":[[2,"오돈고와 아피요는 아빠와 도시에 살아요. 둘은 방학을 기다렸어요.","Odongo ve Apiyo babalarıyla şehirde yaşıyor. İkisi de tatili bekliyordu."],[3,"내일은 할머니 댁에 가는 날! 너무 신나서 잠이 안 와요.","Yarın büyükanneye gidiyorlar! Heyecandan uyuyamıyorlar."],[4,"아침 일찍 자동차를 타고 떠났어요. 산도 지나고 동물들도 지났어요.","Sabah erkenden arabayla yola çıktılar. Dağların ve hayvanların yanından geçtiler."],[5,"한참 가다가 스르르 잠이 들었어요.","Bir süre sonra uyuyakaldılar."],[6,"할머니다! 할머니가 나무 아래에서 기다리고 계셨어요.","Büyükanne! Onları ağacın altında bekliyordu."],[7,"\"할머니, 제 선물 먼저 열어 보세요!\" 할머니는 기뻐서 춤을 추셨어요.","\"Büyükanne, önce benim hediyemi aç!\" Büyükanne sevinçle dans etti."],[9,"오돈고와 아피요는 나비와 새를 따라 뛰어놀았어요.","Odongo ve Apiyo kelebeklerin ve kuşların peşinden koştular."],[10,"나무에도 올라가고 호수에서 물놀이도 했어요.","Ağaca tırmandılar, gölde suyla oynadılar."],[11,"저녁밥을 먹다가 꾸벅꾸벅 졸았어요.","Akşam yemeğini yerken uyuyakaldılar."],[13,"할머니를 도와 물을 나르고 달걀도 모았어요.","Büyükanneye yardım ettiler. Su taşıdılar, yumurta topladılar."],[14,"할머니는 맛있는 음식 만드는 법을 가르쳐 주셨어요.","Büyükanne onlara lezzetli yemekler yapmayı öğretti."],[16,"시장에도 함께 갔어요. 아피요는 물건값을 알려 주는 것이 재미있었어요.","Birlikte pazara gittiler. Apiyo fiyatları söylemeyi çok sevdi."],[19,"아빠가 데리러 오셨어요. \"할머니도 같이 가요!\" \"다음 방학에 또 오렴. 기다리고 있을게.\"","Babaları onları almaya geldi. \"Büyükanne, sen de gel!\" \"Gelecek tatilde yine gelin. Sizi bekleyeceğim.\""],[20,"오돈고와 아피요는 할머니를 꼭 안아 드렸어요.","Odongo ve Apiyo büyükannelerine sıkıca sarıldılar."],[21,"학교에서 친구들에게 이야기했어요. \"우리 할머니는 정말 멋져!\"","Okulda arkadaşlarına anlattılar. \"Bizim büyükannemiz harika!\""]]},{"id":"0030","cat":"fam","t":["내 마음의 느낌들","Duygular"],"q":["림림이는 언제 마음이 가장 따뜻해져?","Senin kalbin en çok ne zaman ısınır?"],"lic":"by-nc","cr":["Clare Verbeek, Thembani Dladla, Zanele Buthelezi","Kathy Arbuckle, Ingrid Schechter","Michelle Kim","Nahide Büşra Ertekin"],"p":[[2,"내 마음은 많은 것을 느껴요.","Kalbim bir sürü şey hisseder."],[3,"저녁에 할머니가 이야기를 해 주시면 기뻐요.","Akşam büyükannem bize hikâye anlatınca mutlu olurum."],[4,"친구랑 놀 때는 장난치고 싶어요.","Arkadaşımla oynarken şakacı olurum."],[5,"아빠가 돈이 없다고 하시면 속상해요.","Babam parası olmadığını söyleyince üzülürüm."],[6,"엄마가 안아 주시면 사랑받는다고 느껴요.","Annem bana sarılınca sevildiğimi hissederim."]]},{"id":"0095","cat":"grow","t":["자마는 대단해요!","Zama harika bir çocuk"],"q":["림림이가 혼자 할 수 있는 것은 뭐야?","Sen kendi başına neler yapabiliyorsun?"],"lic":"by","cr":["Michael Oguttu","Vusi Malindi","Michelle Kim","Leyla Tekül"],"p":[[2,"내 동생은 늦잠을 자요. 나는 일찍 일어나요. 나는 대단하니까요!","Küçük kardeşim geç saate kadar uyuyor. Ben erken kalkıyorum, çünkü ben harikayım!"],[3,"문을 열어 햇빛이 들어오게 해요.","Güneşi içeri alan benim."],[4,"\"너는 엄마의 아침 별이야.\" 엄마가 말해요.","\"Sen benim sabah yıldızımsın,\" diyor annem."],[5,"나는 혼자서 씻어요. 도와주지 않아도 돼요.","Kendim yıkanıyorum. Yardıma ihtiyacım yok."],[6,"물이 차가워도 괜찮아요.","Su soğuk olsa da sorun değil."],[7,"\"이 닦는 것 잊지 마.\" \"절대 안 잊어요!\"","\"Dişlerini unutma.\" \"Hiç unutmam!\""],[8,"할아버지와 이모에게 인사해요. \"좋은 하루 보내세요!\"","Büyükbabamı ve teyzemi selamlıyorum. \"İyi günler!\""],[9,"옷도 혼자 입어요. \"엄마, 나 이제 다 컸어요!\"","Kendi kendime giyiniyorum. \"Anne bak, ben büyüdüm!\""],[10,"단추를 채우고 신발 끈도 묶어요.","Düğmelerimi ilikliyor, ayakkabılarımı bağlıyorum."],[11,"동생에게 학교 이야기를 들려줘요.","Kardeşime okulda olanları anlatıyorum."],[12,"교실에서는 열심히 배워요.","Sınıfta elimden gelenin en iyisini yapıyorum."],[13,"하지만 내가 제일 좋아하는 것은 놀고 또 노는 거예요!","Ama en çok sevdiğim şey oyun oynamak, hep oynamak!"]]},{"id":"0089","cat":"think","t":["칼라이는 식물과 이야기해요","Khalai bitkilerle konuşuyor"],"q":["꽃이나 나무에게 말을 걸 수 있다면, 뭐라고 말할까?","Bir çiçekle konuşabilsen ona ne derdin?"],"lic":"by","cr":["Ursula Nafula","Jesse Pietersen","Jong Yong Park","Leyla Tekül"],"p":[[2,"이 아이는 칼라이예요. 일곱 살이에요. 이름은 \"착한 아이\"라는 뜻이에요.","Bu Khalai. Yedi yaşında. Adı \"iyi biri\" demek."],[3,"\"오렌지 나무야, 쑥쑥 자라서 맛있는 오렌지를 많이 주렴.\"","\"Portakal ağacı, iyice büyü ve bize bol bol portakal ver.\""],[4,"학교 가는 길에 풀에게 말해요. \"풀아, 마르지 말고 더 푸르게 자라렴.\"","Okul yolunda otlara sesleniyor. \"Otlar, daha da yeşerin, sakın kurumayın.\""],[5,"\"꽃들아, 계속 피어나렴. 내 머리에 꽂게.\"","\"Çiçekler, hep açın ki sizi saçıma takayım.\""],[6,"\"나무야, 가지를 크게 뻗으렴. 그늘에서 책을 읽게.\"","\"Ağaç, dallarını uzat ki gölgende kitap okuyalım.\""],[7,"\"울타리야, 튼튼하게 자라서 우리 학교를 지켜 주렴.\"","\"Çalılar, güçlü büyüyün ve okulumuzu koruyun.\""],[8,"집에 돌아온 칼라이가 물어요. \"오렌지야, 다 익었니?\"","Khalai eve dönünce soruyor. \"Portakallar, olgunlaştınız mı?\""],[9,"\"아직 초록색이네. 내일 또 올게, 오렌지 나무야!\"","\"Hâlâ yeşilsiniz. Yarın yine gelirim, portakal ağacı!\""]]},{"id":"0110","cat":"think","t":["작은 씨앗: 완가리 이야기","Bir küçük tohum: Wangari"],"q":["작은 씨앗을 심으면 나중에 무엇이 될까?","Küçük bir tohum ekersen sonra ne olur?"],"lic":"by","cr":["Nicola Rijsdijk","Maya Marshak","Michelle Kim","Nahide Büşra Ertekin"],"p":[[2,"아프리카 케냐의 산마을에 완가리라는 아이가 살았어요.","Afrika'da, Kenya'da bir dağ köyünde Wangari adında bir kız yaşardı."],[3,"완가리는 밭에 작은 씨앗을 심는 것을 좋아했어요.","Wangari bahçeye küçük tohumlar ekmeyi çok severdi."],[5,"완가리는 학교에 가고 싶었어요. 일곱 살이 되자 오빠가 도와주어 학교에 갔어요.","Wangari okula gitmek istiyordu. Yedi yaşında, ağabeyinin yardımıyla okula başladı."],[6,"배우는 것이 정말 즐거웠어요. 먼 나라에 가서 공부도 했어요.","Öğrenmeyi çok sevdi. Uzak bir ülkeye gidip okudu."],[9,"그런데 돌아와 보니 숲이 사라지고 없었어요.","Ama döndüğünde ormanlar yok olmuştu."],[10,"완가리는 사람들과 함께 나무 씨앗을 심었어요.","Wangari insanlarla birlikte ağaç tohumları ekti."],[11,"씨앗은 자라서 숲이 되었어요. 강물도 다시 흘렀어요.","Tohumlar büyüyüp orman oldu. Nehirler yeniden aktı."],[12,"세상 사람들은 완가리에게 노벨 평화상이라는 큰 상을 주었어요.","Dünya, Wangari'ye Nobel Barış Ödülü'nü verdi."],[13,"아름다운 나무를 보면 완가리를 떠올려 보세요.","Güzel bir ağaç gördüğünde Wangari'yi hatırla."]]},{"id":"0001","cat":"think","t":["키가 아주 큰 아저씨","Çok uzun bir adam"],"q":["내 몸에 안 맞는 것이 있으면 어떻게 하면 좋을까?","Bir şey sana uymazsa ne yaparsın?"],"lic":"by","cr":["Cornelius Gulere","Catherine Groenewald","Michelle Kim","Nahide Büşra Ertekin"],"p":[[2,"아저씨의 괭이는 너무 짧았어요.","Adamın çapası çok kısaydı."],[3,"문은 너무 낮았어요.","Kapısı çok alçaktı."],[4,"침대는 너무 작았어요.","Yatağı çok kısaydı."],[5,"자전거도 너무 작았어요.","Bisikleti de çok küçüktü."],[6,"아저씨는 키가 아주아주 컸거든요!","Çünkü adam çok ama çok uzundu!"],[7,"그래서 아주 긴 괭이를 만들었어요.","Bu yüzden çok uzun bir çapa yaptı."],[8,"문도 아주 높게 만들었어요.","Kapıyı da çok yüksek yaptı."],[9,"아주 긴 침대도 만들었어요.","Çok uzun bir yatak yaptı."],[10,"아주 높은 자전거도 생겼어요.","Çok yüksek bir bisikleti oldu."],[11,"아주 높은 의자에 앉아 아주 긴 포크로 밥을 먹었어요.","Çok yüksek bir sandalyede, çok uzun bir çatalla yemek yedi."],[12,"그리고 큰 숲속으로 가서 오래오래 살았어요.","Sonra büyük bir ormana gitti ve uzun yıllar yaşadı."]]},{"id":"0002","cat":"first","t":["동물들을 보세요","Hayvanlara bak"],"q":["어떤 동물 소리를 가장 잘 흉내 낼 수 있어?","En iyi hangi hayvanın sesini çıkarırsın?"],"lic":"by-nc","cr":["Jenny Katz","Sandy Campbell","Michelle Kim","Nahide Büşra Ertekin"],"p":[[2,"이 동물들을 보세요.","Hayvanlara bak."],[3,"소는 \"음매\" 하고 울어요.","İnek \"Möö\" diyor."],[4,"염소는 \"메에에\" 하고 울어요.","Keçi \"Mee, mee\" diyor."],[5,"말은 \"히히힝\" 하고 울어요.","At \"İhihi\" diyor."],[6,"돼지는 \"꿀꿀\" 하고 울어요.","Domuz \"Oink oink\" diyor."],[7,"닭은 \"꼬꼬댁\" 하고 울어요.","Tavuk \"Gıt gıt gıdak\" diyor."],[8,"개는 \"멍멍\" 하고 짖어요.","Köpek \"Hav hav\" diyor."],[9,"농부 아저씨는 \"쉿!\" 하고 말해요.","Çiftçi \"Şşşt!\" diyor."]]},{"id":"0008","cat":"first","t":["뭐 하고 있니?","Ne yapıyorsun?"],"q":["지금 림림이는 뭐 하고 있어? 몸으로 보여 줘!","Sen şimdi ne yapıyorsun? Göster bakalım!"],"lic":"by","cr":["Nina Orange","Wiehan de Jager","Jong Yong Park","Nahide Büşra Ertekin"],"p":[[2,"나는 노래를 부르고 있어.","Ben şarkı söylüyorum."],[3,"이 아이는 손을 흔들고 있어.","O el sallıyor."],[4,"나는 박수를 치고 있어.","Ben el çırpıyorum."],[5,"이 아이는 기지개를 켜고 있어.","O geriniyor."],[6,"이 아이는 친구를 부르고 있어.","O sesleniyor."],[7,"나는 대답하고 있어.","Ben cevap veriyorum."],[8,"이 아이는 듣고 있어.","O dinliyor."],[9,"너는 뭐 하고 있니?","Sen ne yapıyorsun?"]]},{"id":"0009","cat":"first","t":["내 고양이는 어디 있지?","Benim kedim nerede?"],"q":["그림마다 고양이가 숨어 있었어. 다 찾았니?","Kedi resimlerde saklanıyordu. Hepsini buldun mu?"],"lic":"by-nc","cr":["Clare Verbeek, Thembani Dladla, Zanele Buthelezi","Bronwen Heath, Ingrid Schechter","Jong Yong Park","Nahide Büşra Ertekin, Zeynep Kara"],"p":[[2,"내 고양이는 어디 있지?","Benim kedim nerede?"],[3,"침대 밑에 있나?","Yatağın altında mı?"],[4,"찬장 위에 있나?","Dolabın üstünde mi?"],[5,"소파 뒤에 있나?","Koltuğun arkasında mı?"],[6,"쓰레기통 옆에 있나?","Çöp kutusunun yanında mı?"],[7,"바구니 안에 있나?","Sepetin içinde mi?"],[8,"집 밖에 있나?","Evin dışında mı?"],[9,"여기 있구나!","İşte burada!"]]},{"id":"0112","cat":"first","t":["나의 몸","Vücudum"],"q":["림림이 몸으로 할 수 있는 것을 세 가지 말해 볼까?","Vücudunla yapabildiğin üç şeyi söyler misin?"],"lic":"by-nc","cr":["Clare Verbeek, Thembani Dladla, Zanele Buthelezi","Mlungisi Dlamini, Ingrid Schechter","Michelle Kim","Nahide Büşra Ertekin"],"p":[[2,"나는 내 몸으로 달릴 수 있어요.","Vücudumla koşabilirim."],[3,"폴짝 뛸 수 있어요.","Zıplayabilirim."],[4,"춤을 출 수 있어요.","Dans edebilirim."],[5,"수영할 수 있어요.","Yüzebilirim."],[6,"줄넘기를 할 수 있어요.","İp atlayabilirim."],[7,"공을 찰 수 있어요.","Topa vurabilirim."],[8,"재빨리 도망갈 수 있어요.","Hızla kaçabilirim."],[9,"하지만 새처럼 날 수는 없어요!","Ama kuş gibi uçamam!"]]},{"id":"0231","cat":"first","t":["날씨 책","Hava durumu kitabı"],"q":["오늘 창밖의 날씨는 어때?","Bugün dışarıda hava nasıl?"],"lic":"by-nc","cr":["Clare Verbeek, Thembani Dladla, Zanele Buthelezi","Sandra McDougall, Ingrid Schechter","Jong Yong Park","Nahide Büşra Ertekin"],"p":[[2,"땅이 바싹 말랐어요.","Hava kuru."],[3,"해가 뜨거워요.","Güneş çok sıcak."],[4,"바람이 불어요.","Rüzgârlı."],[5,"구름이 꼈어요.","Bulutlu."],[6,"추워요.","Soğuk."],[7,"비가 와요.","Yağmurlu."],[8,"천둥이 쳐요. 우르르 쾅!","Gök gürlüyor. Güüüm!"],[9,"와, 무지개다!","Aa, gökkuşağı!"]]},{"id":"hug","cat":"fam","cv":"🤗","t":["엄마 아빠 품은 따뜻해","Anne baba kucağı sıcacık"],"q":["림림이는 누구 품이 제일 좋아? 지금 꼭 안아 줄까?","En çok kimin kucağını seversin? Hadi şimdi sarılalım!"],"p":[["snow",[["🐻",50,14,90],["❄️",20,70,26],["❄️",76,62,30],["🌲",86,20,60]],"눈이 펑펑 오는 날, 아기 곰이 오들오들 떨었어요. \"아이, 추워!\"","Lapa lapa kar yağan bir gün yavru ayı tir tir titredi. \"Brr, çok soğuk!\""],["sky",[["🐻",34,14,76],["☀️",74,58,80]],"\"해님, 해님, 안아 주세요!\" \"미안해, 나는 너무 멀리 있단다.\"","\"Güneş, güneş, bana sarılır mısın?\" \"Üzgünüm, ben çok uzaktayım.\""],["snow",[["🐻",34,14,76],["⛄",70,14,90]],"\"눈사람아, 안아 줘!\" \"안 돼, 나는 차가워서 네가 더 추워질 거야.\"","\"Kardan adam, bana sarıl!\" \"Olmaz, ben soğuğum, daha çok üşürsün.\""],["forest",[["🐻",34,14,76],["🌳",70,14,130]],"\"나무야, 안아 줘!\" 나무는 팔을 뻗었지만 바람만 휘이잉 불었어요.","\"Ağaç, bana sarıl!\" Ağaç dallarını uzattı ama yalnızca rüzgâr esti."],["night",[["🐻",44,14,70],["🏠",80,16,70],["🌙",20,64,46]],"그때 저 멀리 작은 불빛이 보였어요. \"우리 집이다!\"","O sırada uzakta küçük bir ışık gördü. \"Bizim ev!\""],["room",[["🐻",26,14,110],["🐻",50,14,64],["🐻",75,14,120],["❤️",50,62,44]],"엄마 곰과 아빠 곰이 달려와 아기 곰을 꼬옥 안아 주었어요.","Anne ayı ve baba ayı koşup yavrularına sıkıca sarıldılar."],["room",[["🐻",50,16,80],["💤",66,58,40],["🧸",26,14,50],["❤️",36,60,30]],"\"아, 따뜻해. 세상에서 제일 따뜻한 곳은 여기였네.\" 아기 곰은 스르르 잠이 들었어요.","\"Oh, sıcacık. Dünyanın en sıcak yeri burasıymış.\" Yavru ayı mışıl mışıl uyudu."]]},{"id":"bros","cat":"fam","cv":"🌾","t":["의좋은 형제","İyi kalpli kardeşler"],"q":["언니, 오빠나 가족에게 무엇을 나눠 주고 싶어?","Kardeşlerinle ya da ailenle neyi paylaşmak istersin?"],"p":[["field",[["👨‍🌾",30,14,84],["👨‍🌾",68,14,84],["🌾",50,12,60]],"옛날에 서로를 아주 아끼는 형과 아우가 살았어요. 둘은 함께 농사를 지었어요.","Bir zamanlar birbirini çok seven iki kardeş varmış. Birlikte çiftçilik yaparlarmış."],["field",[["🌾",18,12,70],["🌾",32,12,70],["🌾",68,12,70],["🌾",82,12,70],["👨‍🌾",50,12,70]],"가을이 되어 벼를 똑같이 나누었어요.","Sonbaharda pirinci eşit olarak paylaşmışlar."],["night",[["👨‍🌾",42,14,84],["🌾",64,14,60],["🌙",82,64,46]],"밤에 형이 생각했어요. \"아우는 새살림이라 쌀이 더 필요할 거야.\" 형은 몰래 볏단을 아우네에 갖다 놓았어요.","Gece ağabey düşünmüş: \"Kardeşimin evi yeni, daha çok pirinç lazım.\" Gizlice onun evine demet taşımış."],["night",[["👨‍🌾",58,14,84],["🌾",34,14,60],["🌙",18,64,46]],"아우도 생각했어요. \"형님은 식구가 많으니 쌀이 더 필요할 거야.\" 아우도 몰래 볏단을 형네에 갖다 놓았어요.","Kardeşi de düşünmüş: \"Ağabeyimin ailesi kalabalık, daha çok lazım.\" O da gizlice ağabeyine taşımış."],["field",[["👨‍🌾",28,14,76],["❓",28,62,40],["👨‍🌾",70,14,76],["❓",70,62,40]],"아침이 되자 둘 다 깜짝 놀랐어요. \"어? 볏단이 하나도 안 줄었네!\"","Sabah ikisi de şaşırmış. \"Aa? Demetler hiç azalmamış!\""],["night",[["👨‍🌾",32,14,84],["👨‍🌾",68,14,84],["🌕",50,66,56],["❗",50,34,34]],"다음 날 밤, 볏단을 나르던 형과 아우가 길에서 딱 마주쳤어요. \"형님!\" \"아우야!\"","Ertesi gece ikisi yolda karşılaşmış. \"Ağabey!\" \"Kardeşim!\""],["night",[["👨‍🌾",42,14,90],["👨‍🌾",58,14,90],["❤️",50,60,50],["🌕",84,64,46]],"둘은 서로를 꼭 껴안았어요. 달님도 환하게 웃었어요.","İkisi sıkıca sarılmış. Ay dede de gülümsemiş."]]},{"id":"carrot","cat":"fam","cv":"🥕","t":["커다란 당근","Kocaman havuç"],"q":["혼자 하기 힘든 일을 가족이 도와준 적 있어?","Ailen sana zor bir işte yardım etti mi?"],"p":[["field",[["👴",36,14,86],["🌱",66,14,40]],"할아버지가 당근 씨앗을 심었어요. \"크게 크게 자라라!\"","Dede havuç tohumu ekmiş. \"Büyü, kocaman ol!\""],["field",[["👴",24,14,80],["🥕",66,10,150]],"와! 당근이 집채만큼 커졌어요.","Vay! Havuç ev kadar büyümüş."],["field",[["🥕",76,10,130],["👴",42,14,80]],"영차, 영차! 할아버지가 당겼지만 당근은 꿈쩍도 안 했어요.","Hoop, hoop! Dede çekmiş ama havuç kıpırdamamış."],["field",[["🥕",80,10,120],["👴",52,14,72],["👵",28,14,72]],"할머니도 와서 영차! 그래도 안 뽑혔어요.","Nine de gelmiş, hoop! Yine çıkmamış."],["field",[["🥕",85,10,96],["👴",64,14,58],["👵",46,14,58],["👧",29,14,52],["🐶",13,14,44]],"손녀도 영차! 강아지도 영차! 그래도 안 뽑혔어요.","Torun da hoop! Köpek de hoop! Yine çıkmamış."],["field",[["🥕",88,10,84],["👴",71,14,50],["👵",56,14,50],["👧",42,14,46],["🐶",29,14,40],["🐱",17,14,36],["🐭",7,14,26]],"고양이도, 작은 생쥐도 와서 다 함께 영차, 영차!","Kedi de, minik fare de gelmiş. Hep birlikte hoop, hoop!"],["field",[["🥕",50,30,130],["👴",14,14,52],["👵",28,14,52],["👧",70,14,48],["🐶",82,14,40],["🐱",93,14,32],["🐭",50,8,32],["🎉",16,66,40],["🎉",84,66,40]],"쑤욱! 드디어 뽑혔어요!","Pof! Sonunda çıkmış!"],["room",[["🍲",50,16,86],["👴",12,16,52],["👵",28,16,52],["👧",72,16,48],["🐶",85,16,40],["🐱",95,16,32],["🐭",50,60,28]],"모두 둘러앉아 맛있는 당근 수프를 나눠 먹었어요. 함께하면 할 수 있어요!","Hep birlikte havuç çorbası içmişler. Birlikte olunca her şey olur!"]]},{"id":"lion","cat":"think","cv":"🦁","t":["사자와 생쥐","Aslan ile fare"],"q":["작은 친구가 큰 친구를 도울 수 있을까?","Küçük biri büyük birine yardım edebilir mi?"],"p":[["forest",[["🦁",50,14,110],["💤",72,62,40]],"커다란 사자가 쿨쿨 낮잠을 자고 있었어요.","Kocaman aslan mışıl mışıl uyuyormuş."],["forest",[["🦁",54,14,110],["🐭",54,64,36]],"작은 생쥐가 그만 사자 머리 위를 쪼르르 지나갔어요.","Minik fare yanlışlıkla aslanın başının üstünden geçmiş."],["forest",[["🦁",64,14,120],["🐭",24,14,40],["💦",34,40,28]],"\"어흥! 누가 나를 깨웠느냐!\" \"사자님, 용서해 주세요. 언젠가 꼭 도와드릴게요.\"","\"Hırrr! Beni kim uyandırdı?\" \"Aslan bey, affedin. Bir gün size mutlaka yardım ederim.\""],["forest",[["🦁",62,14,110],["🐭",24,14,40]],"\"하하하! 이렇게 작은 네가 나를 돕는다고?\" 사자는 웃으며 생쥐를 놓아주었어요.","\"Ha ha! Bu kadar küçükken mi?\" Aslan gülmüş ve fareyi bırakmış."],["forest",[["🦁",50,14,110],["🕸️",50,12,150]],"며칠 뒤, 사자가 사냥꾼의 그물에 걸렸어요. \"도와줘!\"","Birkaç gün sonra aslan bir ağa yakalanmış. \"İmdat!\""],["forest",[["🦁",60,14,110],["🐭",26,20,46],["✨",38,50,34]],"생쥐가 달려와 작은 이빨로 그물을 사각사각 갉았어요.","Fare koşmuş, küçük dişleriyle ağı kıtır kıtır kemirmiş."],["forest",[["🦁",60,14,110],["🐭",30,14,44],["❤️",42,60,44]],"\"고마워, 생쥐야. 작아도 정말 용감하구나!\" 둘은 좋은 친구가 되었어요.","\"Teşekkürler fare. Küçüksün ama çok cesursun!\" İkisi iyi arkadaş olmuş."]]},{"id":"turtle","cat":"think","cv":"🐢","t":["토끼와 거북이","Tavşan ile kaplumbağa"],"q":["느려도 끝까지 해 본 일이 있어?","Yavaş ama sonuna kadar yaptığın bir şey var mı?"],"p":[["field",[["🐰",32,14,84],["🐢",70,14,70]],"\"느림보 거북아, 나랑 달리기할래?\" 토끼가 말했어요.","\"Yavaş kaplumbağa, yarışalım mı?\" demiş tavşan."],["field",[["🐰",22,14,76],["🐢",48,14,64],["🚩",86,16,70]],"\"좋아!\" 저 언덕 깃발까지 준비, 땅!","\"Olur!\" Tepedeki bayrağa kadar. Hazır, başla!"],["field",[["🐰",76,14,80],["💨",52,18,40],["🐢",18,14,60]],"토끼는 깡충깡충 빨리, 거북이는 엉금엉금 천천히 갔어요.","Tavşan hop hop hızlı, kaplumbağa yavaş yavaş gitmiş."],["forest",[["🐰",46,14,80],["💤",62,58,44],["🌳",82,14,110]],"\"거북이는 아직 멀었네. 낮잠이나 자야지.\" 토끼는 쿨쿨 잠들었어요.","\"Kaplumbağa çok geride. Biraz uyuyayım.\" Tavşan uyuyakalmış."],["forest",[["🐢",36,14,72],["💦",22,44,24],["🐰",76,14,60],["💤",88,48,30]],"거북이는 쉬지 않고 한 걸음, 또 한 걸음 걸었어요.","Kaplumbağa hiç durmadan bir adım, bir adım daha atmış."],["field",[["🐢",60,14,76],["🚩",84,16,70],["🎉",50,62,44],["🐰",14,14,50]],"거북이가 먼저 도착했어요! \"만세!\"","Kaplumbağa önce varmış! \"Yaşasın!\""],["field",[["🐰",34,14,80],["🐢",68,14,70],["❤️",51,58,40]],"\"거북아, 정말 대단해. 놀려서 미안해.\" 토끼가 사과했어요.","\"Kaplumbağa, harikasın. Dalga geçtiğim için özür dilerim,\" demiş tavşan."]]},{"id":"cloud","cat":"think","cv":"🌧️","t":["화가 난 구름이","Kızgın bulut"],"q":["화가 날 때 림림이는 어떻게 하면 마음이 풀려?","Kızınca seni ne sakinleştirir?"],"p":[["sky",[["☁️",46,40,130],["☀️",84,68,50]],"몽실몽실 구름이가 살았어요.","Pofuduk bir bulut varmış."],["sky",[["☁️",32,42,100],["🐦",66,48,54],["🎈",86,62,50]],"새가 구름이의 풍선을 톡! 풍선이 날아가 버렸어요.","Kuş, bulutun balonuna çarpmış. Balon uçup gitmiş."],["dark",[["🌩️",50,34,150]],"\"화났어!\" 구름이는 점점 까매지고 우르르 쾅쾅 소리를 냈어요.","\"Çok kızdım!\" Bulut kararmış, gümbür gümbür gürlemiş."],["dark",[["🌩️",34,40,100],["💨",74,46,64]],"바람 할머니가 말했어요. \"숨을 크게 들이쉬고, 후우 내쉬어 보렴.\" 같이 해 볼까요? 후우.","Rüzgâr nine demiş: \"Derin nefes al, sonra üfle.\" Birlikte yapalım mı? Fuuu."],["dark",[["🌧️",50,34,140]],"\"풍선이 날아가서 속상했어.\" 말하고 나니 눈물이 비가 되어 주룩주룩 내렸어요.","\"Balonum gitti, üzüldüm.\" Söyleyince gözyaşları yağmur olmuş."],["sky",[["☁️",32,40,100],["🐦",70,44,56],["💗",52,72,36]],"\"미안해, 일부러 그런 게 아니야.\" 새가 구름이를 안아 주었어요.","\"Özür dilerim, bilerek yapmadım.\" Kuş buluta sarılmış."],["sky",[["🌈",50,26,170],["☁️",16,56,60],["🐦",86,62,44],["🌼",24,6,36],["🌼",76,6,36]],"비가 그치자 예쁜 무지개가 떴어요. 화가 나도 괜찮아요. 마음은 다시 맑아져요.","Yağmur durunca gökkuşağı çıkmış. Kızmak olur. Kalbimiz yine aydınlanır."]]},{"id":"school","cat":"grow","cv":"🏫","t":["림림이의 첫 학교 날","Rimrim'in okuldaki ilk günü"],"q":["학교에 가면 제일 먼저 무엇을 해 보고 싶어?","Okula gidince ilk ne yapmak istersin?"],"p":[["room",[["👧",50,14,90],["⏰",20,16,50],["🎒",80,14,60]],"오늘은 림림이가 처음 학교에 가는 날이에요. 두근두근!","Bugün Rimrim'in okuldaki ilk günü. Kalbi küt küt atıyor!"],["field",[["👧",24,14,72],["👩",48,14,92],["🏫",82,16,80]],"\"엄마, 친구가 없으면 어떡해요?\" \"괜찮아. 다른 친구들도 똑같이 떨린단다.\"","\"Anne, ya arkadaşım olmazsa?\" \"Merak etme. Diğer çocuklar da heyecanlı.\""],["field",[["👩‍🏫",66,14,96],["👧",34,14,76],["🌼",10,8,34]],"선생님이 활짝 웃으며 인사했어요. \"어서 와, 림림아!\"","Öğretmen gülümsedi. \"Hoş geldin Rimrim!\""],["room",[["👧",28,14,76],["👦",64,14,76],["✏️",88,18,40]],"옆자리 친구가 연필을 떨어뜨렸어요. 림림이가 주워 주었어요. \"고마워! 나랑 놀래?\"","Yanındaki çocuk kalemini düşürdü. Rimrim verdi. \"Teşekkürler! Oynayalım mı?\""],["room",[["🙋‍♀️",42,14,90],["🚽",80,14,56]],"화장실에 가고 싶을 때는 손을 들고 말했어요. \"선생님, 화장실에 가도 돼요?\"","Tuvalete gitmek isteyince elini kaldırdı. \"Öğretmenim, tuvalete gidebilir miyim?\""],["field",[["👧",18,14,68],["👦",40,14,68],["👧🏽",62,14,68],["⚽",86,12,44]],"쉬는 시간에는 새 친구들과 신나게 뛰어놀았어요.","Teneffüste yeni arkadaşlarıyla neşeyle oynadı."],["field",[["👨",24,14,92],["👧",50,14,70],["👩",76,14,90],["❤️",50,58,40]],"집에 갈 때 엄마 아빠를 만나 크게 외쳤어요. \"내일도 학교 갈래요!\"","Çıkışta anne babasına seslendi. \"Yarın da okula gelmek istiyorum!\""]]},{"id":"moon","cat":"fam","cv":"🌙","t":["달님, 잘 자요","İyi geceler ay dede"],"q":["오늘 고마웠던 일을 하나 말해 볼까?","Bugün teşekkür etmek istediğin bir şey söyler misin?"],"p":[["night",[["🌙",74,54,80],["🏠",30,14,90]],"달님이 떠올랐어요. 이제 잘 시간이에요.","Ay dede çıktı. Artık uyku zamanı."],["night",[["🐥",34,14,60],["🐔",64,14,90],["⭐",20,68,34]],"\"잘 자, 병아리야.\" 병아리는 엄마 날개 속으로 쏙.","\"İyi geceler civciv.\" Civciv annesinin kanadına girdi."],["night",[["🐰",34,14,70],["🐇",66,14,80],["⭐",82,68,30]],"\"잘 자, 아기 토끼야.\" 토끼는 포근한 굴속으로 쏙.","\"İyi geceler minik tavşan.\" Tavşan sıcacık yuvasına girdi."],["sea",[["🐳",58,20,110],["🐟",20,16,40],["🌙",84,70,40]],"\"잘 자, 아기 고래야.\" 고래는 파도 이불을 덮어요.","\"İyi geceler yavru balina.\" Balina dalgaları yorgan yaptı."],["room",[["👧",50,14,84],["🧸",78,14,50],["📖",22,16,50]],"림림이도 이를 닦고 책을 한 권 읽었어요.","Rimrim de dişlerini fırçaladı ve bir kitap okudu."],["room",[["👨",24,14,96],["👧",50,14,66],["👩",76,14,92],["💗",50,56,40]],"\"오늘도 고마워. 사랑해.\" 엄마 아빠가 이마에 뽀뽀해 주었어요.","\"Bugün için teşekkürler. Seni seviyoruz.\" Annesi ve babası alnından öptü."],["night",[["🌙",50,36,120],["⭐",20,60,30],["⭐",80,64,30],["💤",72,78,34]],"달님도 살며시 속삭여요. \"잘 자, 좋은 꿈 꿔.\"","Ay dede fısıldadı. \"İyi geceler, tatlı rüyalar.\""]]}];
+/* ================= 림림이 놀이터 (5살) =================
+   글을 못 읽어도 할 수 있게: 큰 그림 + 목소리 안내, 시간 제한 없음, 틀려도 벌점 없음.
+   RV = 지금 화면, RS = 그 화면의 상태. 기록은 S.hi['r:놀이'](횟수), S.done['bk_책'], S.done['sc_번호'], S.done['rc_그림'], S.done['rd…'](옷) */
+var RV = '', RS = null, RT = 0;
+function rsay(ko, trk, lang) { if (S.tts) speak(lang ? ko : L(ko, trk || ko), lang); }
+function rgo(v, st) { sndTap(); RT++; try { speechSynthesis.cancel(); } catch (e) {} RV = v; RS = st || null; view = 'home'; render(); window.scrollTo(0, 0); }
+function rlater(f, ms) { var k = RT; setTimeout(function () { if (k === RT && WHO === 'rim') f(); }, ms); }
+function rlv(k) { return Math.min(3, 1 + Math.floor((S.hi['r:' + k] || 0) / 3)); }
+function rdone(kind, coins, back) {
+  var b4 = stickerCount(), today = isoDay();
+  S.hi['r:' + kind] = (S.hi['r:' + kind] || 0) + 1;
+  addCoins(coins);
+  if (S.days.indexOf(today) < 0) S.days.push(today);
+  if (S.mission.d !== today) S.mission = { d: today, n: 0, done: false, k: {} };
+  S.mission.k = S.mission.k || {}; S.mission.n++; S.mission.k[rGroup(kind)] = 1;
+  var bonus = S.mission.k.book && S.mission.k.letter && S.mission.k.play && !S.mission.done;
+  if (bonus) { S.mission.done = true; addCoins(5); }
+  var a4 = stickerCount(), st = a4 > b4 ? STICKERS[a4 - 1] : '';
+  if (st) S.buddy = st;
+  save(); sndWin(); confetti();
+  RT++; RV = 'done'; RS = { kind: kind, coins: coins + (bonus ? 5 : 0), st: st, bonus: bonus, back: back || '' };
+  view = 'home'; render(); window.scrollTo(0, 0);
+  rsay('와! 림림아, 정말 잘했어!' + (st ? ' 새 스티커를 받았어!' : ''), 'Harika Rimrim! Çok güzel yaptın!' + (st ? ' Yeni bir çıkartma kazandın!' : ''));
+}
+function rGroup(k) { return k === 'book' ? 'book' : /^(ko|abc|tr|num|trace|color|shape)/.test(k) ? 'letter' : 'play'; }
+function rBar(title, back, sayKo, sayTr) {
+  return '<div class="rbar"><button class="hx" onclick="rgo(\'' + (back || '') + '\')" aria-label="' + t('back') + '">◀</button><b>' + title + '</b>' + (sayKo ? '<button class="say" onclick="speak(L(' + esc(JSON.stringify(sayKo)) + ',' + esc(JSON.stringify(sayTr || sayKo)) + '))">🔊</button>' : '<span style="width:44px"></span>') + '</div>';
+}
+function rTile(bg, e, label, go, sub) { return '<button class="rtile" style="background:' + bg + '" onclick="' + go + '"><span>' + e + '</span><b>' + label + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</button>'; }
+
+/* ---- 홈 ---- */
+function vRim() {
+  var F = { books: rBooks, read: rRead, quiz: rQuizV, spot: rSpotV, colors: rColorMenu, paint: rPaintV, dress: rDressV, order: rOrderV, mem: rMemV, cards: rCardsV, make: rMakeV, trace: rTraceV, bag: rBagV, check: rCheckV, ko: rKo, abc: rAbc, trk: rTrk, school: rSchool, num: rNum, color: rCol, piano: rPiano, done: rDoneV }[RV];
+  if (F && (RS || !/^(read|quiz|spot|paint|dress|order|mem|cards|trace|bag|done)$/.test(RV))) return F();
+  RV = '';
+  var m = S.mission.d === isoDay() ? (S.mission.k || {}) : {}, read = RB.filter(function (b) { return S.done['bk_' + b.id]; }).length;
+  function goal(k, e, lab, go) { return '<button class="' + (m[k] ? 'on' : '') + '" onclick="' + go + '"><span>' + (m[k] ? '✅' : e) + '</span>' + lab + '</button>'; }
+  var h = '<div class="hero rhero" style="' + wearBg() + '"><div class="buddy" onclick="sndTap();rsay(\'안녕 림림아! 오늘은 뭐 하고 놀까?\',\'Merhaba Rimrim! Bugün ne oynayalım?\')">' + dressed(64) + '</div><div style="flex:1"><p class="hello">' + greet() + '</p><div class="stats"><span class="stat">🪙 ' + S.coins + '</span><span class="stat">🎁 ' + stickerCount() + '</span><span class="stat">📚 ' + read + '</span></div></div></div>';
+  h += '<div class="card rgoal"><b>🌟 ' + L('오늘의 세 가지', 'Bugünün üç işi') + '</b><div>' + goal('book', '📚', L('책 한 권', 'Bir kitap'), "rgo('books')") + goal('letter', '✏️', L('글자·숫자', 'Harf · sayı'), "rgo('ko')") + goal('play', '🎈', L('신나는 놀이', 'Oyun'), 'startSpot()') + '</div></div>';
+  h += '<button class="rbig" onclick="rgo(\'books\')"><span>📚</span><div><b>' + L('림림이 그림책방', 'Rimrim\'in kitaplığı') + '</b><small>' + L('그림책 ' + RB.length + '권 · 읽어 주는 책', RB.length + ' resimli, sesli kitap') + '</small></div></button>';
+  h += '<div class="rtiles">' + rTile('#ffe3e3', '🔍', L('틀린 그림 찾기', 'Farkı bul'), 'startSpot()') + rTile('#fff3bf', '🎨', L('색칠 공부', 'Boyama'), "rgo('colors')") + rTile('#fcc2d7', '👗', L('공주 옷 입히기', 'Prenses giydir'), 'startDress()') + rTile('#d0ebff', '🃏', L('짝 맞추기', 'Eşini bul'), 'startMem()') +
+    rTile('#e5dbff', '🌈', L('색깔 놀이', 'Renkler'), "rgo('color')") + rTile('#d3f9d8', '🔢', L('숫자 놀이', 'Sayılar'), "rgo('num')") + rTile('#ffe8cc', '<i class="rl">가</i>', L('한글 놀이', 'Korece harfler'), "rgo('ko')") + rTile('#c5f6fa', '<i class="rl">ABC</i>', L('영어 알파벳', 'İngilizce ABC'), "rgo('abc')") +
+    rTile('#ffd8a8', '<i class="rl">Çç</i>', L('튀르키예 글자', 'Türk alfabesi'), "rgo('trk')") + rTile('#b2f2bb', '🎒', L('학교 갈 준비', 'Okula hazırlık'), "rgo('school')") + rTile('#eebefa', '🎹', L('피아노', 'Piyano'), "rgo('piano')") + rTile('#ffec99', '🛍️', L('꾸미기 상점', 'Süs dükkânı'), "go('shop')") + '</div>';
+  return h;
+}
+function rDoneV() {
+  var r = RS, again = { spot: 'startSpot()', mem: 'startMem()', dress: 'startDress()', bag: 'startBag()' }[r.kind] || "rgo('" + r.back + "')";
+  return '<div class="card center"><div class="buddy" style="font-size:96px">' + S.buddy + '</div><div class="ttl" style="font-size:32px">' + L('참 잘했어요!', 'Çok güzel!') + '</div><p class="rl2">🪙 +' + r.coins + '</p>' + (r.bonus ? '<div class="newst"><span class="e">🌟</span>' + L('오늘의 세 가지를 다 했어요!', 'Bugünün üç işi tamam!') + '</div>' : '') + (r.st ? '<div class="newst"><span class="e">' + r.st + '</span>' + t('newSticker') + '</div>' : '') +
+    '<button class="btn green rbtn" onclick="' + again + '">🔁 ' + L('또 할래!', 'Bir daha!') + '</button><button class="btn rbtn" onclick="rgo(\'\')">🏠 ' + L('다른 놀이', 'Başka oyun') + '</button></div>';
+}
+function rMenu(title, back, tiles) { return rBar(title, back) + '<div class="rtiles">' + tiles.join('') + '</div>'; }
+
+/* ---- 문제 놀이 공통 ---- */
+var RCOL = [['빨간색', 'kırmızı', '#fa5252', 'red'], ['주황색', 'turuncu', '#fd7e14', 'orange'], ['노란색', 'sarı', '#ffd43b', 'yellow'], ['초록색', 'yeşil', '#40c057', 'green'], ['파란색', 'mavi', '#228be6', 'blue'], ['보라색', 'mor', '#9c36b5', 'purple'], ['분홍색', 'pembe', '#ff8fc7', 'pink'], ['갈색', 'kahverengi', '#8d5524', 'brown'], ['검은색', 'siyah', '#212529', 'black'], ['하얀색', 'beyaz', '#ffffff', 'white']];
+var RTHING = [['🍌', 2], ['🍓', 0], ['🥦', 3], ['🍊', 1], ['🍇', 5], ['🐷', 6], ['🐳', 4], ['🐸', 3], ['🐻', 7], ['🍅', 0], ['🐥', 2], ['🥕', 1], ['🥒', 3], ['🌻', 2], ['🍒', 0]];
+var RMIX = [[0, 2, 1], [2, 4, 3], [0, 4, 5], [0, 9, 6]];
+var KJA = [['ㄱ', '기역', '가방', '🎒', 'çanta'], ['ㄴ', '니은', '나비', '🦋', 'kelebek'], ['ㄷ', '디귿', '다람쥐', '🐿️', 'sincap'], ['ㄹ', '리을', '로봇', '🤖', 'robot'], ['ㅁ', '미음', '모자', '🧢', 'şapka'], ['ㅂ', '비읍', '바나나', '🍌', 'muz'], ['ㅅ', '시옷', '사과', '🍎', 'elma'], ['ㅇ', '이응', '오리', '🦆', 'ördek'], ['ㅈ', '지읒', '자동차', '🚗', 'araba'], ['ㅊ', '치읓', '치즈', '🧀', 'peynir'], ['ㅋ', '키읔', '코끼리', '🐘', 'fil'], ['ㅌ', '티읕', '토끼', '🐰', 'tavşan'], ['ㅍ', '피읖', '포도', '🍇', 'üzüm'], ['ㅎ', '히읗', '하마', '🦛', 'su aygırı']];
+var KMO = [['ㅏ', '아', '아기', '👶', 'bebek'], ['ㅑ', '야', '야구', '⚾', 'beyzbol'], ['ㅓ', '어', '어묵', '🍢', 'balık köftesi'], ['ㅕ', '여', '여우', '🦊', 'tilki'], ['ㅗ', '오', '오이', '🥒', 'salatalık'], ['ㅛ', '요', '요리사', '🧑‍🍳', 'aşçı'], ['ㅜ', '우', '우산', '☂️', 'şemsiye'], ['ㅠ', '유', '유니콘', '🦄', 'tek boynuzlu at'], ['ㅡ', '으', '음표', '🎵', 'nota'], ['ㅣ', '이', '이빨', '🦷', 'diş']];
+var KCI = { 'ㄱ': 0, 'ㄴ': 2, 'ㄷ': 3, 'ㄹ': 5, 'ㅁ': 6, 'ㅂ': 7, 'ㅅ': 9, 'ㅇ': 11, 'ㅈ': 12, 'ㅊ': 14, 'ㅋ': 15, 'ㅌ': 16, 'ㅍ': 17, 'ㅎ': 18 }, KVI = { 'ㅏ': 0, 'ㅑ': 2, 'ㅓ': 4, 'ㅕ': 6, 'ㅗ': 8, 'ㅛ': 12, 'ㅜ': 13, 'ㅠ': 17, 'ㅡ': 18, 'ㅣ': 20 };
+function syl(c, v) { return String.fromCharCode(0xAC00 + (KCI[c] * 21 + KVI[v]) * 28); }
+var EABC = 'A|Apple|🍎,B|Ball|⚽,C|Cat|🐱,D|Dog|🐶,E|Egg|🥚,F|Fish|🐟,G|Grapes|🍇,H|Hat|🎩,I|Ice cream|🍦,J|Juice|🧃,K|Key|🔑,L|Lion|🦁,M|Moon|🌙,N|Nose|👃,O|Orange|🍊,P|Pig|🐷,Q|Queen|👑,R|Rabbit|🐰,S|Sun|☀️,T|Tree|🌳,U|Umbrella|☂️,V|Violin|🎻,W|Whale|🐳,X|Box|📦,Y|Yo-yo|🪀,Z|Zebra|🦓'.split(',').map(function (x) { return x.split('|'); });
+var TABC = 'A|arı|🐝,B|balık|🐟,C|cüzdan|👛,Ç|çiçek|🌸,D|dondurma|🍦,E|elma|🍎,F|fil|🐘,G|gemi|🚢,Ğ|dağ|⛰️,H|havuç|🥕,I|ıspanak|🥬,İ|inek|🐮,J|jeton|🪙,K|kedi|🐱,L|limon|🍋,M|muz|🍌,N|nota|🎵,O|otobüs|🚌,Ö|ördek|🦆,P|penguen|🐧,R|robot|🤖,S|saat|⏰,Ş|şemsiye|☂️,T|top|⚽,U|uçak|✈️,Ü|üzüm|🍇,V|vazo|🏺,Y|yıldız|⭐,Z|zürafa|🦒'.split(',').map(function (x) { return x.split('|'); });
+var TLOW = { I: 'ı', 'İ': 'i' };
+function low(l, set) { return set === 'trk' && TLOW[l] ? TLOW[l] : l.toLowerCase(); }
+var RSH = [['동그라미', 'daire', '<circle cx="50" cy="50" r="38"/>'], ['세모', 'üçgen', '<path d="M50 12 L90 84 L10 84Z"/>'], ['네모', 'kare', '<rect x="16" y="16" width="68" height="68" rx="3"/>'], ['별', 'yıldız', '<path d="M50 8 L62 38 L94 40 L69 60 L78 92 L50 74 L22 92 L31 60 L6 40 L38 38Z"/>'], ['하트', 'kalp', '<path d="M50 88 C-6 48 16 10 50 32 C84 10 106 48 50 88Z"/>'], ['다이아몬드', 'elmas', '<path d="M50 6 L86 50 L50 94 L14 50Z"/>']];
+function rsh(i, col, w) { return '<svg viewBox="0 0 100 100" width="' + (w || 84) + '" height="' + (w || 84) + '" fill="' + col + '" stroke="#495057" stroke-width="3">' + RSH[i][2] + '</svg>'; }
+function sw(c, w) { return '<i class="rsw" style="background:' + c + (w ? ';width:' + w + 'px;height:' + w + 'px' : '') + '"></i>'; }
+function others(n, not, k) { var a = []; for (var i = 0; i < n; i++) if (not.indexOf(i) < 0) a.push(i); return shuffle(a).slice(0, k); }
+function mkq(s, q, right, wrong, after) { var o = shuffle([right].concat(wrong)); return { s: s, q: q, o: o, a: o.indexOf(right), after: after }; }
+function rep(e, n) { var s = ''; for (var i = 0; i < n; i++) s += '<i>' + e + '</i>'; return '<div class="rcount' + (n > 5 ? ' sm' : '') + '">' + s + '</div>'; }
+function big(x) { return '<i class="rl">' + x + '</i>'; }
+var RFRUIT = ['🍎', '🍓', '🐥', '🌷', '⭐', '🐟', '🎈', '🧁', '🦋'];
+var RQ = {
+  colorfind: function () { var c = rnd(10), l = rlv('colorfind'); return mkq([RCOL[c][0] + '을 찾아봐!', RCOL[c][1] + ' rengi bul!'], '<div class="rword" style="color:#495057">🎯 ' + L(RCOL[c][0], RCOL[c][1]) + '</div>', sw(RCOL[c][2]), others(10, [c], l + 1).map(function (i) { return sw(RCOL[i][2]); }), [RCOL[c][3], null, 'en-US']); },
+  colorthing: function () { var x = pick(RTHING); return mkq(['이건 무슨 색일까?', 'Bu ne renk?'], '<div class="remo">' + x[0] + '</div>', sw(RCOL[x[1]][2]), others(9, [x[1], x[1] === 0 ? 6 : -1, x[1] === 1 ? 7 : -1, x[1] === 7 ? 1 : -1], 2).map(function (i) { return sw(RCOL[i][2]); }), [RCOL[x[1]][0], RCOL[x[1]][1]]); },
+  colormix: function () { var m = pick(RMIX), a = RCOL[m[0]], b = RCOL[m[1]], r = RCOL[m[2]]; return mkq([a[0] + '이랑 ' + b[0] + '을 섞으면 무슨 색이 될까?', a[1] + ' ile ' + b[1] + ' karışınca ne olur?'], '<div class="rmix">' + sw(a[2], 78) + '<b>+</b>' + sw(b[2], 78) + '<b>= ?</b></div>', sw(r[2]), others(8, [m[0], m[1], m[2], m[2] === 1 ? 7 : -1], 2).map(function (i) { return sw(RCOL[i][2]); }), [r[0] + '이 됐네!', r[1] + ' oldu!']); },
+  shape: function () { var i = rnd(6), c = pick(RCOL.slice(0, 7))[2]; return mkq([RSH[i][0] + ', 어디 있을까?', RSH[i][1] + ' nerede?'], '<div class="rword">' + L(RSH[i][0], RSH[i][1]) + '</div>', rsh(i, c), others(6, [i], rlv('shape') > 1 ? 3 : 2).map(function (k) { return rsh(k, pick(RCOL.slice(0, 7))[2]); }), [RSH[i][0], RSH[i][1]]); },
+  shadow: function () { var P = shuffle(['🐰', '🐘', '🦒', '🐢', '🦋', '🐟', '🚗', '✈️', '🌳', '🍎', '☂️', '🔑', '🦆', '🚲', '🦖', '⛵']); return mkq(['누구 그림자일까?', 'Bu kimin gölgesi?'], '<div class="remo shadow">' + P[0] + '</div>', '<em>' + P[0] + '</em>', P.slice(1, rlv('shadow') > 1 ? 4 : 3).map(function (e) { return '<em>' + e + '</em>'; })); },
+  pattern: function () { var P = shuffle(['🔴', '🔵', '🟡', '🟢', '🟣']), k = rlv('pattern'), seq = k === 1 ? [0, 1, 0, 1, 0] : k === 2 ? [0, 0, 1, 0, 0] : [0, 1, 2, 0, 1], a = k === 3 ? 2 : 1; return mkq(['다음에는 무엇이 올까?', 'Sırada ne var?'], '<div class="rpat">' + seq.map(function (i) { return P[i]; }).join('') + '<b>?</b></div>', '<em>' + P[a] + '</em>', P.filter(function (x, i) { return i !== a; }).slice(0, 2).map(function (e) { return '<em>' + e + '</em>'; })); },
+  numcount: function () { var mx = [5, 8, 10][rlv('numcount') - 1], n = 1 + rnd(mx), w = shuffle([n - 2, n - 1, n + 1, n + 2, n + 3].filter(function (x) { return x > 0 && x <= 10; })).slice(0, 2); return mkq(['모두 몇 개일까? 하나씩 세어 봐!', 'Kaç tane var? Tek tek say!'], rep(pick(RFRUIT), n), big(n), w.map(big), [n + '개!', n + ' tane!']); },
+  nummore: function () { var a = 1 + rnd(6), b; do { b = 1 + rnd(7); } while (Math.abs(a - b) < (rlv('nummore') > 1 ? 1 : 2)); var e = pick(RFRUIT), hi = Math.max(a, b), lo = Math.min(a, b); return mkq(['어느 쪽이 더 많을까?', 'Hangisinde daha çok var?'], '', rep(e, hi), [rep(e, lo)], [hi + '개가 더 많아!', hi + ' tane daha çok!']); },
+  numadd: function () { var m = [4, 5, 9][rlv('numadd') - 1], a = 1 + rnd(m - 1), b = 1 + rnd(m - a), e = pick(RFRUIT), n = a + b, w = shuffle([n - 1, n + 1, n + 2, n - 2].filter(function (x) { return x > 0; })).slice(0, 2); return mkq(['합치면 모두 몇 개일까?', 'Birlikte kaç tane eder?'], '<div class="radd">' + rep(e, a) + '<b>+</b>' + rep(e, b) + '</div><div class="rword">' + a + ' + ' + b + ' = ?</div>', big(n), w.map(big), [a + ' 더하기 ' + b + '는 ' + n + '!', a + ' artı ' + b + ', ' + n + ' eder!']); },
+  numsub: function () { var n = 2 + rnd([3, 4, 6][rlv('numsub') - 1]), b = 1 + rnd(n - 1), r = n - b, s = ''; for (var i = 0; i < n; i++) s += '<i class="' + (i >= r ? 'ate' : '') + '">🍪</i>'; var w = shuffle([r - 1, r + 1, r + 2].filter(function (x) { return x > 0; })).slice(0, 2); return mkq(['쿠키 ' + n + '개에서 ' + b + '개를 먹었어. 몇 개 남았을까?', n + ' kurabiyenin ' + b + ' tanesi yendi. Kaç tane kaldı?'], '<div class="rcount">' + s + '</div><div class="rword">' + n + ' − ' + b + ' = ?</div>', big(r), w.map(big), [r + '개 남았어!', r + ' tane kaldı!']); },
+  numnext: function () { var l = rlv('numnext'), a = 1 + rnd(l === 1 ? 5 : l === 2 ? 7 : 16), g = 1 + rnd(2), s = [0, 1, 2, 3].map(function (i) { return i === g ? '<b>?</b>' : '<i>' + (a + i) + '</i>'; }).join(''), n = a + g, w = shuffle([a + 4, a + 5, a - 1].filter(function (x) { return x > 0; })).slice(0, 2); return mkq(['빈칸에 들어갈 숫자는?', 'Boşluğa hangi sayı gelir?'], '<div class="rtrain">' + s + '</div>', big(n), w.map(big), [String(n), String(n)]); },
+  kofind: function () { var x = pick(KJA), w = shuffle(KJA.filter(function (y) { return y !== x; })).slice(0, 2); return mkq([x[1] + ', 어디 있을까?', x[1] + ' nerede?'], '<div class="remo">👂</div><div class="rword">' + x[1] + '</div>', big(x[0]), w.map(function (y) { return big(y[0]); }), [x[1] + '! ' + x[2], null, 'ko-KR'], 1); },
+  kofirst: function () { var A = KJA.filter(function (y) { return 'ㄹㅇㅁㅌㅋ'.indexOf(y[0]) < 0; }).concat([['', '', '오리', '🦆'], ['', '', '모자', '🧢'], ['', '', '토끼', '🐰'], ['', '', '코끼리', '🐘']]), x = pick(A), w = shuffle(A.filter(function (y) { return y[2][0] !== x[2][0]; })).slice(0, 2); return mkq([x[2] + '! 첫 글자는 무엇일까?', x[2] + '! İlk hece hangisi?'], '<div class="remo">' + x[3] + '</div><div class="rword"><u>?</u>' + x[2].slice(1) + '</div>', big(x[2][0]), w.map(function (y) { return big(y[2][0]); }), [x[2], null, 'ko-KR']); },
+  komake: function () { var V = KMO.slice(0, rlv('komake') > 1 ? 10 : 7).filter(function (v) { return rlv('komake') > 1 || 'ㅏㅓㅗㅜ'.indexOf(v[0]) >= 0; }), c = pick(KJA), v = pick(V), c2 = pick(KJA.filter(function (y) { return y !== c; })), v2 = pick(V.filter(function (y) { return y !== v; })); return mkq([c[1] + '이랑 ' + v[1] + '를 합치면?', c[1] + ' ile ' + v[1] + ' birleşince?'], '<div class="rmix">' + big(c[0]) + '<b>+</b>' + big(v[0]) + '<b>= ?</b></div>', big(syl(c[0], v[0])), [big(syl(c2[0], v[0])), big(syl(c[0], v2[0]))], [syl(c[0], v[0]), null, 'ko-KR']); },
+  abcfind: function () { return letterQ(EABC, 'abc'); }, trfind: function () { return letterQ(TABC, 'trk'); },
+  abcpair: function () { return pairQ(EABC, 'abc'); }, trpair: function () { return pairQ(TABC, 'trk'); },
+  abcfirst: function () { return firstQ(EABC.filter(function (x) { return x[0] !== 'X'; }), 'abc'); }, trfirst: function () { return firstQ(TABC.filter(function (x) { return x[0] !== 'Ğ'; }), 'trk'); },
+  hello: function () { var x = RS.bag.pop(), o = [x[2], x[3], x[4]]; return mkq([x[1][0] + ' ' + '어떻게 할까?', x[1][1] + ' Ne yapalım?'], '<div class="remo">' + x[0] + '</div>', '<p>' + L(o[0][0], o[0][1]) + '</p>', [o[1], o[2]].map(function (y) { return '<p>' + L(y[0], y[1]) + '</p>'; }), o[0]); }
+};
+var LANG = { abc: 'en-US', trk: 'tr-TR' };
+function letterQ(A, set) { var x = pick(A), w = shuffle(A.filter(function (y) { return y !== x && !(set === 'trk' && 'Iİ'.indexOf(x[0]) >= 0 && 'Iİ'.indexOf(y[0]) >= 0); })).slice(0, rlv(set === 'abc' ? 'abcfind' : 'trfind') > 1 ? 3 : 2); var q = mkq([x[0], x[0]], '<div class="remo">👂</div>', big(x[0]), w.map(function (y) { return big(y[0]); }), [x[0] + '. ' + x[1], null, LANG[set]]); q.sl = LANG[set]; return q; }
+function pairQ(A, set) { var x = pick(A), w = shuffle(A.filter(function (y) { return y !== x && !('Iİ'.indexOf(x[0]) >= 0 && 'Iİ'.indexOf(y[0]) >= 0); })).slice(0, 2); return mkq(['큰 글자의 짝꿍, 작은 글자를 찾아봐!', 'Büyük harfin küçük eşini bul!'], '<div class="rword">' + big(x[0]) + '</div>', big(low(x[0], set)), w.map(function (y) { return big(low(y[0], set)); }), [x[0], null, LANG[set]]); }
+function firstQ(A, set) { var x = pick(A), w = shuffle(A.filter(function (y) { return y[0] !== x[0] && y[2] !== x[2]; })).slice(0, 2); var q = mkq([x[1], x[1]], '<div class="remo">' + x[2] + '</div><div class="rword"><u>?</u>' + x[1].slice(1) + '</div>', big(x[0]), w.map(function (y) { return big(y[0]); }), [x[0] + '. ' + x[1], null, LANG[set]]); q.sl = LANG[set]; return q; }
+var RHELLO = [
+  ['👩‍🏫', ['아침에 선생님을 만났어요.', 'Sabah öğretmenini gördün.'], ['안녕하세요! 하고 인사해요', '"Günaydın!" derim'], ['모르는 척 지나가요', 'Görmemiş gibi yaparım'], ['숨어요', 'Saklanırım']],
+  ['🦶', ['친구 발을 밟았어요.', 'Arkadaşının ayağına bastın.'], ['미안해, 괜찮아? 하고 말해요', '"Özür dilerim, iyi misin?" derim'], ['그냥 도망가요', 'Kaçarım'], ['웃어요', 'Gülerim']],
+  ['🎁', ['친구가 선물을 줬어요.', 'Arkadaşın hediye verdi.'], ['고마워! 하고 말해요', '"Teşekkür ederim!" derim'], ['말없이 가져가요', 'Sessizce alırım'], ['던져요', 'Atarım']],
+  ['🚽', ['수업 시간에 화장실에 가고 싶어요.', 'Derste tuvaletin geldi.'], ['손을 들고 선생님께 말해요', 'Elimi kaldırıp öğretmene söylerim'], ['꾹 참아요', 'Tutarım'], ['울어요', 'Ağlarım']],
+  ['🤕', ['친구가 넘어졌어요.', 'Arkadaşın düştü.'], ['괜찮아? 하고 도와줘요', '"İyi misin?" deyip yardım ederim'], ['놀려요', 'Dalga geçerim'], ['그냥 가요', 'Giderim']],
+  ['🔴', ['신호등이 빨간불이에요.', 'Trafik ışığı kırmızı.'], ['멈춰서 기다려요', 'Durup beklerim'], ['빨리 뛰어가요', 'Hızla koşarım'], ['눈을 감고 가요', 'Gözümü kapatıp geçerim']],
+  ['🟢', ['신호등이 초록불로 바뀌었어요.', 'Işık yeşil oldu.'], ['양쪽을 보고 손 들고 건너요', 'İki yana bakıp elimi kaldırarak geçerim'], ['안 보고 뛰어요', 'Bakmadan koşarım'], ['길에서 놀아요', 'Yolda oynarım']],
+  ['🚙', ['모르는 사람이 같이 가자고 해요.', 'Tanımadığın biri "Gel gidelim" dedi.'], ['싫어요! 하고 어른에게 달려가 말해요', '"Hayır!" deyip güvendiğim büyüğe koşarım'], ['따라가요', 'Onunla giderim'], ['차에 타요', 'Arabaya binerim']],
+  ['🛝', ['미끄럼틀에 친구들이 줄을 섰어요.', 'Kaydırakta sıra var.'], ['내 차례를 기다려요', 'Sıramı beklerim'], ['밀고 먼저 타요', 'İtip önce kayarım'], ['소리 질러요', 'Bağırırım']],
+  ['❓', ['선생님 말씀을 잘 모르겠어요.', 'Öğretmenin dediğini anlamadın.'], ['다시 말씀해 주세요, 하고 물어봐요', '"Tekrar eder misiniz?" diye sorarım'], ['화를 내요', 'Kızarım'], ['집에 가요', 'Eve giderim']]
+];
+function rq(kind, back) { sndTap(); RT++; RV = 'quiz'; RS = { kind: kind, back: back, i: 0, n: 5, bag: shuffle(RHELLO.slice()) }; view = 'home'; rqNew(); }
+function rqNew() {
+  var last = RS.q && RS.q.q + RS.q.o[RS.q.a], g = 0;
+  do { RS.q = RQ[RS.kind](); } while (++g < 8 && RS.kind !== 'hello' && RS.q.q + RS.q.o[RS.q.a] === last);
+  RS.bad = []; RS.ok = false; RT++; render(); window.scrollTo(0, 0); rlater(rqSay, 300);
+}
+function rqSay() {
+  var q = RS.q, x = L(q.s[0], q.s[1]);
+  if (RS.kind === 'hello') x += ' ' + q.o.map(function (o, i) { return (i + 1) + '. ' + o.replace(/<[^>]*>/g, '') + '.'; }).join(' ');
+  if (S.tts) speak(x, q.sl);
+}
+function rqTap(i) {
+  if (RS.ok || RS.bad.indexOf(i) >= 0) return;
+  var q = RS.q;
+  if (i !== q.a) { RS.bad.push(i); sndTry(); render(); rsay('괜찮아, 다시 찾아봐!', 'Olsun, tekrar bak!'); return; }
+  RS.ok = true; RT++; sndCombo(RS.i + 1); vib(20); render();
+  if (q.after && S.tts) speak(q.after[2] ? q.after[0] : L(q.after[0], q.after[1]), q.after[2]);
+  rlater(function () { RS.i++; if (RS.i >= RS.n) rdone(RS.kind, 3, RS.back); else rqNew(); }, q.after ? 1700 : 1000);
+}
+function rQuizV() {
+  var q = RS.q, dots = ''; for (var i = 0; i < RS.n; i++) dots += '<i>' + (i < RS.i || (i === RS.i && RS.ok) ? '⭐' : '☆') + '</i>';
+  var txt = RS.kind === 'hello';
+  return '<div class="rbar"><button class="hx" onclick="rgo(\'' + RS.back + '\')">◀</button><b class="rdots">' + dots + '</b><button class="say" onclick="S.tts=true;rqSay()">🔊</button></div><div class="card center rq"><p class="rask">' + L(q.s[0], q.s[1]) + '</p>' + q.q +
+    '<div class="ropts' + (txt ? ' txt' : '') + (q.o.length === 2 ? ' two' : '') + '">' + q.o.map(function (o, i) { return '<button class="' + (RS.bad.indexOf(i) >= 0 ? 'bad' : RS.ok && i === q.a ? 'ok' : '') + '" onclick="rqTap(' + i + ')">' + (txt ? '<small>' + (i + 1) + '</small>' : '') + o + '</button>'; }).join('') + '</div></div>';
+}
+function rCol() { return rMenu('🌈 ' + L('색깔 놀이', 'Renkler'), '', [rTile('#ffe3e3', '🎯', L('색깔 찾기', 'Rengi bul'), "rq('colorfind','color')"), rTile('#fff3bf', '🍌', L('무슨 색일까?', 'Bu ne renk?'), "rq('colorthing','color')"), rTile('#e5dbff', '🧪', L('색깔 섞기', 'Renk karıştır'), "rq('colormix','color')"), rTile('#d0ebff', '🔷', L('모양 찾기', 'Şekiller'), "rq('shape','color')"), rTile('#dee2e6', '👤', L('그림자 찾기', 'Gölgeyi bul'), "rq('shadow','color')"), rTile('#d3f9d8', '🔴🔵', L('다음은 뭘까?', 'Sırada ne var?'), "rq('pattern','color')")]); }
+function rNum() { return rMenu('🔢 ' + L('숫자 놀이', 'Sayılar'), '', [rTile('#ffe3e3', '🍎', L('몇 개일까?', 'Kaç tane?'), "rq('numcount','num')"), rTile('#d3f9d8', '⚖️', L('어디가 더 많아?', 'Hangisi çok?'), "rq('nummore','num')"), rTile('#fff3bf', '➕', L('더하기', 'Toplama'), "rq('numadd','num')"), rTile('#ffe8cc', '🍪', L('빼기', 'Çıkarma'), "rq('numsub','num')"), rTile('#d0ebff', '🚂', L('빈칸 숫자', 'Eksik sayı'), "rq('numnext','num')"), rTile('#e5dbff', '<i class="rl">123</i>', L('차례대로 톡톡', 'Sırayla dokun'), "startOrder('num')"), rTile('#fcc2d7', '✏️', L('숫자 따라 쓰기', 'Sayı yaz'), "startTrace('num')")]); }
+function rKo() { return rMenu('<i class="rl">가</i> ' + L('한글 놀이', 'Korece harfler'), '', [rTile('#ffe8cc', '🃏', L('글자 카드', 'Harf kartları'), "startCards('ko')"), rTile('#d3f9d8', '👂', L('글자 찾기', 'Harfi bul'), "rq('kofind','ko')"), rTile('#fff3bf', '🧩', L('글자 만들기', 'Hece yap'), "startMake()"), rTile('#e5dbff', '➕', L('합치면 뭘까?', 'Birleşince?'), "rq('komake','ko')"), rTile('#d0ebff', '🦋', L('첫 글자 찾기', 'İlk hece'), "rq('kofirst','ko')"), rTile('#ffe3e3', '<i class="rl">ㄱㄴㄷ</i>', L('차례대로 톡톡', 'Sırayla dokun'), "startOrder('ko')"), rTile('#fcc2d7', '✏️', L('따라 쓰기', 'Harf yaz'), "startTrace('ko')")]); }
+function rAbc() { return rMenu('<i class="rl">ABC</i> ' + L('영어 알파벳', 'İngilizce ABC'), '', letterMenu('abc', 'abc')); }
+function rTrk() { return rMenu('<i class="rl">Çç</i> ' + L('튀르키예 글자', 'Türk alfabesi'), '', letterMenu('trk', 'tr')); }
+function letterMenu(v, p) { return [rTile('#c5f6fa', '🃏', L('글자 카드', 'Harf kartları'), "startCards('" + v + "')"), rTile('#d3f9d8', '👂', L('듣고 찾기', 'Dinle ve bul'), "rq('" + p + "find','" + v + "')"), rTile('#fff3bf', '👫', L('큰 글자 작은 글자', 'Büyük küçük harf'), "rq('" + p + "pair','" + v + "')"), rTile('#d0ebff', v === 'abc' ? '🍎' : '🐝', L('첫 글자 찾기', 'İlk harf'), "rq('" + p + "first','" + v + "')"), rTile('#ffe3e3', '🔤', L('차례대로 톡톡', 'Sırayla dokun'), "startOrder('" + v + "')"), rTile('#fcc2d7', '✏️', L('따라 쓰기', 'Harf yaz'), "startTrace('" + v + "')")]; }
+
+/* ---- 글자 카드 ---- */
+function cardSet(k) {
+  if (k === 'ko') return KJA.concat(KMO).map(function (x) { return { l: x[0], w: x[2], e: x[3], say: x[1] + '. ' + x[2], lang: 'ko-KR', mean: x[4] }; });
+  return (k === 'abc' ? EABC : TABC).map(function (x) { return { l: x[0] + low(x[0], k), w: x[1], e: x[2], say: x[0] + '. ' + x[1], lang: LANG[k] }; });
+}
+function startCards(k) { rgo('cards', { k: k, i: -1 }); rsay('글자를 눌러 봐!', 'Bir harfe dokun!'); }
+function cardTap(i) { RS.i = i; var c = cardSet(RS.k)[i]; RS.seen = RS.seen || {}; RS.seen[i] = 1; sndTap(); speak(c.say, c.lang); render(); }
+function rCardsV() {
+  var A = cardSet(RS.k), c = A[RS.i], n = Object.keys(RS.seen || {}).length;
+  return rBar(L('글자 카드', 'Harf kartları'), RS.k) + '<div class="card center rcardbig">' + (c ? '<button onclick="cardTap(' + RS.i + ')"><span class="rl" style="font-size:84px">' + c.l + '</span><span style="font-size:84px">' + c.e + '</span></button><p class="rword">' + c.w + (tr() && c.mean ? ' <small class="muted">(' + c.mean + ')</small>' : '') + '</p>' : '<p class="rask">👇 ' + L('글자를 눌러 보세요', 'Bir harfe dokun') + '</p>') + '</div><div class="rkeys">' +
+    A.map(function (x, i) { return '<button class="' + (i === RS.i ? 'on' : '') + '" onclick="cardTap(' + i + ')">' + x.l + '</button>'; }).join('') + '</div>' + (n >= 5 ? '<div class="center"><button class="btn green rbtn" onclick="rdone(\'' + (RS.k === 'trk' ? 'trcards' : RS.k + 'cards') + '\',2,\'' + RS.k + '\')">🌟 ' + L('다 봤어요!', 'Bitti!') + '</button></div>' : '');
+}
+function startMake() { rgo('make', { c: 'ㄱ', v: 'ㅏ', n: 0 }); rsay('자음이랑 모음을 하나씩 눌러 봐! 글자가 만들어져.', 'Bir ünsüz ve bir ünlü seç, hece oluşsun!'); }
+function makeTap(k, x) { if (!RS) RS = { c: 'ㄱ', v: 'ㅏ', n: 0 }; RS[k] = x; RS.n++; sndTap(); speak(syl(RS.c, RS.v), 'ko-KR'); render(); }
+function rMakeV() {
+  if (!RS) RS = { c: 'ㄱ', v: 'ㅏ', n: 0 };
+  function row(A, k) { return '<div class="rkeys ' + k + '">' + A.map(function (x) { return '<button class="' + (RS[k] === x[0] ? 'on' : '') + '" onclick="makeTap(\'' + k + '\',\'' + x[0] + '\')">' + x[0] + '</button>'; }).join('') + '</div>'; }
+  return rBar(L('글자 만들기', 'Hece yap'), 'ko') + '<div class="card center"><div class="rmix">' + big(RS.c) + '<b>+</b>' + big(RS.v) + '<b>=</b><button class="rmade" onclick="speak(syl(RS.c,RS.v),\'ko-KR\')">' + syl(RS.c, RS.v) + '</button></div></div>' + row(KJA, 'c') + row(KMO, 'v') + (RS.n >= 6 ? '<div class="center"><button class="btn green rbtn" onclick="rdone(\'komake2\',2,\'ko\')">🌟 ' + L('다 만들었어요!', 'Bitti!') + '</button></div>' : '');
+}
+
+/* ---- 차례대로 톡톡 ---- */
+var RORD = { num: [['1', '2', '3', '4', '5', '6', '7', '8', '9', '10'], null], ko: ['가나다라마바사아자차카타파하'.split(''), 'ko-KR'], abc: [EABC.map(function (x) { return x[0]; }), 'en-US'], trk: [TABC.map(function (x) { return x[0]; }), 'tr-TR'] };
+var RDAY = [['⏰', '일어나요', 'Uyanırım'], ['🥣', '아침을 먹어요', 'Kahvaltı yaparım'], ['🪥', '이를 닦아요', 'Dişimi fırçalarım'], ['🏫', '학교에 가요', 'Okula giderim'], ['😴', '잠을 자요', 'Uyurum']];
+function startOrder(k) {
+  var A, len = k === 'num' ? [5, 7, 10][rlv('numorder') - 1] : k === 'day' ? 5 : [4, 5, 7][rlv(k === 'trk' ? 'trorder' : k + 'order') - 1];
+  if (k === 'day') A = [0, 1, 2, 3, 4]; else { var all = RORD[k][0], c = S.hi['r:' + (k === 'trk' ? 'trorder' : k + 'order')] || 0, st = k === 'num' ? 0 : (c * len) % all.length; if (st + len > all.length) st = all.length - len; A = all.slice(st, st + len); }
+  var m; do { m = shuffle(A.slice()); } while (m.join() === A.join());
+  rgo('order', { k: k, A: A, m: m, i: 0, bad: -1 });
+  rsay(k === 'day' ? '하루에 하는 일을 차례대로 눌러 봐!' : '차례대로 톡톡 눌러 봐!', k === 'day' ? 'Gün boyunca yaptıklarını sırayla seç!' : 'Sırayla dokun!');
+}
+function ordTap(x) {
+  var s = RS; if (s.i >= s.A.length || s.A.indexOf(x) < s.i) return;
+  if (x === s.A[s.i]) {
+    s.i++; s.bad = -1; sndCombo(s.i); vib(15);
+    if (s.k === 'day') rsay(RDAY[x][1], RDAY[x][2]); else speak(String(x), RORD[s.k][1]);
+    render();
+    if (s.i >= s.A.length) rlater(function () { rdone(s.k === 'trk' ? 'trorder' : s.k === 'day' ? 'dayorder' : s.k + 'order', 3, s.k === 'day' ? 'school' : s.k); }, 1100);
+  } else { s.bad = x; sndTry(); render(); }
+}
+function rOrderV() {
+  var s = RS, day = s.k === 'day', col = ['#ff8787', '#ffa94d', '#ffd43b', '#69db7c', '#4dabf7', '#9775fa', '#f783ac'];
+  function face(x) { return day ? '<em>' + RDAY[x][0] + '</em><small>' + L(RDAY[x][1], RDAY[x][2]) + '</small>' : x; }
+  return rBar(L('차례대로 톡톡', 'Sırayla dokun'), day ? 'school' : s.k, '차례대로 눌러 봐!', 'Sırayla dokun!') + '<div class="card"><div class="rslots">' + s.A.map(function (x, i) { return '<span class="' + (i < s.i ? 'on' : '') + '">' + (i < s.i ? (day ? RDAY[x][0] : x) : i === s.i ? '?' : '') + '</span>'; }).join('') + '</div></div><div class="rballs' + (day ? ' day' : '') + '">' +
+    s.m.map(function (x, i) { return '<button class="' + (s.A.indexOf(x) < s.i ? 'gone' : s.bad === x ? 'bad' : '') + '" style="--c:' + col[i % 7] + ';animation-delay:' + (i % 4) * -0.5 + 's" onclick="ordTap(' + (day ? x : '\'' + x + '\'') + ')">' + face(x) + '</button>'; }).join('') + '</div>';
+}
+
+/* ---- 따라 쓰기 ---- */
+var RTR = { num: '1234567890'.split(''), ko: KJA.concat(KMO).map(function (x) { return x[0]; }), abc: RORD.abc[0], trk: RORD.trk[0] };
+function startTrace(k) { var c = S.hi['r:trace' + k] || 0, A = RTR[k], o = []; for (var i = 0; i < 4; i++) o.push(A[(c * 4 + i) % A.length]); rgo('trace', { k: k, A: o, i: 0, pts: 0 }); rsay('손가락으로 글자를 따라 그려 봐!', 'Parmağınla harfin üstünden git!'); }
+function rTraceV() {
+  setTimeout(traceInit, 0);
+  return rBar(L('따라 쓰기', 'Harf yaz') + ' ' + (RS.i + 1) + '/' + RS.A.length, RS.k, '손가락으로 따라 그려 봐!', 'Parmağınla üstünden git!') + '<div class="card center"><div class="rtrace"><canvas id="tg" width="320" height="320"></canvas><canvas id="tu" width="320" height="320"></canvas><div id="tok">⭐</div></div><div class="bar" style="max-width:320px;margin:10px auto"><i id="tbar2" style="width:0"></i></div><button class="btn alt rbtn" onclick="render()">🧽 ' + L('지우기', 'Sil') + '</button><button class="btn alt rbtn" onclick="traceNext(false)">⏭️ ' + L('다음', 'Sonraki') + '</button></div>';
+}
+function traceInit() {
+  var g = document.getElementById('tg'), u = document.getElementById('tu'); if (!g || !RS || RV !== 'trace') return;
+  var ch = RS.A[RS.i], c = g.getContext('2d'), d = u.getContext('2d'), down = false, last = null, ok = false;
+  c.clearRect(0, 0, 320, 320); c.fillStyle = '#dbe4ff'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '900 ' + (ch.length > 1 ? 190 : 260) + 'px Nunito,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif';
+  c.fillText(ch, 160, 172);
+  var M = c.getImageData(0, 0, 320, 320).data, P = []; for (var y = 4; y < 320; y += 7) for (var x = 4; x < 320; x += 7) if (M[(y * 320 + x) * 4 + 3] > 120) P.push([x, y]);
+  var hit = P.map(function () { return false; });
+  d.lineCap = d.lineJoin = 'round'; d.lineWidth = 30; d.strokeStyle = pick(['#f783ac', '#4dabf7', '#ff922b', '#51cf66', '#9775fa']);
+  function pos(e) { var r = u.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * 320, (e.clientY - r.top) / r.height * 320]; }
+  function mark(a, b) { var n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 6)); for (var k = 0; k <= n; k++) { var px = a[0] + (b[0] - a[0]) * k / n, py = a[1] + (b[1] - a[1]) * k / n; P.forEach(function (q, i) { if (!hit[i] && Math.hypot(q[0] - px, q[1] - py) < 23) hit[i] = true; }); } }
+  function draw(p) { d.beginPath(); d.moveTo(last[0], last[1]); d.lineTo(p[0] + 0.1, p[1]); d.stroke(); mark(last, p); last = p; var v = hit.filter(Boolean).length / P.length, b = document.getElementById('tbar2'); if (b) b.style.width = Math.min(100, v / 0.85 * 100) + '%'; if (v >= 0.85 && !ok) { ok = true; down = false; document.getElementById('tok').className = 'on'; sndCombo(RS.i + 2); vib(30); var it = cardSet(RS.k === 'num' ? 'abc' : RS.k); speak(RS.k === 'num' ? ch : RS.k === 'ko' ? (KJA.concat(KMO).filter(function (z) { return z[0] === ch; })[0] || [])[1] : ch, RS.k === 'num' ? null : RS.k === 'ko' ? 'ko-KR' : LANG[RS.k]); rlater(function () { traceNext(true); }, 1300); } }
+  u.onpointerdown = function (e) { if (ok) return; e.preventDefault(); down = true; try { u.setPointerCapture(e.pointerId); } catch (x) {} last = pos(e); draw(last); };
+  u.onpointermove = function (e) { if (down && !ok) { e.preventDefault(); draw(pos(e)); } };
+  u.onpointerup = u.onpointercancel = function () { down = false; };
+}
+function traceNext(good) { RT++; if (good) RS.pts++; RS.i++; if (RS.i >= RS.A.length) { if (RS.pts) rdone('trace' + RS.k, 1 + RS.pts, RS.k); else rgo(RS.k); } else render(); }
+
+/* ---- 틀린 그림 찾기 ---- */
+var RSC = [
+  { bg: 'linear-gradient(#a5d8ff 0 58%,#8ce99a 58%)', r: [['☀️', '☁️', '🐦', '🎈', '🪁', '🌈'], ['🌳', '🌲', '🏠', '⛲', '🎡', '⛺'], ['🐶', '🐱', '🐰', '🌷', '🌻', '⚽', '🚲', '🍄', '🧺']] },
+  { bg: 'linear-gradient(#d0ebff 0 34%,#4dabf7 34%,#1c7ed6)', r: [['☀️', '☁️', '✈️', '🎈', '🐦', '🌈'], ['⛵', '🚢', '🏝️', '🐬', '🐳', '🚤'], ['🐟', '🐠', '🐙', '🦀', '🐚', '⭐', '🐡', '🐢']] },
+  { bg: 'linear-gradient(#ffe8cc 0 66%,#d9a066 66%)', r: [['🖼️', '⏰', '💡', '🎈', '🪟', '🎀'], ['📺', '🪴', '🛋️', '🚪', '🎂', '🎹'], ['🧸', '🐱', '⚽', '👟', '📚', '🎁', '🚂', '🪀']] },
+  { bg: 'linear-gradient(#5f3dc4,#f783ac 64%,#b2f2bb 64%)', r: [['⭐', '🌙', '☁️', '🎆', '🕊️', '🌈'], ['🏰', '👑', '🌹', '🎠', '🦄', '🎪'], ['👸', '🤴', '🐸', '🍰', '🎁', '🌷', '🧁', '💎']] },
+  { bg: 'linear-gradient(#b2f2bb 0 50%,#ffd8a8 50%)', r: [['☀️', '☁️', '🦋', '🐝', '🐦', '🌈'], ['🐮', '🐴', '🏠', '🚜', '🌳', '🐑'], ['🐷', '🐔', '🐥', '🌽', '🥕', '🍎', '🐰', '🦆']] },
+  { bg: 'linear-gradient(#dbe4ff 0 55%,#fff 55%)', r: [['❄️', '☁️', '🌙', '⭐', '🎈', '🐦'], ['🌲', '🏠', '🎄', '⛰️', '🎿', '🛷'], ['⛄', '🐧', '🐻‍❄️', '🧣', '🎁', '🧤', '🦌', '🔔']] }
+];
+function startSpot() {
+  var s = pick(RSC), n = [3, 4, 5][rlv('spot') - 1], sl = [], D;
+  s.r.forEach(function (pool) { var p = shuffle(pool.slice()), i; for (i = 0; i < 4; i++) sl.push({ a: p[i], b: p[i], alt: p[4 + i % (p.length - 4)], x: i * 25 + 12.5 + (rnd(7) - 3), z: 1 }); });
+  D = others(12, [], n); D.forEach(function (k, i) { var o = sl[k], t0 = i % 3; if (t0 === 0) o.b = o.alt; else if (t0 === 1) { if (rnd(2)) o.b = ''; else o.a = ''; } else { o.z = 1.7; } o.d = true; });
+  rgo('spot', { bg: s.bg, sl: sl, n: n, f: [], w: -1, hint: -1 });
+  rsay('위 그림이랑 아래 그림에서 다른 곳 ' + n + '군데를 찾아봐!', 'İki resim arasındaki ' + n + ' farkı bul!');
+}
+function spotTap(k) {
+  var s = RS, o = s.sl[k]; if (s.f.indexOf(k) >= 0 || s.f.length >= s.n) return;
+  s.hint = -1;
+  if (o.d) { s.f.push(k); s.w = -1; sndCombo(s.f.length); vib(25); render(); if (s.f.length >= s.n) rlater(function () { rdone('spot', 4); }, 1100); else rsay('찾았다! ' + (s.n - s.f.length) + '개 남았어.', 'Buldun! ' + (s.n - s.f.length) + ' tane kaldı.'); }
+  else { s.w = k; tone([260], 0.08, 'sine'); render(); }
+}
+function spotHint() { var k = RS.sl.map(function (o, i) { return o.d && RS.f.indexOf(i) < 0 ? i : -1; }).filter(function (i) { return i >= 0; }); RS.hint = pick(k); render(); }
+function rSpotV() {
+  var s = RS;
+  function pic(side) { return '<div class="rspot" style="background:' + s.bg + '">' + s.sl.map(function (o, k) { var e = side ? o.b : o.a, big1 = side && o.z > 1 ? o.z : 1; return '<button class="' + (s.f.indexOf(k) >= 0 ? 'f' : s.w === k ? 'w' : s.hint === k ? 'h' : '') + '" style="left:' + o.x + '%;top:' + (Math.floor(k / 4) * 32 + 18) + '%" onclick="spotTap(' + k + ')"><i style="transform:scale(' + big1 + ')">' + e + '</i></button>'; }).join('') + '</div>'; }
+  var st = ''; for (var i = 0; i < s.n; i++) st += i < s.f.length ? '⭐' : '☆';
+  return rBar('<span class="rdots">' + st + '</span>', '', '다른 곳을 찾아봐!', 'Farkları bul!') + pic(0) + pic(1) + '<div class="center"><button class="btn alt rbtn" onclick="spotHint()">💡 ' + L('도와줘!', 'Yardım!') + '</button></div>';
+}
+
+/* ---- 짝 맞추기 ---- */
+function startMem() { var n = [3, 4, 6][rlv('mem') - 1], e = shuffle(['🐶', '🐱', '🐰', '🦊', '🐼', '🦁', '🐸', '🐥', '🦄', '🐳', '🍓', '🧁', '🌷', '🎀', '👑']).slice(0, n); rgo('mem', { c: shuffle(e.concat(e)), o: [], ok: [], lock: false }); rsay('똑같은 그림 두 개를 찾아봐!', 'Aynı iki resmi bul!'); }
+function memTap(i) {
+  var s = RS; if (s.lock || s.o.indexOf(i) >= 0 || s.ok.indexOf(i) >= 0) return;
+  s.o.push(i); sndTap();
+  if (s.o.length === 2) {
+    if (s.c[s.o[0]] === s.c[s.o[1]]) { s.ok = s.ok.concat(s.o); s.o = []; sndCombo(s.ok.length / 2); vib(25); if (s.ok.length === s.c.length) rlater(function () { rdone('mem', 3); }, 900); }
+    else { s.lock = true; rlater(function () { s.o = []; s.lock = false; render(); }, 1100); }
+  }
+  render();
+}
+function rMemV() { var s = RS; return rBar(L('짝 맞추기', 'Eşini bul'), '', '똑같은 그림 두 개를 찾아봐!', 'Aynı iki resmi bul!') + '<div class="rmem n' + s.c.length + '">' + s.c.map(function (e, i) { var up = s.o.indexOf(i) >= 0 || s.ok.indexOf(i) >= 0; return '<button class="' + (up ? 'up' : '') + (s.ok.indexOf(i) >= 0 ? ' ok' : '') + '" onclick="memTap(' + i + ')">' + (up ? e : '🌸') + '</button>'; }).join('') + '</div>'; }
+
+/* ---- 색칠 공부 ---- 칸마다 [도형] 하나. 눌러서 색을 채움 */
+var RPAL = ['#fa5252', '#ff922b', '#ffd43b', '#69db7c', '#2f9e44', '#66d9e8', '#4dabf7', '#1864ab', '#b197fc', '#9c36b5', '#ff8fc7', '#ffd8a8', '#8d5524', '#adb5bd', '#343a40', '#ffffff'];
+function c0(x, y, r) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '"'; }
+function r0(x, y, w, h, q) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (q || 0) + '"'; }
+function p0(d) { return '<path d="' + d + '"'; }
+function e0(x, y, a, b, t) { return '<ellipse cx="' + x + '" cy="' + y + '" rx="' + a + '" ry="' + b + '"' + (t ? ' transform="rotate(' + t + ' ' + x + ' ' + y + ')"' : ''); }
+var RPIC = [
+  { id: 'fly', n: ['나비', 'Kelebek'], r: [r0(0, 0, 300, 300), p0('M145 140 C90 20 10 50 30 120 C40 165 110 165 145 150Z'), p0('M155 140 C210 20 290 50 270 120 C260 165 190 165 155 150Z'), p0('M145 155 C90 150 40 190 70 240 C95 275 140 220 147 170Z'), p0('M155 155 C210 150 260 190 230 240 C205 275 160 220 153 170Z'), c0(78, 100, 22), c0(222, 100, 22), c0(98, 210, 15), c0(202, 210, 15), e0(150, 165, 11, 62), c0(150, 96, 17)], l: 'M143 82 Q130 50 112 46 M157 82 Q170 50 188 46' },
+  { id: 'flower', n: ['꽃', 'Çiçek'], r: [r0(0, 0, 300, 230), r0(0, 230, 300, 70), p0('M143 150 L157 150 L160 268 L140 268Z'), p0('M142 230 C100 230 80 200 78 180 C112 180 140 200 142 230Z'), p0('M158 230 C200 230 220 200 222 180 C188 180 160 200 158 230Z'), e0(150, 58, 24, 34), e0(194, 84, 24, 34, 60), e0(194, 132, 24, 34, 120), e0(150, 158, 24, 34), e0(106, 132, 24, 34, 60), e0(106, 84, 24, 34, 120), c0(150, 108, 27), c0(262, 40, 24)], l: 'M140 104 v2 M160 104 v2 M138 116 Q150 126 162 116' },
+  { id: 'house', n: ['우리 집', 'Evimiz'], r: [r0(0, 0, 300, 220), r0(0, 220, 300, 80), c0(48, 48, 26), r0(190, 62, 22, 50), r0(80, 130, 140, 120), p0('M62 134 L150 58 L238 134Z'), r0(132, 180, 40, 70, 6), r0(92, 150, 32, 32, 4), r0(180, 150, 32, 32, 4), c0(150, 106, 13), r0(256, 190, 14, 60), c0(263, 166, 32), p0('M136 250 L168 250 L196 300 L108 300Z')], l: 'M108 150 v32 M92 166 h32 M196 150 v32 M180 166 h32 M164 216 v4' },
+  { id: 'fish', n: ['물고기', 'Balık'], r: [r0(0, 0, 300, 300), p0('M210 150 L282 92 L268 150 L282 208Z'), p0('M120 92 Q150 40 188 100Z'), p0('M130 206 Q150 252 180 200Z'), e0(130, 150, 96, 62), p0('M112 90 Q138 150 112 210 L136 211 Q162 150 136 89Z'), p0('M164 93 Q188 150 164 207 L184 200 Q206 150 184 100Z'), c0(72, 134, 15), c0(34, 78, 10), c0(52, 46, 14), c0(250, 262, 16), p0('M20 300 Q10 250 30 222 Q44 250 38 300Z')], l: 'M50 168 Q62 178 78 172 M72 132 v4' },
+  { id: 'cake', n: ['생일 케이크', 'Doğum günü pastası'], r: [r0(0, 0, 300, 300), e0(150, 262, 126, 22), r0(52, 182, 196, 76, 10), r0(82, 122, 136, 64, 10), p0('M82 132 Q82 118 98 118 L202 118 Q218 118 218 132 Q210 158 196 138 Q182 160 168 138 Q150 164 134 138 Q118 160 104 138 Q90 158 82 132Z'), p0('M52 194 Q52 178 68 178 L232 178 Q248 178 248 194 Q236 222 220 198 Q200 226 182 198 Q164 226 146 198 Q126 226 108 198 Q90 226 74 198 Q60 218 52 194Z'), r0(142, 72, 16, 46, 4), p0('M150 34 Q168 58 150 70 Q132 58 150 34Z'), c0(104, 108, 11), c0(196, 108, 11), c0(84, 238, 9), c0(128, 240, 9), c0(172, 240, 9), c0(216, 238, 9)], l: '' },
+  { id: 'dress', n: ['공주 드레스', 'Prenses elbisesi'], r: [r0(0, 0, 300, 300), p0('M118 60 Q150 80 182 60 L176 132 L124 132Z'), c0(106, 74, 22), c0(194, 74, 22), p0('M124 142 Q88 172 78 200 Q150 222 222 200 Q212 172 176 142Z'), p0('M78 200 Q60 224 54 242 Q150 268 246 242 Q240 224 222 200 Q150 222 78 200Z'), p0('M54 242 Q42 262 38 280 Q150 306 262 280 Q258 262 246 242 Q150 268 54 242Z'), r0(120, 130, 60, 14, 6), p0('M150 137 L126 120 L126 154Z'), p0('M150 137 L174 120 L174 154Z'), c0(150, 137, 8), p0('M116 44 L110 14 L132 28 L150 8 L168 28 L190 14 L184 44Z'), c0(150, 34, 6)], l: '' },
+  { id: 'castle', n: ['성', 'Şato'], r: [r0(0, 0, 300, 226), r0(0, 226, 300, 74), r0(92, 130, 116, 120), r0(44, 104, 52, 146), r0(204, 104, 52, 146), r0(122, 70, 56, 62), p0('M36 106 L70 42 L104 106Z'), p0('M196 106 L230 42 L264 106Z'), p0('M112 72 L150 12 L188 72Z'), p0('M128 250 L128 206 Q150 172 172 206 L172 250Z'), c0(150, 100, 12), p0('M60 166 L60 144 Q70 130 80 144 L80 166Z'), p0('M220 166 L220 144 Q230 130 240 144 L240 166Z'), p0('M118 300 L128 250 L172 250 L182 300Z'), c0(266, 30, 18)], l: 'M150 206 v44' },
+  { id: 'cat', n: ['고양이', 'Kedi'], r: [r0(0, 0, 300, 300), p0('M206 246 Q270 236 254 176 Q248 156 262 150 Q284 176 276 220 Q262 272 206 268Z'), e0(150, 222, 66, 60), e0(150, 236, 36, 38), p0('M88 92 L84 32 L132 62Z'), p0('M212 92 L216 32 L168 62Z'), p0('M96 78 L94 50 L118 64Z'), p0('M204 78 L206 50 L182 64Z'), e0(150, 112, 74, 60), e0(116, 276, 24, 13), e0(184, 276, 24, 13), p0('M140 120 L160 120 L150 131Z'), c0(104, 130, 11), c0(196, 130, 11), p0('M124 164 L176 164 L172 178 L128 178Z')], l: 'M120 96 v12 M180 96 v12 M150 131 Q140 146 128 138 M150 131 Q160 146 172 138 M70 116 h-34 M72 128 l-32 8 M230 116 h34 M228 128 l32 8' },
+  { id: 'rain', n: ['무지개', 'Gökkuşağı'], r: [r0(0, 0, 300, 236), r0(0, 236, 300, 64)].concat([0, 1, 2, 3, 4, 5].map(function (i) { var a = 128 - i * 16, b = a - 16; return p0('M' + (150 - a) + ' 236 A' + a + ' ' + a + ' 0 0 1 ' + (150 + a) + ' 236 L' + (150 + b) + ' 236 A' + b + ' ' + b + ' 0 0 0 ' + (150 - b) + ' 236Z'); })).concat([p0('M4 246 Q-4 216 26 216 Q36 192 62 208 Q92 208 86 246Z'), p0('M214 246 Q208 208 238 208 Q264 192 274 216 Q304 216 296 246Z'), c0(258, 44, 26), p0('M150 284 C126 266 136 250 150 262 C164 250 174 266 150 284Z')]), l: '' },
+  { id: 'ice', n: ['아이스크림', 'Dondurma'], r: [r0(0, 0, 300, 300), p0('M96 168 L204 168 L150 288Z'), c0(116, 138, 38), c0(184, 138, 38), c0(150, 88, 40), p0('M110 88 Q112 46 150 46 Q188 46 190 88 Q178 104 168 90 Q158 108 148 90 Q136 108 128 90 Q118 104 110 88Z'), c0(150, 32, 14), r0(88, 160, 124, 16, 8), c0(48, 60, 16), c0(252, 60, 16), c0(44, 220, 12), c0(256, 220, 12)], l: 'M150 18 Q160 6 174 8 M118 190 L166 252 M146 178 L184 214 M182 190 L134 252 M154 178 L116 214' },
+  { id: 'car', n: ['자동차', 'Araba'], r: [r0(0, 0, 300, 208), r0(0, 208, 300, 92), p0('M74 130 L104 78 L190 78 L228 130Z'), p0('M92 128 L112 90 L142 90 L142 128Z'), p0('M152 128 L152 90 L184 90 L210 128Z'), r0(28, 128, 246, 62, 22), c0(88, 194, 30), c0(214, 194, 30), c0(88, 194, 13), c0(214, 194, 13), c0(254, 152, 11), r0(120, 148, 60, 22, 8), p0('M20 60 Q14 40 36 40 Q46 22 66 34 Q88 34 84 60Z'), c0(252, 38, 20)], l: 'M0 254 h40 M80 254 h40 M160 254 h40 M240 254 h40' },
+  { id: 'family', n: ['우리 가족', 'Ailem'], r: [r0(0, 0, 300, 236), r0(0, 236, 300, 64), p0('M34 176 Q34 138 72 138 Q110 138 110 176 L114 262 L30 262Z'), c0(72, 98, 34), p0('M38 98 Q36 56 72 56 Q108 56 106 98 Q92 78 72 78 Q52 78 38 98Z'), p0('M200 170 Q200 138 230 138 Q260 138 260 170 L280 262 L180 262Z'), p0('M192 150 Q180 60 230 58 Q280 60 268 150Z'), c0(230, 100, 32), p0('M198 98 Q200 64 230 64 Q260 64 262 98 Q244 82 230 82 Q214 84 198 98Z'), p0('M130 214 Q132 196 150 196 Q168 196 170 214 L182 270 L118 270Z'), c0(150, 170, 27), c0(122, 150, 12), c0(178, 150, 12), p0('M124 168 Q124 140 150 140 Q176 140 176 168 Q164 154 150 154 Q136 154 124 168Z'), p0('M150 128 C116 100 132 78 150 96 C168 78 184 100 150 128Z')], l: 'M60 98 v5 M84 98 v5 M60 114 Q72 124 84 114 M219 100 v5 M241 100 v5 M219 114 Q230 124 241 114 M141 170 v4 M159 170 v4 M141 180 Q150 188 159 180' }
+];
+function rPic(id) { return RPIC.filter(function (p) { return p.id === id; })[0]; }
+function picCols(id) { var v = S.done['rc_' + id], n = rPic(id).r.length, a = typeof v === 'string' ? v.split(',') : [], o = []; for (var i = 0; i < n; i++) o.push(/^#[0-9a-f]{6}$/i.test(a[i]) ? a[i] : '#ffffff'); return o; }
+function picSVG(id, cols, live) { var p = rPic(id); return '<svg viewBox="0 0 300 300" class="rpic" stroke="#343a40" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">' + p.r.map(function (s, i) { return s + ' fill="' + cols[i] + '"' + (live ? ' onpointerdown="paintAt(' + i + ',this)"' : '') + '/>'; }).join('') + (p.l ? '<path d="' + p.l + '" fill="none" pointer-events="none"/>' : '') + '</svg>'; }
+function rColorMenu() { return rBar('🎨 ' + L('색칠 공부', 'Boyama'), '') + '<div class="rtiles pics">' + RPIC.map(function (p) { return '<button class="rtile" style="background:#fff" onclick="rgo(\'paint\',{id:\'' + p.id + '\',c:\'' + pick(RPAL.slice(0, 11)) + '\',cols:picCols(\'' + p.id + '\'),h:[]})">' + picSVG(p.id, picCols(p.id)) + '<b>' + L(p.n[0], p.n[1]) + '</b></button>'; }).join('') + '</div>'; }
+function paintAt(i, el) { RS.h.push([i, RS.cols[i]]); RS.cols[i] = RS.c; el.setAttribute('fill', RS.c); tone([420 + rnd(8) * 50], 0.07, 'triangle'); vib(8); S.done['rc_' + RS.id] = RS.cols.join(','); clearTimeout(RS.t); RS.t = setTimeout(save, 700); }
+function paintUndo() { var x = RS.h.pop(); if (!x) return; RS.cols[x[0]] = x[1]; S.done['rc_' + RS.id] = RS.cols.join(','); save(); render(); }
+function paintClear() { RS.h = []; RS.cols = RS.cols.map(function () { return '#ffffff'; }); S.done['rc_' + RS.id] = RS.cols.join(','); save(); render(); }
+function paintPick(c) { RS.c = c; sndTap(); var k = RPAL.indexOf(c), x = RCOL.filter(function (r) { return { '#fa5252': 0, '#ff922b': 1, '#ffd43b': 2, '#69db7c': 3, '#2f9e44': 3, '#4dabf7': 4, '#1864ab': 4, '#9c36b5': 5, '#b197fc': 5, '#ff8fc7': 6, '#8d5524': 7, '#343a40': 8, '#ffffff': 9 }[c] === RCOL.indexOf(r); })[0]; if (x) rsay(x[0], x[1]); Array.prototype.forEach.call(document.querySelectorAll('.rpal button'), function (b, i) { b.className = i === k ? 'on' : ''; }); }
+function rPaintV() {
+  var done = RS.cols.filter(function (c) { return c !== '#ffffff'; }).length >= 4;
+  return rBar(L(rPic(RS.id).n[0], rPic(RS.id).n[1]), 'colors') + '<div class="card center" style="padding:8px">' + picSVG(RS.id, RS.cols, true) + '</div><div class="rpal">' + RPAL.map(function (c) { return '<button class="' + (RS.c === c ? 'on' : '') + '" style="background:' + c + '" onclick="paintPick(\'' + c + '\')" aria-label="' + c + '"></button>'; }).join('') + '</div><div class="center"><button class="btn alt rbtn" onclick="paintUndo()">↩️</button><button class="btn alt rbtn" onclick="paintClear()">🧽</button><button class="btn green rbtn" onclick="paintDone()">🖼️ ' + L('다 칠했어요!', 'Bitti!') + '</button></div>';
+}
+function paintDone() { if (RS.cols.filter(function (c) { return c !== '#ffffff'; }).length < 3) { rsay('조금만 더 칠해 볼까?', 'Biraz daha boyayalım mı?'); sndTap(); return; } rdone('paint', 3, 'colors'); }
+
+/* ---- 공주 옷 입히기 (림림 공주: 직접 그린 인형) ---- */
+var DCOL = ['#ff8fc7', '#fa5252', '#ffd43b', '#69db7c', '#4dabf7', '#9775fa', '#66d9e8', '#ffffff', '#ffa94d', '#343a40'];
+var DHC = ['#3b2314', '#8d5524', '#f2c14e', '#e8590c', '#ff8fc7', '#7048e8'];
+var DTAB = [['dr', '👗', 6], ['dc', '🎨', 10], ['pt', '✨', 5], ['hr', '💇', 5], ['hc', '🖍️', 6], ['cr', '👑', 6], ['sh', '👠', 4], ['nk', '📿', 4], ['it', '🪄', 6], ['bk', '🧚', 4], ['bg', '🏰', 6]];
+function dflt0() { return { dr: 0, dc: 0, pt: 1, hr: 0, hc: 0, cr: 1, sh: 1, nk: 1, it: 0, bk: 0, bg: 0 }; }
+function dollOf(k) { var o = dflt0(); try { var x = JSON.parse(S.done[k] || 'null'); if (x) DTAB.forEach(function (t0) { var v = +x[t0[0]]; if (v >= 0 && v < t0[2]) o[t0[0]] = v; }); } catch (e) {} return o; }
+function startDress() { rgo('dress', { o: dollOf('rd'), tab: 'dr' }); rsay('림림 공주님께 예쁜 옷을 입혀 줘!', 'Prenses Rimrim\'i giydir!'); }
+function shade(c, k) { var n = parseInt(c.slice(1), 16), f = function (s) { return Math.max(0, Math.min(255, Math.round(((n >> s) & 255) * k))); }; return '#' + ((1 << 24) + (f(16) << 16) + (f(8) << 8) + f(0)).toString(16).slice(1); }
+var DUID = 0;
+function dollSVG(o, only) {
+  var c = DCOL[o.dc], d = shade(c, 0.82), hc = DHC[o.hc], hd = shade(hc, 0.75), sk = '#ffdfc4', u = 'dp' + (++DUID), h = '<svg viewBox="0 0 300 440" class="rdoll" stroke-linejoin="round" stroke-linecap="round">';
+  var bgs = ['<rect width="300" height="440" fill="#e5dbff"/><path d="M30 330V190h34v-26l20-34 20 34v26h92v-26l20-34 20 34v26h34v140Z" fill="#fff" opacity=".65"/><path d="M84 130l0-18 16 7-16 7M216 130l0-18 16 7-16 7" fill="#ff8fc7"/><rect y="330" width="300" height="110" fill="#b2f2bb"/>', '<rect width="300" height="440" fill="#c5f6fa"/><circle cx="250" cy="48" r="26" fill="#ffd43b"/><rect y="320" width="300" height="120" fill="#8ce99a"/>' + [[24, 350, '#ff8787'], [58, 392, '#ffd43b'], [262, 356, '#b197fc'], [238, 402, '#ff8fc7'], [30, 420, '#fff']].map(function (f) { return '<circle cx="' + f[0] + '" cy="' + f[1] + '" r="9" fill="' + f[2] + '"/><circle cx="' + f[0] + '" cy="' + f[1] + '" r="3.5" fill="#f59f00"/>'; }).join(''), '<rect width="300" height="440" fill="#a5d8ff"/><rect y="250" width="300" height="90" fill="#339af0"/><path d="M0 256q25-14 50 0t50 0 50 0 50 0 50 0 50 0" stroke="#fff" stroke-width="5" fill="none"/><rect y="336" width="300" height="104" fill="#ffe8a3"/>', '<rect width="300" height="440" fill="#1b1b4b"/><circle cx="246" cy="60" r="26" fill="#fff3bf"/>' + [[40, 50], [88, 26], [30, 140], [270, 150], [200, 24], [264, 230], [22, 240]].map(function (s) { return '<path d="M' + s[0] + ' ' + (s[1] - 8) + 'l2.5 6 6 2-6 2-2.5 6-2.5-6-6-2 6-2Z" fill="#ffe066"/>'; }).join('') + '<rect y="350" width="300" height="90" fill="#3b2f7a"/>', '<rect width="300" height="440" fill="#dbe4ff"/><path d="M0 340q80-44 150-10t150-14v124H0Z" fill="#fff"/>' + [[40, 60], [240, 40], [270, 140], [26, 190], [90, 30], [200, 90]].map(function (s) { return '<circle cx="' + s[0] + '" cy="' + s[1] + '" r="6" fill="#fff"/>'; }).join(''), '<rect width="300" height="440" fill="#fff0f6"/><path d="M0 0h300v60q-37 34-75 0-37 34-75 0-37 34-75 0-37 34-75 0Z" fill="#ff8fc7"/><rect y="340" width="300" height="100" fill="#ffdeeb"/>'];
+  h += '<defs><pattern id="' + u + '" width="34" height="34" patternUnits="userSpaceOnUse">' + ['', '<circle cx="9" cy="9" r="4.5" fill="#fff"/><circle cx="26" cy="26" r="4.5" fill="#fff"/>', '<path d="M17 5l3.4 8 8.6.6-6.6 5.6 2.2 8.4L17 23l-7.6 4.6 2.2-8.4L5 13.6l8.6-.6Z" fill="#fff3bf"/>', '<path d="M17 27C2 16 8 6 17 13c9-7 15 3 0 14Z" fill="#fff" opacity=".9"/>', '<g fill="#fff"><circle cx="17" cy="10" r="4.5"/><circle cx="24" cy="16" r="4.5"/><circle cx="21" cy="24" r="4.5"/><circle cx="13" cy="24" r="4.5"/><circle cx="10" cy="16" r="4.5"/></g><circle cx="17" cy="18" r="4" fill="#ffd43b"/>'][o.pt] + '</pattern></defs>' + bgs[o.bg] + '<ellipse cx="150" cy="418" rx="86" ry="11" fill="#000" opacity=".12"/>';
+  // 등 뒤
+  if (o.bk === 1) h += '<g fill="#d0bfff" stroke="#9775fa" stroke-width="3" opacity=".92"><path d="M140 200C70 90 8 130 26 196c10 40 80 40 114 18Z"/><path d="M160 200c70-110 132-70 114-4-10 40-80 40-114 18Z"/><path d="M142 216c-60 0-92 40-66 74 24 26 60-20 68-56Z"/><path d="M158 216c60 0 92 40 66 74-24 26-60-20-68-56Z"/></g>';
+  if (o.bk === 2) h += '<path d="M118 178Q70 290 60 404q90 22 180 0-10-114-58-226Z" fill="#e03131" stroke="#a61e1e" stroke-width="3"/>';
+  if (o.bk === 3) h += '<g fill="#fff" stroke="#ced4da" stroke-width="3"><path d="M138 196C96 150 40 150 22 178c18 4 20 12 12 22 16 0 20 8 14 20 34 8 70 6 90-6Z"/><path d="M162 196c42-46 98-46 116-18-18 4-20 12-12 22-16 0-20 8-14 20-34 8-70 6-90-6Z"/></g>';
+  // 뒷머리
+  h += '<g fill="' + hc + '" stroke="' + hd + '" stroke-width="3">' + ['<path d="M96 108Q92 52 150 50t54 58q2 80 18 124-34 14-52-4h-40q-18 18-52 4 16-44 18-124Z"/>', '<path d="M98 116Q94 54 150 52t52 64l-8 40h-88Z"/><path d="M100 92Q44 86 46 160q2 44 26 60 22-40 34-104Z"/><path d="M200 92q56-6 54 68-2 44-26 60-22-40-34-104Z"/>', '<path d="M100 116Q96 54 150 52t50 64l-6 34h-88Z"/><circle cx="150" cy="40" r="26"/>', '<path d="M94 112Q90 50 150 50t56 62q4 44-8 58h-96q-12-14-8-58Z"/>', '<path d="M98 116Q94 54 150 52t52 64l-6 40h-92Z"/><path d="M196 130q30 20 16 44 22 18 4 40 18 18-2 40l-14-4q-6-22 0-40-14-20-2-40-10-20-16-32Z"/>'][o.hr] + '</g>';
+  // 다리·신발
+  h += '<g fill="' + sk + '" stroke="#e0a47c" stroke-width="2.5"><path d="M130 250h16v146h-16ZM154 250h16v146h-16Z"/></g>';
+  h += ['', '<g fill="#ff8fc7" stroke="#d6336c" stroke-width="2.5"><path d="M112 408q0-16 18-16h17v20h-30q-5 0-5-4ZM188 408q0-16-18-16h-17v20h30q5 0 5-4Z"/></g>', '<g fill="#d0f4ff" stroke="#4dabf7" stroke-width="2.5"><path d="M110 412q8-20 24-22h13v22h-7v-10l-10 10ZM190 412q-8-20-24-22h-13v22h7v-10l10 10Z"/></g>', '<g fill="#c68642" stroke="#7a4a1c" stroke-width="2.5"><path d="M112 412q0-12 16-14v-46h20v60ZM188 412q0-12-16-14v-46h-20v60Z"/></g>'][o.sh] || '<g fill="' + sk + '" stroke="#e0a47c" stroke-width="2.5"><ellipse cx="134" cy="402" rx="15" ry="8"/><ellipse cx="166" cy="402" rx="15" ry="8"/></g>';
+  // 몸
+  h += '<g fill="' + sk + '" stroke="#e0a47c" stroke-width="2.5"><path d="M141 146h18v30h-18Z"/><path d="M124 182q-24 20-34 74 0 8 8 8 6 0 8-8 8-36 28-52ZM176 182q24 20 34 74 0 8-8 8-6 0-8-8-8-36-28-52Z"/><path d="M122 180q28-14 56 0l-6 62h-44Z"/></g>';
+  // 옷
+  var P = [
+    ['M122 180q28 16 56 0l-6 58h-44Z', 'M128 236Q62 300 46 396q104 26 208 0-16-96-82-160Z', '<circle cx="116" cy="188" r="15"/><circle cx="184" cy="188" r="15"/>', 'M60 356q22 18 46 6 22 18 44 4 22 14 44-4 24 12 46-6'],
+    ['M124 178q26 14 52 0l-4 60h-44Z', 'M128 236l-46 108q68 20 136 0l-46-108Z', '', 'M88 330q62 18 124 0'],
+    ['M122 180q28 16 56 0l-6 56h-44Z', 'M128 234Q88 262 80 292q-14 24-18 48-10 26-12 54 100 26 200 0-2-28-12-54-4-24-18-48-8-30-48-58Z', '', 'M80 292q70 24 140 0M62 340q88 28 176 0'],
+    ['M122 180q28 16 56 0l-6 58h-44Z', 'M128 236q-14 46-2 84-20 44-58 78 82 22 164 0-38-34-58-78 12-38-2-84Z', '', 'M126 320q24 10 48 0'],
+    ['M118 178q32-12 64 0l4 40h-72Z', 'M116 214Q70 290 52 396q98 24 196 0-18-106-64-182Z', '', 'M140 178l18 38M160 178l-18 38'],
+    ['M122 180q28 16 56 0l-6 58h-44Z', 'M128 234q-60 8-72 44 18 14 32 4 14 14 32 4 14 12 30 2 16 10 30-2 18 10 32-4 14 10 32-4-12-36-72-44Z', '', 'M84 268q66-18 132 0']
+  ][o.dr];
+  var top = o.dr === 4 ? '#fff9db' : c;
+  h += '<g fill="' + (o.dr === 4 ? '#fff9db' : c) + '" stroke="' + d + '" stroke-width="3">' + (o.dr === 4 ? '<path d="M120 180Q88 196 84 246l22 6q4-28 22-42ZM180 180q32 16 36 66l-22 6q-4-28-22-42Z"/>' : P[2]) + '</g><path d="' + P[1] + '" fill="' + c + '"/><path d="' + P[1] + '" fill="url(#' + u + ')" stroke="' + d + '" stroke-width="3"/><path d="' + P[0] + '" fill="' + top + '" stroke="' + d + '" stroke-width="3"/><path d="' + P[3] + '" fill="none" stroke="' + d + '" stroke-width="3"/>';
+  if (o.dr === 4) h += '<path d="M150 206q-14-16-24-2 8 12 24 2 14-14 24-2-8 12-24 2l-6 66h9l5-60 7 48h9Z" fill="#e03131"/>'; else h += '<path d="M128 232h44v9h-44Z" fill="' + d + '"/>';
+  // 머리·얼굴
+  h += '<ellipse cx="150" cy="112" rx="45" ry="43" fill="' + sk + '" stroke="#e0a47c" stroke-width="2.5"/><circle cx="105" cy="116" r="7" fill="' + sk + '"/><circle cx="195" cy="116" r="7" fill="' + sk + '"/>';
+  h += '<g fill="#2b2d42"><ellipse cx="132" cy="116" rx="6.5" ry="8.5"/><ellipse cx="168" cy="116" rx="6.5" ry="8.5"/></g><g fill="#fff"><circle cx="134" cy="113" r="2.6"/><circle cx="170" cy="113" r="2.6"/></g><path d="M123 107l-6-4M177 107l6-4" stroke="#2b2d42" stroke-width="2.5"/><g fill="#ffa8a8" opacity=".75"><circle cx="120" cy="129" r="7"/><circle cx="180" cy="129" r="7"/></g><path d="M141 133q9 9 18 0" stroke="#c2255c" stroke-width="3" fill="none"/>';
+  h += '<path d="' + ['M102 110Q100 62 150 62t48 48q-14-22-36-26-20 20-60 26Z', 'M102 108Q102 62 150 62t48 46q-20-8-30-28-10 22-22 0-12 22-44 28Z', 'M102 106Q104 62 150 62t46 44q-46-30-94 0Z', 'M100 112Q100 60 150 60t50 52q-8-14-16-18h-68q-10 6-16 18Z', 'M102 110Q100 62 150 62t48 48q-30-6-42-28-14 24-54 28Z'][o.hr] + '" fill="' + hc + '" stroke="' + hd + '" stroke-width="3"/>';
+  if (o.hr === 1) h += '<circle cx="100" cy="92" r="7" fill="' + c + '"/><circle cx="200" cy="92" r="7" fill="' + c + '"/>';
+  h += ['', '<path d="M116 72q34-22 68 0l-4-20-14 8-16-20-16 20-14-8Z" fill="#ffe066" stroke="#f59f00" stroke-width="2.5"/><circle cx="150" cy="56" r="5" fill="#ff6b6b"/>', '<g stroke="#e64980" stroke-width="1">' + [[112, 78, '#ff8787'], [130, 66, '#fff'], [150, 62, '#ff8fc7'], [170, 66, '#ffe066'], [188, 78, '#b197fc']].map(function (f) { return '<circle cx="' + f[0] + '" cy="' + f[1] + '" r="10" fill="' + f[2] + '"/><circle cx="' + f[0] + '" cy="' + f[1] + '" r="3.5" fill="#f59f00"/>'; }).join('') + '</g>', '<g fill="' + (o.dc === 1 ? '#fff' : '#fa5252') + '" stroke="#a61e4d" stroke-width="2.5"><path d="M182 70l-26-14v30ZM182 70l26-14v30Z"/><circle cx="182" cy="70" r="7"/></g>', '<path d="M110 74V34l20 18 20-28 20 28 20-18v40q-40-16-80 0Z" fill="#ffd43b" stroke="#e67700" stroke-width="3"/><g fill="#4dabf7"><circle cx="150" cy="54" r="5"/><circle cx="128" cy="60" r="4"/><circle cx="172" cy="60" r="4"/></g>', '<path d="M118 82q32-26 64 0" stroke="#fff" stroke-width="7" fill="none"/><path d="M118 82q32-26 64 0" stroke="#adb5bd" stroke-width="2" fill="none"/><path d="M116 66l-10-36 24 26ZM184 66l10-36-24 26Z" fill="#fff" stroke="#adb5bd" stroke-width="2.5"/><path d="M116 58l-5-16 11 12ZM184 58l5-16-11 12Z" fill="#ff8fc7"/>'][o.cr];
+  h += ['', '<path d="M136 170q14 18 28 0" stroke="#ffd43b" stroke-width="3" fill="none"/><path d="M150 192c-9-7-5-13 0-8 5-5 9 1 0 8Z" fill="#fa5252"/>', '<g fill="#fff" stroke="#ced4da">' + [[134, 170], [140, 177], [150, 180], [160, 177], [166, 170]].map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="4.5"/>'; }).join('') + '</g>', '<path d="M136 170q14 18 28 0" stroke="#4dabf7" stroke-width="3" fill="none"/><path d="M150 178l7 7-7 10-7-10Z" fill="#22b8cf" stroke="#0b7285"/>'][o.nk];
+  h += ['', '<path d="M206 262l26-62" stroke="#c68642" stroke-width="5"/><path d="M236 164l7 16 17 2-13 11 4 17-15-9-15 9 4-17-13-11 17-2Z" fill="#ffe066" stroke="#f59f00" stroke-width="2.5"/>', '<path d="M196 256l14 40 12-40Z" fill="#69db7c"/>' + [[196, 250, '#ff8787'], [210, 240, '#ffe066'], [224, 250, '#ff8fc7'], [210, 254, '#fff']].map(function (f) { return '<circle cx="' + f[0] + '" cy="' + f[1] + '" r="10" fill="' + f[2] + '" stroke="#e64980"/>'; }).join(''), '<path d="M204 260Q230 210 240 160" stroke="#868e96" stroke-width="2.5" fill="none"/><path d="M242 160c-40-28-20-62 0-40 20-22 40 12 0 40Z" fill="#fa5252" stroke="#c92a2a" stroke-width="2.5"/>', '<g transform="rotate(-10 212 262)"><path d="M190 244h44v34h-44Z" fill="#4dabf7" stroke="#1864ab" stroke-width="3"/><path d="M212 244v34" stroke="#1864ab" stroke-width="3"/></g>', '<g><ellipse cx="214" cy="268" rx="20" ry="17" fill="#fff" stroke="#868e96" stroke-width="2.5"/><circle cx="214" cy="244" r="15" fill="#fff" stroke="#868e96" stroke-width="2.5"/><path d="M202 236l-2-14 12 8ZM226 236l2-14-12 8Z" fill="#fff" stroke="#868e96" stroke-width="2.5"/><circle cx="209" cy="243" r="2"/><circle cx="219" cy="243" r="2"/><path d="M211 249q3 3 6 0" stroke="#e64980" stroke-width="2" fill="none"/></g>'][o.it];
+  return h + '</svg>';
+}
+function dressTap(k, i) { RS.o[k] = i; S.done.rd = JSON.stringify(RS.o); sndTap(); clearTimeout(RS.t); RS.t = setTimeout(save, 700); dressDraw(); }
+function dressDraw() { var a = document.getElementById('doll'), b = document.getElementById('dopt'); if (!a) return; a.innerHTML = dollSVG(RS.o); b.innerHTML = dressOpts(); }
+function dressTab(k) { RS.tab = k; sndTap(); render(); }
+function dressOpts() {
+  var k = RS.tab, n = DTAB.filter(function (x) { return x[0] === k; })[0][2], h = '';
+  for (var i = 0; i < n; i++) { var o = {}; for (var j in RS.o) o[j] = RS.o[j]; o[k] = i; h += '<button class="' + (RS.o[k] === i ? 'on' : '') + '" onclick="dressTap(\'' + k + '\',' + i + ')">' + (k === 'dc' ? sw(DCOL[i], 48) : k === 'hc' ? sw(DHC[i], 48) : '<span class="dz z-' + k + '">' + dollSVG(o) + '</span>') + '</button>'; }
+  return h;
+}
+function dressRandom() { DTAB.forEach(function (x) { RS.o[x[0]] = rnd(x[2]); }); S.done.rd = JSON.stringify(RS.o); save(); sndCombo(4); dressDraw(); }
+function dressPhoto() { var n = 0; for (var i = 1; i <= 4; i++) if (S.done['rd' + i]) n = i; n = n % 4 + 1; if (n === 1 && S.done.rd4) n = 1 + (S.hi['r:dress'] || 0) % 4; S.done['rd' + n] = JSON.stringify(RS.o); rdone('dress', 2); }
+function rDressV() {
+  var al = ''; for (var i = 1; i <= 4; i++) if (S.done['rd' + i]) al += '<button onclick="RS.o=dollOf(\'rd' + i + '\');sndTap();dressDraw()">' + dollSVG(dollOf('rd' + i)) + '</button>';
+  return rBar('👗 ' + L('림림 공주', 'Prenses Rimrim'), '') + '<div class="rdress"><div id="doll">' + dollSVG(RS.o) + '</div><div><div class="rtabs">' + DTAB.map(function (x) { return '<button class="' + (RS.tab === x[0] ? 'on' : '') + '" onclick="dressTab(\'' + x[0] + '\')">' + x[1] + '</button>'; }).join('') + '</div><div id="dopt" class="ropt2">' + dressOpts() + '</div></div></div><div class="center"><button class="btn alt rbtn" onclick="dressRandom()">🎲 ' + L('깜짝 변신', 'Sürpriz') + '</button><button class="btn green rbtn" onclick="dressPhoto()">📸 ' + L('사진 찍기', 'Fotoğraf çek') + '</button></div>' + (al ? '<div class="card"><b>🖼️ ' + L('공주 사진첩', 'Albüm') + '</b><div class="ralbum">' + al + '</div></div>' : '');
+}
+
+/* ---- 학교 갈 준비 ---- */
+var RCK = [
+  ['🚽', '화장실에 혼자 가요', 'Tuvalete tek başıma giderim'], ['🧼', '손을 깨끗이 씻어요', 'Ellerimi güzelce yıkarım'], ['🪥', '이를 혼자 닦아요', 'Dişlerimi kendim fırçalarım'], ['👚', '옷을 혼자 입고 벗어요', 'Giysilerimi kendim giyip çıkarırım'], ['👟', '신발을 혼자 신어요', 'Ayakkabımı kendim giyerim'], ['🥄', '골고루 스스로 먹어요', 'Yemeğimi kendim yerim'],
+  ['🎒', '내 가방을 챙겨요', 'Çantamı hazırlarım'], ['🧸', '놀고 나서 정리해요', 'Oyuncaklarımı toplarım'], ['🙋', '하고 싶은 말을 또박또박 해요', 'İstediğimi açıkça söylerim'], ['👂', '친구 말을 끝까지 들어요', 'Arkadaşımı sonuna kadar dinlerim'], ['⏳', '내 차례를 기다려요', 'Sıramı beklerim'], ['✂️', '가위로 오리고 색칠해요', 'Makasla keser, boya yaparım'],
+  ['✏️', '내 이름을 써요', 'Adımı yazarım'], ['📞', '엄마 아빠 전화번호를 알아요', 'Anne babamın telefonunu bilirim'], ['🪑', '10분 동안 앉아서 집중해요', '10 dakika oturup dikkat ederim'], ['🌙', '일찍 자고 일찍 일어나요', 'Erken yatar, erken kalkarım']
+];
+function rSchool() { var n = RCK.filter(function (x, i) { return S.done['sc_' + i]; }).length; return rMenu('🎒 ' + L('학교 갈 준비', 'Okula hazırlık'), '', [rTile('#fff3bf', '✅', L('나는 할 수 있어!', 'Ben yapabilirim!'), "rgo('check')", n + '/' + RCK.length), rTile('#d3f9d8', '🎒', L('가방 싸기', 'Çanta hazırla'), 'startBag()'), rTile('#ffe3e3', '💬', L('어떻게 할까?', 'Ne yapmalı?'), "rq('hello','school')"), rTile('#d0ebff', '⏰', L('하루 순서', 'Günün sırası'), "startOrder('day')"), rTile('#fcc2d7', '🏫', L('첫 학교 날 책', 'Okul kitabı'), "openBook('school')"), rTile('#e5dbff', '⭐', L('자마는 대단해요', 'Zama kitabı'), "openBook('0095')")]); }
+function rCheckV() { return rBar('✅ ' + L('나는 할 수 있어!', 'Ben yapabilirim!'), 'school', '진짜로 해 봤으면 눌러서 별을 받아!', 'Gerçekten yaptıysan dokun, yıldızı al!') + '<p class="muted center">' + L('집에서 진짜로 해 보고, 엄마 아빠와 함께 눌러요.', 'Evde gerçekten yapıp anne babanla birlikte işaretle.') + '</p><div class="rcheck">' + RCK.map(function (x, i) { var on = S.done['sc_' + i]; return '<button class="' + (on ? 'on' : '') + '" onclick="ckTap(' + i + ')"><span>' + x[0] + '</span><b>' + L(x[1], x[2]) + '</b><i>' + (on ? '⭐' : '☆') + '</i></button>'; }).join('') + '</div>'; }
+function ckTap(i) { var on = !S.done['sc_' + i]; S.done['sc_' + i] = on; if (on) { if (!S.hi['sc' + i]) { S.hi['sc' + i] = 1; addCoins(2); } sndOk(); confetti(); rsay('우와, 림림이가 해냈어! ' + RCK[i][1], 'Aferin Rimrim! ' + RCK[i][2]); } else sndTap(); save(); render(); }
+var RBG = [['📒', 1, '공책', 'defter'], ['✏️', 1, '연필', 'kalem'], ['📚', 1, '책', 'kitap'], ['🖍️', 1, '색연필', 'boya'], ['✂️', 1, '가위', 'makas'], ['🧃', 1, '마실 것', 'içecek'], ['📏', 1, '자', 'cetvel'], ['📺', 0, '텔레비전', 'televizyon'], ['🛏️', 0, '침대', 'yatak'], ['🐶', 0, '강아지', 'köpek'], ['🎮', 0, '게임기', 'oyun konsolu'], ['🛁', 0, '욕조', 'küvet'], ['🍳', 0, '프라이팬', 'tava'], ['🚲', 0, '자전거', 'bisiklet']];
+function startBag() { var g = shuffle(RBG.filter(function (x) { return x[1]; })).slice(0, 5), b = shuffle(RBG.filter(function (x) { return !x[1]; })).slice(0, 4); rgo('bag', { m: shuffle(g.concat(b)), in: [], w: -1 }); rsay('학교 갈 때 필요한 것 다섯 개를 가방에 넣어 봐!', 'Okul için gereken beş şeyi çantaya koy!'); }
+function bagTap(i) { var s = RS, x = s.m[i]; if (s.in.indexOf(i) >= 0 || s.in.length >= 5) return; if (x[1]) { s.in.push(i); s.w = -1; sndCombo(s.in.length); vib(20); rsay(x[2], x[3]); render(); if (s.in.length === 5) rlater(function () { rdone('bag', 3, 'school'); }, 1100); } else { s.w = i; sndTry(); render(); rsay('하하, 이건 집에 두고 가자!', 'Ha ha, bunu evde bırakalım!'); } }
+function rBagV() { var s = RS; return rBar('🎒 ' + L('가방 싸기', 'Çanta hazırla'), 'school', '학교에 가져갈 것을 골라 봐!', 'Okula götüreceklerini seç!') + '<div class="card center"><div class="rbagv">🎒</div><div class="rslots">' + [0, 1, 2, 3, 4].map(function (k) { return '<span class="' + (s.in[k] !== undefined ? 'on' : '') + '">' + (s.in[k] !== undefined ? s.m[s.in[k]][0] : '') + '</span>'; }).join('') + '</div></div><div class="rmem n12">' + s.m.map(function (x, i) { return '<button class="up' + (s.in.indexOf(i) >= 0 ? ' gone' : s.w === i ? ' bad' : '') + '" onclick="bagTap(' + i + ')">' + x[0] + '</button>'; }).join('') + '</div>'; }
+
+/* ---- 피아노 (떨어지지 않는 노래 타일) ---- */
+function rPiano() { return rMenu('🎹 ' + L('피아노', 'Piyano'), '', SONGS.map(function (s, i) { return [s, i]; }).filter(function (x) { return x[0].lv === 1 || ['jacq', 'jing', 'bday', 'brahms'].indexOf(x[0].id) >= 0; }).map(function (x) { return rTile(['#ffe3e3', '#fff3bf', '#d3f9d8', '#d0ebff', '#e5dbff', '#fcc2d7'][x[1] % 6], x[0].e, sname(x[0]), 'rSong(' + x[1] + ')'); })); }
+function rSong(i) { TLP.mode = 'song'; TL = { stage: 'menu' }; view = 'tiles'; tlPlay(i); }
+
+/* ---- 그림책 ---- */
+var RCAT = { fam: ['💛', '따뜻한 가족', 'Sıcacık aile'], think: ['💭', '생각이 쑥쑥', 'Düşündüren'], first: ['🐾', '첫 그림책', 'İlk kitaplar'], grow: ['🌱', '스스로 쑥쑥', 'Büyüyorum'] };
+var RSBG = { sky: 'linear-gradient(#a5d8ff,#e7f5ff 72%,#8ce99a 72%)', field: 'linear-gradient(#ffe8cc,#fff9db 64%,#c0eb75 64%)', forest: 'linear-gradient(#c3fae8,#d3f9d8 62%,#69db7c 62%)', night: 'linear-gradient(#1b1b4b,#5f3dc4 70%,#3b5b45 70%)', dark: 'linear-gradient(#495057,#868e96 74%,#5c7c5c 74%)', snow: 'linear-gradient(#bac8ff,#e7f5ff 66%,#fff 66%)', sea: 'linear-gradient(#1b1b4b 0 40%,#1864ab 40%,#0b3d66)', room: 'linear-gradient(#ffdeeb,#fff0f6 74%,#e0b48a 74%)' };
+var BLANG = lsGet('bilsem-rlang') || '';
+function bookOf(id) { return RB.filter(function (b) { return b.id === id; })[0]; }
+function rBooks() {
+  var h = rBar('📚 ' + L('림림이 그림책방', 'Rimrim\'in kitaplığı'), '');
+  ['fam', 'think', 'grow', 'first'].forEach(function (c) {
+    h += '<div class="sec"><b style="background:#7048e8">' + RCAT[c][0] + ' ' + L(RCAT[c][1], RCAT[c][2]) + '</b></div><div class="rshelf">' + RB.filter(function (b) { return b.cat === c; }).map(function (b) {
+      return '<button onclick="openBook(\'' + b.id + '\')"><span class="cv">' + (b.cr ? '<img src="books/' + b.id + '/01.jpg" alt="" loading="lazy">' : '<em style="background:' + RSBG[b.p[0][0]] + '">' + b.cv + '</em>') + (S.done['bk_' + b.id] ? '<u>⭐</u>' : '') + '</span><b>' + L(b.t[0], b.t[1]) + '</b></button>';
+    }).join('') + '</div>';
+  });
+  return h;
+}
+function openBook(id) { var bl = BLANG || S.lang; rgo('read', { id: id, i: 0, l: bl, auto: false }); bookSay(); }
+function bookLang() { RS.l = RS.l === 'ko' ? 'tr' : 'ko'; BLANG = RS.l; lsSet('bilsem-rlang', BLANG); render(); bookSay(); }
+function bookText() { var b = bookOf(RS.id), k = RS.l === 'tr' ? 1 : 0; return RS.i === 0 ? b.t[k] : RS.i <= b.p.length ? (b.cr ? b.p[RS.i - 1][1 + k] : b.p[RS.i - 1][2 + k]) : b.q[k]; }
+/* 다 읽으면 cb — 자동 넘기기용. 목소리가 없는 기기에서는 글 길이만큼 기다림 */
+function bookSay() {
+  RT++; var k = RT, x = bookText(), n = bookOf(RS.id).p.length, fin = false;
+  function next() { if (fin) return; fin = true; if (k === RT && RV === 'read' && RS.auto && RS.i < n + 1) setTimeout(function () { if (k === RT && RV === 'read' && RS.auto) bookGo(1); }, 1300); }
+  if (!S.sound) { if (RS.auto) setTimeout(next, 1500 + x.length * 110); return; }
+  try {
+    speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(x); u.lang = RS.l === 'tr' ? 'tr-TR' : 'ko-KR'; u.rate = 0.82; u.pitch = 1.1; u.onend = next; u.onerror = function () { setTimeout(next, x.length * 110); };
+    window._bu = u; speechSynthesis.speak(u);
+  } catch (e) {}
+  if (RS.auto) setTimeout(next, 4000 + x.length * 260);
+}
+function bookGo(d) { var n = bookOf(RS.id).p.length + 1, i = RS.i + d; if (i < 0 || i > n) return; RS.i = i; tone([520 + i * 12], 0.05, 'sine'); render(); bookSay(); }
+function bookAuto() { RS.auto = !RS.auto; render(); if (RS.auto) bookSay(); else { RT++; try { speechSynthesis.cancel(); } catch (e) {} } }
+function bookEnd() { var first = !S.done['bk_' + RS.id]; S.done['bk_' + RS.id] = true; rdone('book', first ? 5 : 2, 'books'); }
+function emTap(el) { el.classList.remove('jump'); void el.offsetWidth; el.classList.add('jump'); tone([600 + rnd(5) * 80], 0.08, 'triangle'); }
+function credit(b) {
+  if (!b.cr) return '<p class="rcr">' + L('글: 이 앱을 위해 새로 쓰거나, 옛이야기를 다시 쓴 이야기예요.', 'Metin: bu uygulama için yazıldı ya da eski masallardan yeniden anlatıldı.') + '</p>';
+  var u = b.lic === 'by' ? 'https://creativecommons.org/licenses/by/3.0/' : 'https://creativecommons.org/licenses/by-nc/3.0/';
+  return '<p class="rcr">' + L('글 ', 'Metin ') + b.cr[0] + ' · ' + L('그림 ', 'Resim ') + b.cr[1] + ' · ' + L('한국어 ', 'Korece ') + b.cr[2] + ' · Türkçe ' + b.cr[3] + '<br>African Storybook · Global Storybooks · <a href="' + u + '" target="_blank" rel="noopener">CC ' + b.lic.toUpperCase() + ' 3.0</a> · ' + L('5살에 맞게 글을 다듬었어요', 'Metin 5 yaşa göre sadeleştirildi') + '</p>';
+}
+function rRead() {
+  var b = bookOf(RS.id), n = b.p.length, i = RS.i, pg = i >= 1 && i <= n ? b.p[i - 1] : null, pic, last = i === n + 1;
+  if (b.cr) { var im = pg ? pg[0] : 1; pic = '<img src="books/' + b.id + '/' + ('0' + im).slice(-2) + '.jpg" alt="">'; if (pg && b.p[i]) { var pre = new Image(); pre.src = 'books/' + b.id + '/' + ('0' + b.p[i][0]).slice(-2) + '.jpg'; } }
+  else if (pg) pic = '<div class="bscene" style="background:' + RSBG[pg[0]] + '">' + pg[1].map(function (e, k) { return '<span onclick="emTap(this)" style="left:' + e[1] + '%;bottom:' + e[2] + '%;font-size:calc(var(--u)*' + e[3] + ');z-index:' + (k + 1) + '">' + e[0] + '</span>'; }).join('') + '</div>';
+  else pic = '<div class="bscene" style="background:' + RSBG[b.p[last ? n - 1 : 0][0]] + '"><span style="left:50%;bottom:24%;font-size:calc(var(--u)*150)">' + b.cv + '</span></div>';
+  return '<div class="rbar"><button class="hx" onclick="rgo(\'books\')">✕</button><button class="hs" onclick="bookLang()">' + (RS.l === 'tr' ? '🇹🇷 Türkçe' : '🇰🇷 한국어') + '</button><button class="hs' + (RS.auto ? ' pts' : '') + '" style="margin:0" onclick="bookAuto()">' + (RS.auto ? '⏸️' : '▶️') + ' ' + L('자동', 'Oto') + '</button><button class="say" onclick="bookSay()">🔊</button></div>' +
+    '<div class="rbook"><div class="bpic" id="bpic">' + pic + '</div><div class="btext' + (i === 0 ? ' t0' : '') + '">' + (last ? '<b>💬 ' + L('함께 이야기해요', 'Birlikte konuşalım') + '</b><br>' : '') + esc(bookText()) + (last ? credit(b) + '<div class="center"><button class="btn green rbtn" onclick="bookEnd()">🌟 ' + L('다 읽었어요!', 'Bitirdim!') + '</button></div>' : '') + '</div></div>' +
+    '<div class="bnav"><button onclick="bookGo(-1)" ' + (i === 0 ? 'disabled' : '') + ' aria-label="back">◀</button><span>' + (i === 0 ? '📖' : last ? '💬' : i + ' / ' + n) + '</span><button onclick="bookGo(1)" ' + (last ? 'disabled' : '') + ' aria-label="next">▶</button></div>';
+}
+(function () { var x0 = null; document.addEventListener('touchstart', function (e) { x0 = RV === 'read' && WHO === 'rim' && view === 'home' && e.touches.length === 1 && e.target.closest && e.target.closest('.rbook') ? e.touches[0].clientX : null; }, { passive: true }); document.addEventListener('touchend', function (e) { if (x0 === null || RV !== 'read') return; var d = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(d) > 60) bookGo(d < 0 ? 1 : -1); }); })();
+
+/* ---- 부모 화면: 림림이 ---- */
+function rimParent() {
+  var read = RB.filter(function (b) { return S.done['bk_' + b.id]; }).length, ck = RCK.filter(function (x, i) { return S.done['sc_' + i]; }).length;
+  function n(re) { var s = 0; Object.keys(S.hi).forEach(function (k) { if (k.indexOf('r:') === 0 && re.test(k.slice(2))) s += S.hi[k]; }); return s; }
+  var rows = [['📚', L('읽은 책', 'Okunan kitap'), read + ' / ' + RB.length], ['✅', L('혼자 할 수 있는 일', 'Tek başına yapabildikleri'), ck + ' / ' + RCK.length], ['<b>가</b>', L('한글', 'Korece harfler'), n(/^(ko|traceko)/)], ['<b>A</b>', L('영어 글자', 'İngilizce harfler'), n(/^(abc|traceabc)/)], ['<b>Ç</b>', L('튀르키예 글자', 'Türk harfleri'), n(/^(tr(?!ace)|tracetrk)/)], ['🔢', L('숫자', 'Sayılar'), n(/^(num|tracenum)/)], ['🌈', L('색·모양·생각', 'Renk · şekil · düşünme'), n(/^(color|shape|shadow|pattern|spot|mem)/)], ['🎨', L('색칠·꾸미기', 'Boyama · giydirme'), n(/^(paint|dress)/)]];
+  var road = [
+    [L('지금 ~ 봄', 'Şimdi – ilkbahar'), L('책을 하루 한 권 함께 읽기 · 가나다와 ABC를 놀이로 익히기 · 10까지 세기 · 가위질과 색칠 · 옷 입고 벗기', 'Günde bir kitap · harfleri oyunla tanıma · 10\'a kadar sayma · makas ve boyama · giyinme')],
+    [L('여름', 'Yaz'), L('자기 이름 쓰기 · 받침 없는 글자 읽기 · 5까지 더하고 빼기 · 튀르키예 글자 29개 · 화장실, 손 씻기 혼자 하기', 'Adını yazma · basit heceleri okuma · 5\'e kadar toplama-çıkarma · 29 harf · tuvalet ve el yıkama')],
+    [L('입학 전 3개월', 'Okuldan önceki 3 ay'), L('일찍 자고 일어나기 · 20분 앉아서 활동하기 · 가방 챙기기 · 학교 길 함께 걸어 보기 · 필요한 말 연습(화장실, 도와주세요)', 'Erken yatıp kalkma · 20 dakika oturarak etkinlik · çanta hazırlama · okul yolunu yürüme · gerekli cümleleri çalışma')]
+  ];
+  return '<div class="card"><b style="font-size:18px">🌷 ' + L('림림이 기록', 'Rimrim\'in kayıtları') + '</b>' + rows.map(function (r) { return '<div class="statrow">' + r[0] + ' <b>' + r[1] + '</b> ' + r[2] + (typeof r[2] === 'number' ? L('번', ' kez') : '') + '</div>'; }).join('') + '</div>' +
+    '<div class="card"><b style="font-size:18px">🎒 ' + L('초등 입학 준비 길잡이', 'İlkokula hazırlık rehberi') + '</b>' + road.map(function (r) { return '<p style="margin:10px 0 2px;font-weight:900;color:#7048e8">' + r[0] + '</p><p class="muted" style="margin:0">' + r[1] + '</p>'; }).join('') + '<p class="muted">' + L('5살은 한 번에 10~15분이면 충분해요. 글자보다 스스로 하기, 말로 표현하기, 기다리기가 먼저예요. 입학 가능 나이와 등록 날짜는 해마다 달라질 수 있으니 학교에 확인하세요.', '5 yaş için bir seferde 10-15 dakika yeter. Harflerden önce öz bakım, kendini ifade etme ve sıra bekleme gelir. Kayıt yaşı ve tarihleri için okula danışın.') + '</p></div>' +
+    '<div class="card"><b style="font-size:18px">📚 ' + L('더 많은 무료 책 (부모님용)', 'Daha çok ücretsiz kitap (ebeveyn için)') + '</b><p class="rlinks"><a href="https://global-asp.github.io/storybooks-korea" target="_blank" rel="noopener">Storybooks Korea</a><small>' + L('한국어 그림책 40권, 소리 포함', '40 Korece resimli kitap, sesli') + '</small><a href="https://www.letsreadasia.org" target="_blank" rel="noopener">Let\'s Read</a><small>' + L('아시아재단의 무료 그림책 도서관', 'Asia Foundation\'ın ücretsiz kitaplığı') + '</small><a href="https://storyweaver.org.in" target="_blank" rel="noopener">StoryWeaver</a><small>' + L('여러 나라 말로 된 무료 그림책', 'Çok dilli ücretsiz kitaplar') + '</small><a href="https://www.nlcy.go.kr" target="_blank" rel="noopener">' + L('국립어린이청소년도서관', 'Kore Ulusal Çocuk Kütüphanesi') + '</a><small>' + L('다국어 동화구연 영상', 'Çok dilli masal videoları') + '</small></p></div>';
+}
+
 /* ================= 화면 ================= */
 function greet() { var h = new Date().getHours(); return h < 11 ? t('hiMorning') : h < 18 ? t('hiDay') : t('hiEvening'); }
 function peek(id) {
@@ -1789,12 +2254,12 @@ function peek(id) {
   return { buddy: d.buddy || p.buddy, stars: st, coins: d.coins || 0, n: log.length, acc: log.length ? Math.round(ok / log.length * 100) : 0, mocks: d.mocks || [], days: (d.days || []).length };
 }
 function vWho() {
-  var h = '<div class="card center"><div class="ttl">' + t('who') + '</div><p class="muted">' + t('whoHint') + '</p></div><div class="tiles" style="grid-template-columns:repeat(2,1fr)">';
-  ['jun', 'song'].forEach(function (id) {
+  var h = '<div class="card center"><div class="ttl">' + t('who') + '</div><p class="muted">' + t('whoHint') + '</p></div><div class="tiles" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">';
+  ['jun', 'song', 'rim'].forEach(function (id) {
     var p = PROFILES[id], i = peek(id);
     h += '<button class="tile" style="background:' + p.color + ';min-height:220px;' + (WHO === id ? 'outline:4px solid #845ef7;' : '') + '" onclick="switchTo(\'' + id + '\')">' +
       '<span class="ti" style="font-size:84px">' + i.buddy + '</span><span style="font-size:30px;font-family:Jua,sans-serif;font-weight:400">' + p.name + '</span>' +
-      '<span class="ts">⭐ ' + i.stars + ' · 🪙 ' + i.coins + '</span><span class="ts" style="color:#6c7293">' + p.age + t('ageMode') + '</span></button>';
+      '<span class="ts">' + (id === 'rim' ? '' : '⭐ ' + i.stars + ' · ') + '🪙 ' + i.coins + '</span><span class="ts" style="color:#6c7293">' + p.age + t('ageMode') + '</span></button>';
   });
   h += '</div>';
   var link = '<button class="linkbar' + (FAM ? ' on' : '') + '" onclick="logOK=false;go(\'cloud\')"><span>☁️</span><div>' + (FAM ? L('자동 연동 켜짐 · 어느 기기에서든 이어져요', 'Otomatik eşitleme açık · her cihazda devam') + ' <span id="syncmsg" style="font-size:14px"></span>' : L('다른 기기에서도 이어서 하기<br><small>부모님이 한 번만 연결해 주세요 →</small>', 'Diğer cihazlarda da devam et<br><small>Ebeveyn bir kez bağlasın →</small>')) + '</div></button>';
@@ -1804,9 +2269,10 @@ function switchTo(id) {
   sndTap();
   if (pushTimer) { clearTimeout(pushTimer); pushTimer = null; localSave(); syncProfile(WHO); }
   if (sess && sess.timer) clearInterval(sess.timer);
-  sess = null; RES = null; logOK = false; world = null; tlClear(); TL = null;
+  sess = null; RES = null; logOK = false; world = null; tlClear(); TL = null; RV = ''; RS = null; RT++; try { speechSynthesis.cancel(); } catch (e) {}
   loadProfile(id); localSave();
   view = 'home'; render(); window.scrollTo(0, 0);
+  if (id === 'rim') rsay('안녕 림림아! 오늘은 뭐 하고 놀까?', 'Merhaba Rimrim! Bugün ne oynayalım?');
   pullNow();
 }
 function vHome() {
@@ -2047,7 +2513,7 @@ function tmode(m) { for (var i = 0; i < TMODES.length; i++) if (TMODES[i][0] ===
 var TLP = { mode: 'speed', cat: 'all', wlang: 'en' };
 var TL = null, TLT = [];
 function tlClear() { TLT.forEach(clearTimeout); TLT = []; if (TL) TL.run = 0; }
-function tlMenu() { tlClear(); TL = { stage: 'menu' }; render(); }
+function tlMenu() { if (WHO === 'rim') { tlClear(); TL = null; return rgo('piano'); } tlClear(); TL = { stage: 'menu' }; render(); }
 function startTiles() { sndTap(); tlClear(); TL = { stage: 'menu' }; view = 'tiles'; render(); window.scrollTo(0, 0); }
 function tlMode(m) { sndTap(); TLP.mode = m; render(); }
 function tlCat(c) { sndTap(); TLP.cat = c; render(); }
@@ -2344,7 +2810,7 @@ function vTiles() {
 }
 
 function openWorld(k) { sndTap(); world = k; view = 'world'; render(); window.scrollTo(0, 0); }
-function go(v) { sndTap(); if (v !== 'world') world = null; view = v; render(); window.scrollTo(0, 0); }
+function go(v) { sndTap(); RT++; RV = ''; RS = null; if (WHO === 'rim' && v === 'map') { v = 'home'; RV = 'books'; } if (v !== 'world') world = null; view = v; render(); window.scrollTo(0, 0); }
 
 function vLearn() {
   var g = GAMES[world];
@@ -2381,7 +2847,7 @@ function vAlbum() {
   h += '<div class="card"><div class="album">' + STICKERS.map(function (s, i) {
     return i < n ? '<button class="' + (S.buddy === s ? 'me' : '') + '" onclick="S.buddy=\'' + s + '\';save();sndOk();render()">' + s + '</button>' : '<button class="lock" disabled>❔</button>';
   }).join('') + '</div></div>';
-  return h + badgesHTML();
+  return WHO === 'rim' ? h : h + badgesHTML();
 }
 function vLib() {
   var h = '<button class="btn alt sm" onclick="go(\'home\')">' + t('back') + '</button><div class="card"><div class="ttl">📚 ' + t('tLib') + '</div></div>';
@@ -2437,17 +2903,19 @@ function vParent() {
       '<button onclick="pwKey(\'del\')" style="font-size:18px">⌫</button><button onclick="pwKey(\'0\')">0</button><button onclick="go(\'home\')" style="font-size:18px">✕</button></div><div id="pwmsg"></div></div>';
   }
   var h = '<div class="center"><button class="btn alt sm" onclick="logOK=false;go(\'home\')">🔒 ' + t('lock') + '</button></div><!--fam-->';
-  h += '<div class="card"><b style="font-size:18px">👨‍👩‍👦 ' + t('kids') + '</b>' + ['jun', 'song'].map(function (id) {
+  h += '<div class="card"><b style="font-size:18px">👨‍👩‍👦 ' + t('kids') + '</b>' + ['jun', 'song', 'rim'].map(function (id) {
     var p = PROFILES[id], i = peek(id), lm = i.mocks.length ? i.mocks[i.mocks.length - 1] : null;
     return '<div class="statrow"><b>' + i.buddy + ' ' + p.name + ' (' + p.age + t('ageMode') + ')</b><br><span class="muted">⭐ ' + i.stars + ' · ' + i.n + ' ' + L('문제', 'soru') + ' · ' + i.acc + '% · 📅 ' + i.days + L('일', ' gün') + (lm ? ' · 📝 ' + lm.s + '/' + lm.n : '') + '</span></div>';
-  }).join('') + '<button class="btn alt sm" onclick="go(\'who\')">' + t('switchKid') + '</button></div>' + ddayHTML();
+  }).join('') + '<button class="btn alt sm" onclick="go(\'who\')">' + t('switchKid') + '</button></div>' + (WHO === 'rim' ? '' : ddayHTML());
   h += '<div class="card"><b style="font-size:18px">' + NAME + '</b></div>';
+  if (WHO === 'rim') h += rimParent(); else {
   h += '<div class="card"><b style="font-size:18px">' + t('pStats') + '</b>' + ORDER.map(function (k) {
     var L2 = S.log.filter(function (e) { return e.t === k; }), n = L2.length, c = L2.filter(function (e) { return e.ok; }).length, p = n ? Math.round(c / n * 100) : 0;
     return '<div class="statrow">' + GAMES[k].e + ' <b>' + gname(k) + '</b> ' + (n ? c + '/' + n + ' (' + p + '%)' : '–') + ' · ⭐' + worldStars(k) + '/9<div class="bar"><i style="width:' + p + '%"></i></div></div>';
   }).join('') + '</div>';
   var rec = S.log.slice(-12).reverse().map(function (e) { return e.d + ' · ' + GAMES[e.t].e + ' ' + gname(e.t) + ' ' + (dispLv(e.lv) || e.lv) + ' · ' + (e.ok ? '⭕' : '❌'); }).join('<br>');
   h += '<div class="card"><b style="font-size:18px">' + t('pRecent') + '</b><p class="muted">' + (rec || t('none')) + '</p></div>';
+  }
   function sw(key, label) { return '<div class="toggle"><span>' + label + '</span><button class="sw' + (S[key] ? ' on' : '') + '" onclick="S[\'' + key + '\']=!S[\'' + key + '\'];save();render()"></button></div>'; }
   h += '<div class="card"><b style="font-size:18px">' + t('pSettings') + '</b>' + sw('openAll', t('pOpenAll')) + sw('sound', t('pSound')) + sw('tts', t('pTts')) + '</div>';
   h = h.replace('<!--fam-->', famParent());
@@ -2592,7 +3060,7 @@ function randChars(n) {
 }
 function newSyncId() { return randChars(16).replace(/(.{4})(?=.)/g, '$1-'); }
 var DEV = lsGet('bilsem-dev'); if (!DEV) { DEV = 'd' + randChars(9); lsSet('bilsem-dev', DEV); }
-var SY = { jun: { ts: '', busy: false, again: false, ver: 0, sent: 0 }, song: { ts: '', busy: false, again: false, ver: 0, sent: 0 } };
+var SY = { jun: { ts: '', busy: false, again: false, ver: 0, sent: 0 }, song: { ts: '', busy: false, again: false, ver: 0, sent: 0 }, rim: { ts: '', busy: false, again: false, ver: 0, sent: 0 } };
 function remoteId(id, st) { return FAM ? FAM + '-' + id : st.syncId; }
 function getSt(id) { return id === WHO ? S : loadState(id); }
 function putLocal(id, st) { return lsSet(PROFILES[id].key, JSON.stringify(st)); }
@@ -2639,7 +3107,7 @@ function syncOnce(id, tries, fam0) {
 function schedulePush() { SY[WHO].ver++; var id = WHO; clearTimeout(pushTimer); pushTimer = setTimeout(function () { pushTimer = null; syncProfile(id); }, 1200); syncState = 'busy'; showSync(); }
 function pushNow() { return syncProfile(WHO); }
 function pullNow() { return syncProfile(WHO); }
-function syncAll() { return Promise.all(['jun', 'song'].map(function (id) { return syncProfile(id); })); }
+function syncAll() { return Promise.all(['jun', 'song', 'rim'].map(function (id) { return syncProfile(id); })); }
 /* 화면을 끄거나 앱을 바꾸는 순간에도 저장 */
 function flushOnHide() {
   var y = SY[WHO];
@@ -2653,7 +3121,7 @@ function flushOnHide() {
 function refreshView() {
   var a = document.activeElement;
   if (a && /INPUT|TEXTAREA/.test(a.tagName)) return;
-  if (sess || CL.name || CL.pw) return;
+  if (sess || CL.name || CL.pw || (WHO === 'rim' && RV && view === 'home')) return;
   if (['home', 'who', 'map', 'album', 'world', 'plan', 'shop'].indexOf(view) >= 0) render();
   else { var c = document.getElementById('coinChip'); if (c) c.textContent = '🪙 ' + S.coins; }
 }
@@ -2663,7 +3131,7 @@ var CL = { msg: '', busy: false, offer: false, name: '', pw: '', code: '' };
 function famLink() { return location.origin + location.pathname + '#f=' + FAM.slice(4); }
 function setFam(code) {
   FAM = code; lsSet('bilsem-fam', code || null);
-  ['jun', 'song'].forEach(function (id) { SY[id].ts = ''; SY[id].ver++; });
+  ['jun', 'song', 'rim'].forEach(function (id) { SY[id].ts = ''; SY[id].ver++; });
   try { history.replaceState(null, '', location.pathname + (code ? '#f=' + code.slice(4) : '')); } catch (e) {}
 }
 function connectFam(code) {
@@ -2804,13 +3272,15 @@ function render() {
   document.getElementById('langBtn').textContent = t('lang');
   document.getElementById('coinChip').textContent = '🪙 ' + S.coins;
   document.getElementById('whoBtn').textContent = S.buddy + ' ' + NAME + ' ⇄';
-  document.body.classList.toggle('playing', !!((view === 'play' && !!sess) || (view === 'tiles' && TL && (TL.stage === 'fall' || TL.stage === 'play' || TL.stage === 'mem' || TL.stage === 'ear'))));
-  var tabs = [['home', '🏠', 'navHome'], ['map', '🗺️', 'navMap'], ['album', '🎁', 'navAlbum'], ['parent', '👨‍👩‍👦', 'navParent']];
+  document.body.classList.toggle('playing', !!((view === 'play' && !!sess) || (WHO === 'rim' && view === 'home' && /^(quiz|spot|paint|dress|order|mem|trace|bag|read)$/.test(RV)) || (view === 'tiles' && TL && (TL.stage === 'fall' || TL.stage === 'play' || TL.stage === 'mem' || TL.stage === 'ear'))));
+  var tabs = [['home', '🏠', 'navHome'], WHO === 'rim' ? ['map', '📚', 'navBooks'] : ['map', '🗺️', 'navMap'], ['album', '🎁', 'navAlbum'], ['parent', '👨‍👩‍👦', 'navParent']];
   var active = { world: 'home', learn: 'home', lib: 'home', plan: 'home', mock: 'home', play: 'map', result: 'map', tiles: 'home', shop: 'album', cloud: 'parent' }[view] || view;
+  if (WHO === 'rim' && view === 'home' && (RV === 'books' || RV === 'read')) active = 'map';
   document.getElementById('nav').innerHTML = tabs.map(function (x) { return '<button class="' + (active === x[0] ? 'on' : '') + '" onclick="if(sess&&sess.timer)clearInterval(sess.timer);sess=null;tlClear();go(\'' + x[0] + '\')"><i>' + x[1] + '</i>' + t(x[2]) + '</button>'; }).join('');
   var V = { who: vWho, home: vHome, world: vWorld, learn: vLearn, map: vMap, mock: vMock, play: vPlay, result: vResult, album: vAlbum, lib: vLib, plan: vPlan, parent: vParent, tiles: vTiles, shop: vShop, cloud: vCloud }[view] || vHome;
-  if (view === 'play' && !sess) V = vHome;
-  if (view === 'result' && !RES) V = vHome;
+  if (WHO === 'rim' && ['who', 'album', 'parent', 'tiles', 'shop', 'cloud'].indexOf(view) < 0) V = vRim;
+  if (view === 'play' && !sess && WHO !== 'rim') V = vHome;
+  if (view === 'result' && !RES && WHO !== 'rim') V = vHome;
   document.getElementById('app').innerHTML = V();
   if (view === 'tiles' && TL && TL.stage === 'fall') { fallHud(); fallMove(); if (TL.on) { var fs = document.getElementById('fstart'); if (fs) fs.style.display = 'none'; } }
   showSync();
@@ -3567,7 +4037,7 @@ vHome=function(){
  if(view==='yBase'||view==='yPlus')return play(view==='yPlus');
  return (view==='home'?homeTile():'')+oldHome();
 };
-vParent=function(){return (logOK?parent():'')+oldParent();};
+vParent=function(){return (logOK&&WHO!=='rim'?parent():'')+oldParent();};
 vPlan=function(){return homeTile()+oldPlan();};
 window.Yil52={act:act};
 })();
