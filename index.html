@@ -255,9 +255,10 @@ body.playing .wrap{padding-top:max(10px,env(safe-area-inset-top))}
 .clmsg{background:#e7f5ff;color:#1864ab;border-radius:14px;padding:11px 14px;font-weight:800;line-height:1.5;overflow-wrap:anywhere}
 .lockedtile{opacity:.5;filter:grayscale(.6)}.lockbadge{position:absolute;top:8px;right:8px;font-size:20px}
 .lockednode .ring{opacity:.45;filter:grayscale(.7)}.lockednode b{opacity:.6}
-.lockgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}@media(min-width:640px){.lockgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.locksec{margin-top:14px}.locksec>b{display:block;font-size:14px;color:#868e96;font-weight:900;margin-bottom:6px}
+.lockgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}@media(min-width:640px){.lockgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .lockrow{border:0;border-radius:18px;padding:12px 10px;text-align:left;font-weight:800;color:#fff;background:#2f9e44;box-shadow:0 4px 0 rgba(0,0,0,.12)}
-.lockrow.off{background:#e8590c}.lockrow span{display:block;font-size:26px;margin-bottom:4px}.lockrow b{display:block;font-size:14px;line-height:1.25}.lockrow small{display:block;font-size:12px;font-weight:700;opacity:.9;margin-top:2px}
+.lockrow.off{background:#e8590c}.lockrow span{display:block;font-size:26px;margin-bottom:4px}.lockrow span .rl{color:#fff;font-size:20px}.lockrow b{display:block;font-size:14px;line-height:1.25}.lockrow small{display:block;font-size:12px;font-weight:700;opacity:.9;margin-top:2px}
 .linkbar{display:flex;align-items:center;gap:12px;width:100%;border:0;border-radius:20px;padding:13px 16px;margin-bottom:14px;text-align:left;font-size:16px;font-weight:900;background:#fff3bf;color:#a65300;box-shadow:0 4px 0 #ffe066}.linkbar span{font-size:30px}.linkbar.on{background:#ebfbee;color:#2b8a3e;box-shadow:none;font-size:14px;padding:9px 14px}.linkbar.on span{font-size:20px}
 @media (max-width:480px){.top h1{display:none}.top{justify-content:space-between}}
 /* ---- 떨어지는 타일 ---- */
@@ -521,61 +522,81 @@ function ginfo(k) {
 }
 function dispLv(lv) { return PROF.lv.indexOf(lv) + 1; }
 
-/* ================= 부모님 허용 · 잠금 ================= */
+/* ================= 부모님 허용 · 잠금 (항목별) ================= */
+var LOCKITEM = {
+  tiles: ['🎹', ['음표 타일', 'Nota karoları']], mock: ['📝', ['모의 시험', 'Deneme sınavı']], shop: ['🛍️', ['꾸미기 상점', 'Süs dükkânı']],
+  book: ['📚', ['그림책방', 'Kitaplık']], spot: ['🔍', ['틀린 그림 찾기', 'Farkı bul']], colors: ['🎨', ['색칠 공부', 'Boyama']], dress: ['👗', ['공주 옷 입히기', 'Prenses giydir']], mem: ['🃏', ['짝 맞추기', 'Eşini bul']], piano: ['🎹', ['피아노', 'Piyano']],
+  color: ['🌈', ['색깔 놀이', 'Renkler']], num: ['🔢', ['숫자 놀이', 'Sayılar']], ko: ['<i class="rl">가</i>', ['한글 놀이', 'Korece harfler']], abc: ['<i class="rl">ABC</i>', ['영어 알파벳', 'İngilizce ABC']], trk: ['<i class="rl">Çç</i>', ['튀르키예 글자', 'Türk alfabesi']],
+  school: ['🎒', ['학교 갈 준비', 'Okula hazırlık']]
+};
+// 분류는 부모 화면에서 묶어 보여 주기 위한 것일 뿐, 잠금은 각 항목마다 따로 걸림
 var LOCKCAT = {
   gen: [
-    ['think', '🌲', ['사고력 놀이', 'Düşünce oyunları'], ['matrix', 'series', 'mirror', 'odd', 'cubes']],
-    ['word', '🌊', ['언어 놀이', 'Dil oyunları'], ['verbal', 'span', 'code']],
-    ['school', '🏘️', ['과목 공부', 'Ders çalışma'], ['mult', 'math', 'turk', 'sci', 'eng', 'kor', 'seq']],
-    ['music', '🎹', ['음표 타일', 'Nota karoları'], []],
-    ['mock', '📝', ['모의 시험', 'Deneme sınavı'], []],
-    ['shop', '🛍️', ['꾸미기 상점', 'Süs dükkânı'], []]
+    ['🌲', ['생각의 숲', 'Düşünce ormanı'], ['matrix', 'series', 'mirror', 'odd', 'cubes']],
+    ['🌊', ['기억의 바다', 'Hafıza denizi'], ['seq', 'verbal', 'span', 'code', 'tiles']],
+    ['🏘️', ['배움의 마을', 'Bilgi köyü'], ['mult', 'turk', 'math', 'sci', 'eng', 'kor']],
+    ['⭐', ['기타', 'Diğer'], ['mock', 'shop']]
   ],
   rim: [
-    ['book', '📚', ['그림책방', 'Kitaplık'], []],
-    ['play', '🎈', ['신나는 놀이', 'Oyunlar'], []],
-    ['letter', '✏️', ['글자 · 숫자 공부', 'Harf · sayı'], []],
-    ['school', '🎒', ['학교 갈 준비', 'Okula hazırlık'], []],
-    ['shop', '🛍️', ['꾸미기 상점', 'Süs dükkânı'], []]
+    ['📚', ['그림책 · 놀이', 'Kitap · Oyun'], ['book', 'spot', 'colors', 'dress', 'mem', 'piano']],
+    ['✏️', ['글자 · 숫자', 'Harf · sayı'], ['color', 'num', 'ko', 'abc', 'trk']],
+    ['🎒', ['학교 갈 준비', 'Okula hazırlık'], ['school']],
+    ['🛍️', ['상점', 'Dükkân'], ['shop']]
   ]
 };
-function lockCats() { return WHO === 'rim' ? LOCKCAT.rim : LOCKCAT.gen; }
-function lockInfo(cat) { return lockCats().filter(function (c) { return c[0] === cat; })[0]; }
+function lockGroups() { return WHO === 'rim' ? LOCKCAT.rim : LOCKCAT.gen; }
+function itemEmoji(id) { return GAMES[id] ? GAMES[id].e : (LOCKITEM[id] || ['❔'])[0]; }
+function itemLabel(id) { return GAMES[id] ? gname(id) : sTxt((LOCKITEM[id] || [0, [id, id]])[1]); }
 // 0=가능, 1=오늘만 잠금(아직 유효), 2=계속 잠금
-function lockState(cat) {
-  var v = (S.lock || {})[cat];
+function lockState(id) {
+  var v = (S.lock || {})[id];
   if (!v) return 0;
   if (v === 1) return 2;
   return v >= isoDay() ? 1 : 0;
 }
-function isLocked(cat) { return !!cat && lockState(cat) > 0; }
-function lockCycle(cat) {
+function isLocked(id) { return !!id && lockState(id) > 0; }
+function lockCycle(id) {
   S.lock = S.lock || {};
-  var v = S.lock[cat];
-  if (!v) S.lock[cat] = isoDay(); else if (v === 1) delete S.lock[cat]; else S.lock[cat] = 1;
+  var v = S.lock[id];
+  if (!v) S.lock[id] = isoDay(); else if (v === 1) delete S.lock[id]; else S.lock[id] = 1;
   save(); render();
 }
-function lockRow(c) {
-  var st = lockState(c[0]), lab = st === 2 ? L('계속 쉬는 중', 'Sürekli kapalı') : st === 1 ? L('오늘 쉬는 중', 'Bugün kapalı') : L('할 수 있어요', 'Açık');
-  return '<button class="lockrow ' + (st ? 'off' : 'on') + '" onclick="lockCycle(\'' + c[0] + '\')"><span>' + c[1] + '</span><b>' + sTxt(c[2]) + '</b><small>' + lab + '</small></button>';
+function lockRow(id) {
+  var st = lockState(id), lab = st === 2 ? L('계속 쉬는 중', 'Sürekli kapalı') : st === 1 ? L('오늘 쉬는 중', 'Bugün kapalı') : L('할 수 있어요', 'Açık');
+  return '<button class="lockrow ' + (st ? 'off' : 'on') + '" onclick="lockCycle(\'' + id + '\')"><span>' + itemEmoji(id) + '</span><b>' + itemLabel(id) + '</b><small>' + lab + '</small></button>';
 }
 function lockPanel() {
-  return '<div class="card"><b style="font-size:18px">🔐 ' + L('오늘 할 수 있는 것', 'Bugün izin verilenler') + '</b><p class="muted" style="margin-top:2px">' + L('눌러서 바꿔요: 할 수 있어요 → 오늘만 쉬기 → 계속 쉬기', 'Dokunarak değiştir: açık → bugün kapalı → sürekli kapalı') + '</p><div class="lockgrid">' + lockCats().map(lockRow).join('') + '</div></div>';
+  return '<div class="card"><b style="font-size:18px">🔐 ' + L('항목별로 오늘 할 수 있는 것', 'Her etkinlik için bugün izin ver') + '</b><p class="muted" style="margin-top:2px">' + L('눌러서 바꿔요: 할 수 있어요 → 오늘만 쉬기 → 계속 쉬기', 'Dokunarak değiştir: açık → bugün kapalı → sürekli kapalı') + '</p>' +
+    lockGroups().map(function (g) { return '<div class="locksec"><b>' + g[0] + ' ' + sTxt(g[1]) + '</b><div class="lockgrid">' + g[2].map(lockRow).join('') + '</div></div>'; }).join('') + '</div>';
 }
-function catOfGame(k) { if (k === 'tiles') return 'music'; var f = LOCKCAT.gen.filter(function (c) { return c[3].indexOf(k) >= 0; })[0]; return f ? f[0] : null; }
+function catOfGame(k) { return k; }
 function rimCat(v, st) {
   if (v === 'books' || v === 'read') return 'book';
-  if (v === 'spot' || v === 'paint' || v === 'dress' || v === 'mem' || v === 'piano') return 'play';
-  if (v === 'colors' || v === 'color' || v === 'num' || v === 'ko' || v === 'abc' || v === 'trk' || v === 'cards' || v === 'make' || v === 'trace') return 'letter';
-  if (v === 'order') return (st && st.k === 'day') ? 'school' : 'letter';
+  if (v === 'spot') return 'spot';
+  if (v === 'colors' || v === 'paint') return 'colors';
+  if (v === 'dress') return 'dress';
+  if (v === 'mem') return 'mem';
+  if (v === 'piano') return 'piano';
+  if (v === 'cards' || v === 'trace') return (st && st.k) || null;
+  if (v === 'make') return 'ko';
+  if (v === 'order') return (st && st.k === 'day') ? 'school' : ((st && st.k) || null);
   if (v === 'school' || v === 'check' || v === 'bag') return 'school';
+  if (v === 'color' || v === 'num' || v === 'ko' || v === 'abc' || v === 'trk') return v;
   return null;
 }
-function rqCat(kind) { return kind === 'hello' ? 'school' : 'letter'; }
+function rqCat(kind) {
+  if (/^color/.test(kind) || kind === 'shape' || kind === 'shadow' || kind === 'pattern') return 'color';
+  if (/^num/.test(kind)) return 'num';
+  if (/^ko/.test(kind)) return 'ko';
+  if (/^abc/.test(kind)) return 'abc';
+  if (/^tr/.test(kind)) return 'trk';
+  if (kind === 'hello') return 'school';
+  return null;
+}
 var LOCKMSG = '';
-function lockBlocked(cat) {
-  var c = lockInfo(cat);
-  LOCKMSG = c ? L('지금은 "' + c[2][0] + '" 시간이 아니에요. 부모님이 쉬는 시간으로 정했어요!', '"' + c[2][1] + '" şu an kapalı. Ebeveynin dinlenme zamanı yaptı!') : '';
+function lockBlocked(id) {
+  var lab = itemLabel(id).replace(/<[^>]*>/g, '');
+  LOCKMSG = L('지금은 "' + lab + '" 시간이 아니에요. 부모님이 쉬는 시간으로 정했어요!', '"' + lab + '" şu an kapalı. Ebeveynin dinlenme zamanı yaptı!');
   sndTry(); try { speechSynthesis.cancel(); } catch (e) {} render(); window.scrollTo(0, 0);
 }
 function lockMsgHTML() { if (!LOCKMSG) return ''; var m = LOCKMSG; LOCKMSG = ''; return '<p class="clmsg">🔒 ' + m + '</p>'; }
@@ -1763,7 +1784,7 @@ function vMap() {
     h += '<div class="sec"><b style="background:#495057">' + sTxt(R.n) + '</b></div><div class="isle" style="height:' + H + 'px;background:' + R.bg + '"><svg viewBox="0 0 100 ' + H + '" preserveAspectRatio="none"><path d="' + d + '" fill="none" stroke="#fff" stroke-width="7" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-dasharray="2 15"/></svg>';
     R.w.forEach(function (k, i) {
       var tile = k === 'tiles', g = tile ? { e: '🎹', c: '#f76707', bg: '#ffe8cc' } : GAMES[k], w = tile ? 0 : worldStars(k);
-      var cat = tile ? 'music' : catOfGame(k), lk = isLocked(cat), go2 = tile ? 'startTiles()' : 'openWorld(\'' + k + '\')';
+      var cat = tile ? 'tiles' : catOfGame(k), lk = isLocked(cat), go2 = tile ? 'startTiles()' : 'openWorld(\'' + k + '\')';
       h += '<button class="node' + (lk ? ' lockednode' : '') + '" style="left:' + pts[i][0] + '%;top:' + pts[i][1] + 'px;--c:' + g.c + ';--bg:' + g.bg + ';--p:' + (tile ? 0 : Math.round(w / 9 * 360)) + 'deg" onclick="' + (lk ? "lockBlocked('" + cat + "')" : go2) + '"><span class="ring"><span>' + g.e + '</span></span><b>' + (tile ? L('음표 타일', 'Nota Karoları') : gname(k)) + '</b>' + (lk ? '<small>🔒</small>' : tile ? '' : '<small>⭐ ' + w + '/9</small>') + (!lk && w === 9 ? '<u>🚩</u>' : '') + (last === k ? '<s>' + S.buddy + '</s>' : '') + '</button>';
     });
     h += '</div>';
@@ -1925,11 +1946,11 @@ function vRim() {
   var m = S.mission.d === isoDay() ? (S.mission.k || {}) : {}, read = RB.filter(function (b) { return S.done['bk_' + b.id]; }).length;
   function goal(k, e, lab, go, cat) { var lk = cat && isLocked(cat); return '<button class="' + (m[k] ? 'on' : '') + (lk ? ' lockedtile' : '') + '" onclick="' + (lk ? "lockBlocked('" + cat + "')" : go) + '"><span>' + (lk ? '🔒' : m[k] ? '✅' : e) + '</span>' + lab + '</button>'; }
   var h = lockMsgHTML() + '<div class="hero rhero" style="' + wearBg() + '"><div class="buddy" onclick="sndTap();rsay(\'안녕 림림아! 오늘은 뭐 하고 놀까?\',\'Merhaba Rimrim! Bugün ne oynayalım?\')">' + dressed(64) + '</div><div style="flex:1"><p class="hello">' + greet() + '</p><div class="stats"><span class="stat">🪙 ' + S.coins + '</span><span class="stat">🎁 ' + stickerCount() + '</span><span class="stat">📚 ' + read + '</span></div></div></div>';
-  h += '<div class="card rgoal"><b>🌟 ' + L('오늘의 세 가지', 'Bugünün üç işi') + '</b><div>' + goal('book', '📚', L('책 한 권', 'Bir kitap'), "rgo('books')", 'book') + goal('letter', '✏️', L('글자·숫자', 'Harf · sayı'), "rgo('ko')", 'letter') + goal('play', '🎈', L('신나는 놀이', 'Oyun'), 'startSpot()', 'play') + '</div></div>';
+  h += '<div class="card rgoal"><b>🌟 ' + L('오늘의 세 가지', 'Bugünün üç işi') + '</b><div>' + goal('book', '📚', L('책 한 권', 'Bir kitap'), "rgo('books')", 'book') + goal('letter', '✏️', L('글자·숫자', 'Harf · sayı'), "rgo('ko')", 'ko') + goal('play', '🎈', L('신나는 놀이', 'Oyun'), 'startSpot()', 'spot') + '</div></div>';
   h += '<button class="rbig' + (isLocked('book') ? ' lockedtile' : '') + '" onclick="' + (isLocked('book') ? "lockBlocked('book')" : "rgo('books')") + '"><span>📚</span><div><b>' + L('림림이 그림책방', 'Rimrim\'in kitaplığı') + '</b><small>' + (isLocked('book') ? '🔒 ' + L('오늘은 쉬어요', 'Bugün kapalı') : L('그림책 ' + RB.length + '권 · 읽어 주는 책', RB.length + ' resimli, sesli kitap')) + '</small></div></button>';
-  h += '<div class="rtiles">' + rTile('#ffe3e3', '🔍', L('틀린 그림 찾기', 'Farkı bul'), 'startSpot()', null, 'play') + rTile('#fff3bf', '🎨', L('색칠 공부', 'Boyama'), "rgo('colors')", null, 'play') + rTile('#fcc2d7', '👗', L('공주 옷 입히기', 'Prenses giydir'), 'startDress()', null, 'play') + rTile('#d0ebff', '🃏', L('짝 맞추기', 'Eşini bul'), 'startMem()', null, 'play') +
-    rTile('#e5dbff', '🌈', L('색깔 놀이', 'Renkler'), "rgo('color')", null, 'letter') + rTile('#d3f9d8', '🔢', L('숫자 놀이', 'Sayılar'), "rgo('num')", null, 'letter') + rTile('#ffe8cc', '<i class="rl">가</i>', L('한글 놀이', 'Korece harfler'), "rgo('ko')", null, 'letter') + rTile('#c5f6fa', '<i class="rl">ABC</i>', L('영어 알파벳', 'İngilizce ABC'), "rgo('abc')", null, 'letter') +
-    rTile('#ffd8a8', '<i class="rl">Çç</i>', L('튀르키예 글자', 'Türk alfabesi'), "rgo('trk')", null, 'letter') + rTile('#b2f2bb', '🎒', L('학교 갈 준비', 'Okula hazırlık'), "rgo('school')", null, 'school') + rTile('#eebefa', '🎹', L('피아노', 'Piyano'), "rgo('piano')", null, 'play') + rTile('#ffec99', '🛍️', L('꾸미기 상점', 'Süs dükkânı'), "go('shop')", null, 'shop') + '</div>';
+  h += '<div class="rtiles">' + rTile('#ffe3e3', '🔍', L('틀린 그림 찾기', 'Farkı bul'), 'startSpot()', null, 'spot') + rTile('#fff3bf', '🎨', L('색칠 공부', 'Boyama'), "rgo('colors')", null, 'colors') + rTile('#fcc2d7', '👗', L('공주 옷 입히기', 'Prenses giydir'), 'startDress()', null, 'dress') + rTile('#d0ebff', '🃏', L('짝 맞추기', 'Eşini bul'), 'startMem()', null, 'mem') +
+    rTile('#e5dbff', '🌈', L('색깔 놀이', 'Renkler'), "rgo('color')", null, 'color') + rTile('#d3f9d8', '🔢', L('숫자 놀이', 'Sayılar'), "rgo('num')", null, 'num') + rTile('#ffe8cc', '<i class="rl">가</i>', L('한글 놀이', 'Korece harfler'), "rgo('ko')", null, 'ko') + rTile('#c5f6fa', '<i class="rl">ABC</i>', L('영어 알파벳', 'İngilizce ABC'), "rgo('abc')", null, 'abc') +
+    rTile('#ffd8a8', '<i class="rl">Çç</i>', L('튀르키예 글자', 'Türk alfabesi'), "rgo('trk')", null, 'trk') + rTile('#b2f2bb', '🎒', L('학교 갈 준비', 'Okula hazırlık'), "rgo('school')", null, 'school') + rTile('#eebefa', '🎹', L('피아노', 'Piyano'), "rgo('piano')", null, 'piano') + rTile('#ffec99', '🛍️', L('꾸미기 상점', 'Süs dükkânı'), "go('shop')", null, 'shop') + '</div>';
   return h;
 }
 function rDoneV() {
@@ -2370,7 +2391,7 @@ function vHome() {
     tile('#ffe3e3', '📝', t('tMock'), "go('mock')", S.mocks.length ? (S.mocks[S.mocks.length - 1].s + '/' + S.mocks[S.mocks.length - 1].n) : '', null, 'mock') +
     tile('#e5dbff', GAMES[rec].e, t('tRec'), "openWorld('" + rec + "')", gname(rec), 'NEW', catOfGame(rec)) + '</div>';
   h += sec('#7048e8', t('secThink')) + '<div class="tiles">' + ['matrix', 'series', 'mirror', 'odd', 'cubes'].map(gtile).join('') + '</div>';
-  h += sec('#f76707', t('secWord')) + '<div class="tiles">' + ['verbal', 'span', 'code'].map(gtile).join('') + tile('#ffe8cc', '🎹', L('음표 타일', 'Nota Karoları'), 'startTiles()', L('타일이 떨어져요!', 'Karolar düşüyor!'), '🎵', 'music') + '</div>';
+  h += sec('#f76707', t('secWord')) + '<div class="tiles">' + ['verbal', 'span', 'code'].map(gtile).join('') + tile('#ffe8cc', '🎹', L('음표 타일', 'Nota Karoları'), 'startTiles()', L('타일이 떨어져요!', 'Karolar düşüyor!'), '🎵', 'tiles') + '</div>';
   h += sec('#0ca678', t('secSchool')) + '<div class="tiles">' + ['turk', 'math', 'sci', 'eng', 'kor', 'mult', 'seq'].map(gtile).join('') + tile('#d0ebff', '📚', t('tLib'), "go('lib')") + '</div>';
   h += sec('#1c7ed6', t('secMine')) + '<div class="tiles">' + tile('#fcc2d7', '🎁', L('스티커·배지', 'Çıkartma · rozet'), "go('album')") + tile('#fff3bf', '🛍️', L('꾸미기 상점', 'Süs dükkânı'), "go('shop')", '🪙 ' + S.coins, null, 'shop') + tile('#d3f9d8', '📅', t('tPlan'), "go('plan')") + tile('#e9ecef', '👨‍👩‍👦', t('navParent'), "go('parent')", '🔒') + '</div>';
   return h;
@@ -2592,7 +2613,7 @@ var TLP = { mode: 'speed', cat: 'all', wlang: 'en' };
 var TL = null, TLT = [];
 function tlClear() { TLT.forEach(clearTimeout); TLT = []; if (TL) TL.run = 0; }
 function tlMenu() { if (WHO === 'rim') { tlClear(); TL = null; return rgo('piano'); } tlClear(); TL = { stage: 'menu' }; render(); }
-function startTiles() { if (isLocked('music')) { lockBlocked('music'); return; } sndTap(); tlClear(); TL = { stage: 'menu' }; view = 'tiles'; render(); window.scrollTo(0, 0); }
+function startTiles() { if (isLocked('tiles')) { lockBlocked('tiles'); return; } sndTap(); tlClear(); TL = { stage: 'menu' }; view = 'tiles'; render(); window.scrollTo(0, 0); }
 function tlMode(m) { sndTap(); TLP.mode = m; render(); }
 function tlCat(c) { sndTap(); TLP.cat = c; render(); }
 function tlLang(l) { sndTap(); TLP.wlang = l; render(); }
