@@ -4128,6 +4128,159 @@ vPlan=function(){return homeTile()+oldPlan();};
 window.Yil52={act:act};
 })();
 
+/* 림림이 놀이터 · 유아 놀이 교실 */
+(function () {
+  'use strict';
+  const tracks = [
+    ['talk','💬','듣고 말하기','Dinle ve anlat','#ffe3e3'],
+    ['math','🔢','수와 규칙','Sayı ve örüntü','#d3f9d8'],
+    ['science','🔎','과학 탐험','Fen keşfi','#d0ebff'],
+    ['social','🤝','마음과 친구','Duygular ve arkadaşlık','#ffdeeb'],
+    ['health','👟','몸과 생활','Hareket ve sağlık','#fff3bf'],
+    ['art','🎨','미술 작업실','Sanat atölyesi','#e5dbff'],
+    ['beat','🥁','리듬과 움직임','Ritim ve hareket','#ffe8cc'],
+    ['count','🍎','하나씩 세기','Tek tek say','#c5f6fa']
+  ];
+  const cards = [["talk","🐈","고양이가 의자 아래 숨었어요. 어디에 있을까요?","Kedi sandalyenin altına saklandı. Nerede?","아래·위·옆","Altında·Üstünde·Yanında","아래에 있어요.","Sandalyenin altında.","인형을 의자 위와 아래에 놓고 어디인지 말해 봐요.","Oyuncağı sandalyenin üstüne ve altına koy. Nerede olduğunu söyle."],["talk","☔","비가 오자 수나는 우산을 폈어요. 왜 폈을까요?","Yağmur başlayınca Suna şemsiyesini açtı. Neden?","젖지 않으려고·자려고·노래하려고","Islanmamak için·Uyumak için·Şarkı söylemek için","우산은 빗방울을 막아 줘요.","Şemsiye yağmurdan korur.","비 오는 모습을 흉내 내며 이야기를 한 문장 더 만들어 봐요.","Yağmuru canlandır. Öyküye bir cümle ekle."],["talk","🦶","‘발’과 첫소리가 같은 말은?","Hangi sözcük “bal” ile aynı sesle başlar?","별·달·손","Bebek·Elma·Top","발과 별은 ㅂ으로 시작해요.","Bal ve bebek b sesiyle başlar.","같은 소리로 시작하는 말을 하나 더 찾아 말해 봐요.","Aynı sesle başlayan bir sözcük daha söyle."],["talk","📦","아다가 상자를 열었어요. 그 뒤에 공을 꺼냈어요. 먼저 한 일은?","Ada kutuyu açtı. Sonra topu çıkardı. Önce ne yaptı?","상자 열기·공 꺼내기·문 닫기","Kutuyu açtı·Topu çıkardı·Kapıyı kapattı","상자를 연 다음 공을 꺼냈어요.","Topu çıkarmadan önce kutuyu açtı.","빈 상자로 두 동작을 해 보고 순서를 말해요.","Boş bir kutuyla iki hareketi yap ve sırasını anlat."],["math","🔵 🔴 🔵 🔴 🔵","다음에 올 색은?","Sırada hangi renk var?","빨강·파랑·노랑","Kırmızı·Mavi·Sarı","파랑, 빨강이 반복돼요.","Mavi ve kırmızı sırayla tekrarlanıyor.","큰 물건 두 종류로 번갈아 줄을 만들어 봐요.","İki çeşit büyük nesneyi sırayla diz."],["math","🍎 🍐 🍎 🍎 🍐","사과는 모두 몇 개일까요?","Kaç elma var?","3·2·5","3·2·5","사과만 하나씩 세면 세 개예요.","Yalnız elmaları sayınca üç tane var.","큰 블록 다섯 개 중 두 개를 옆으로 옮기고 남은 블록을 세어요.","Beş büyük bloktan ikisini yana al. Kalanları say."],["math","🐢 🐇 🐈","거북이 다음에 바로 오는 동물은?","Kaplumbağanın hemen ardından hangi hayvan geliyor?","토끼·고양이·거북이","Tavşan·Kedi·Kaplumbağa","거북이, 토끼, 고양이 순서예요.","Sıra kaplumbağa, tavşan, kedi.","장난감 세 개를 놓고 첫째와 마지막을 말해요.","Üç oyuncak diz. İlk ve son oyuncağı söyle."],["math","🔶 🔶 🔵 🔶","셋과 모양이 다른 하나는?","Üçünden farklı olan şekil hangisi?","🔵·🔶·둘 다","🔵·🔶·İkisi de","동그라미는 하나뿐이에요.","Yalnız bir tane daire var.","원을 닮은 물건과 모서리가 있는 물건을 찾아요.","Daireye benzeyen bir nesne ve köşeli bir nesne bul."],["science","🧊","얼음을 그릇에 두었더니 녹았어요. 무엇이 됐을까요?","Kâsedeki buz eridi. Neye dönüştü?","물·모래·돌","Su·Kum·Taş","얼음이 녹으면 물이 돼요.","Buz eriyince su olur.","어른과 그릇 위의 얼음을 지켜보고 물이 어디에 생기는지 말해요.","Bir yetişkinle kâsedeki buzu gözle. Suyun nerede oluştuğunu söyle."],["science","☀️ 🌳","햇빛을 나무가 가리면 나무 아래에 무엇이 생길까요?","Ağaç güneş ışığını engellerse altında ne oluşur?","그림자·눈·무지개","Gölge·Kar·Gökkuşağı","빛이 가려진 자리에 그림자가 생겨요.","Işığın engellendiği yerde gölge oluşur.","벽 앞에서 손 모양을 바꾸며 손 그림자를 관찰해요.","Duvarın önünde elinin şeklini değiştir. Gölgesini gözle."],["science","🎐","나뭇잎이 흔들려요. 볼 수는 없지만 무엇이 잎을 움직일까요?","Yapraklar sallanıyor. Görmesek de onları ne hareket ettirir?","바람·돌·흙","Rüzgâr·Taş·Toprak","바람은 움직이는 공기예요.","Rüzgâr hareket eden havadır.","종이부채로 큰 종이 조각을 살짝 움직여 봐요.","Kâğıt yelpazeyle büyük bir kâğıt parçasını hafifçe hareket ettir."],["science","🐌 🪨","시간이 지나면 자라는 것은?","Hangisi zamanla büyür?","달팽이·돌·장난감 자동차","Salyangoz·Taş·Oyuncak araba","달팽이는 살아 있는 동물이에요.","Salyangoz canlı bir hayvandır.","집 근처에서 살아 있는 것 하나를 찾아 그림을 그려요.","Yakınında bir canlı bul ve resmini çiz."],["social","🧩","친구도 같은 퍼즐을 하고 싶대요. 함께 놀려면?","Arkadaşın da aynı yapbozla oynamak istiyor. Birlikte ne yapabilirsiniz?","번갈아 놓기·가져가 숨기기·퍼즐 밀기","Sırayla parça koymak·Alıp saklamak·Yapbozu itmek","차례를 나누면 둘 다 놀 수 있어요.","Sırayla oynarsanız ikiniz de katılırsınız.","어른과 블록 하나씩 번갈아 쌓아 봐요.","Bir yetişkinle sırayla birer blok koy."],["social","🤝","새 친구를 놀이에 들이고 싶어요. 무슨 말을 할까요?","Yeni arkadaşını oyuna katmak istiyorsun. Ne dersin?","같이 놀래?·나만 할 거야·저리 가","Birlikte oynayalım mı?·Yalnız ben oynayacağım·Uzaklaş","함께하자는 말로 초대할 수 있어요.","Birlikte oynamayı önererek davet edebilirsin.","인형에게 두 언어 중 편한 말로 같이 놀자고 해요.","Oyuncağına istediğin dilde birlikte oynamayı öner."],["social","😟","친구가 만든 탑이 무너져 속상해해요. 어떤 말을 하면 좋을까요?","Arkadaşın kulesi yıkılınca üzülüyor. Ne diyebilirsin?","같이 다시 쌓을까?·웃어도 돼?·내가 또 무너뜨릴게","Birlikte yeniden yapalım mı?·Sana güleyim mi?·Bir daha yıkacağım","친구에게 도움을 제안할 수 있어요.","Arkadaşına yardım etmeyi önerebilirsin.","‘나는 속상해’를 말하고 어떤 도움이 좋은지 이야기해요.","“Üzüldüm” de. Nasıl bir yardım istediğini söyle."],["social","🖍️","친구의 색연필을 쓰고 싶어요. 먼저 할 일은?","Arkadaşının boya kalemini kullanmak istiyorsun. Önce ne yaparsın?","써도 되는지 묻기·몰래 가져가기·책상 아래 숨기기","İzin istemek·Gizlice almak·Sıranın altına saklamak","친구의 물건은 먼저 허락을 받아요.","Başkasının eşyasını kullanmadan önce izin iste.","‘빌려도 돼?’와 ‘고마워’를 역할 놀이로 말해요.","“Ödünç alabilir miyim?” ve “Teşekkür ederim” sözlerini canlandır."],["health","🧼","밥 먹기 전에 손이 더러워요. 어떻게 할까요?","Yemekten önce ellerin kirli. Ne yaparsın?","물과 비누로 씻기·옷에 닦기·그대로 먹기","Su ve sabunla yıkamak·Giysiye silmek·Öylece yemek","비누로 손가락 사이까지 씻어요.","Parmak aralarını da sabunla yıka.","손 씻는 동작을 천천히 보여 줘요.","El yıkama hareketlerini yavaşça göster."],["health","🚦","어른과 횡단보도 앞에 섰어요. 보행자 빨간불이에요. 어떻게 할까요?","Bir yetişkinle yaya geçidindesin. Yaya ışığı kırmızı. Ne yaparsın?","인도에서 기다리기·뛰어서 건너기·차도로 내려가기","Kaldırımda beklemek·Koşarak geçmek·Yola inmek","빨간불에는 어른과 인도에서 기다려요.","Kırmızı ışıkta yetişkinle kaldırımda bekle.","집에서 빨강에는 멈추고 초록에는 한 걸음 가는 놀이를 해요.","Evde kırmızıda durup yeşilde bir adım atma oyunu oyna."],["health","🤧","기침이 나고 휴지가 없어요. 어디에 가리고 기침할까요?","Öksürüyorsun ve mendilin yok. Ağzını neyle kapatırsın?","팔꿈치 안쪽·손등·아무것도 없이","Dirseğin içiyle·Elinin üstüyle·Hiç kapatmadan","팔꿈치 안쪽으로 입과 코를 가려요.","Ağzını ve burnunu dirseğinin içiyle kapat.","팔을 접어 가리는 동작을 한 번 천천히 해 봐요.","Kolunu büküp kapatma hareketini yavaşça yap."],["health","👟","신발 끈이 풀렸어요. 걷기 전에 어떻게 할까요?","Ayakkabı bağın çözüldü. Yürümeden önce ne yaparsın?","멈춰서 묶거나 도움받기·더 빨리 걷기·끈을 밟기","Durup bağlamak ya da yardım istemek·Daha hızlı yürümek·Bağın üstüne basmak","멈추고 정리하면 끈을 밟지 않아요.","Durup bağı bağlarsan üstüne basmazsın.","신발을 벗고 끈을 어른과 천천히 묶어 봐요.","Ayakkabıyı çıkar ve bir yetişkinle bağını yavaşça bağla."],["art","🔴 🟡","빨간 물감과 노란 물감을 섞으면 어떤 색이 될까요?","Kırmızı ve sarı boyayı karıştırınca hangi renk oluşur?","주황·파랑·보라","Turuncu·Mavi·Mor","두 물감을 섞으면 보통 주황이 돼요.","Bu iki boya karışınca genellikle turuncu olur.","종이에 빨강과 노랑을 칠하고 두 색이 만나는 곳을 관찰해요.","Kâğıtta kırmızı ile sarıyı karıştır. Birleştikleri yeri gözle."],["art","☁️ 〰️","구름을 부드러운 곡선으로 그리고 싶어요. 어떤 선을 쓸까요?","Bulutu yumuşak, eğri bir çizgiyle çizmek istiyorsun. Hangisini seçersin?","〰️·┈·╳","〰️·┈·╳","물결선은 굽은 선이에요.","Dalgalı çizgi eğridir.","손가락으로 공중에 큰 구름을 그려 봐요.","Parmağınla havaya büyük bir bulut çiz."],["art","🟪 🟨","종이 조각을 겹쳐 붙여 그림을 만들어요. 어떤 활동일까요?","Kâğıt parçalarını üst üste yapıştırarak resim yapıyorsun. Bu hangi etkinlik?","콜라주·박수·달리기","Kolaj·Alkış·Koşu","여러 재료를 붙여 만드는 그림을 콜라주라고 해요.","Parçaları yapıştırarak oluşturulan resme kolaj denir.","종이를 손으로 찢어 나무 모양을 만들어 봐요.","Kâğıdı elinle yırt. Parçalarla bir ağaç yap."],["art","⬜","빈 종이에 긴 선을 그리고 싶어요. 끝이 가장 멀리 떨어진 것은?","Kâğıda uzun bir çizgi çizmek istiyorsun. Uçları en uzak olan hangisi?","━━━━━━·━━·━━━━","━━━━━━·━━·━━━━","나란히 보면 첫 선이 가장 길어요.","Yan yana bakınca altı çizgilik olan en uzundur.","종이에 짧은 길과 긴 길을 그리고 손가락으로 따라가요.","Kâğıda kısa ve uzun iki yol çiz. Parmağınla yolları izle."]];
+  const rhythms = ['● ○','● ● ○','● ○ ●','● ○ ○ ●','● ● ○ ●','● ○ ● ○','● ○ ○ ● ●','● ● ○ ● ○'].map(p=>p.split(' '));
+  const sounds = [['톡','Tok','●'], ['짝','Şak','○']];
+  const key = (tag,index) => 'rim_playroom_v1_'+tag+'_'+index;
+  const done = (tag,index) => !!S.done[key(tag,index)];
+  const pick = (tag) => tracks.find(t=>t[0]===tag);
+  const word = (ko,tu) => L(ko,tu);
+  const button = (label,action,cls='btn alt rbtn') => '<button type="button" class="'+cls+'" onclick="'+action+'" style="min-height:54px;white-space:normal;margin:4px">'+esc(label)+'</button>';
+  const card = html => '<section class="card rq center">'+html+'</section>';
+  const info = text => '<p class="rask">'+esc(text)+'</p>';
+  const order = () => shuffle([0,1,2]);
+  const room = 'rim_playroom';
+  const list = (tag) => {
+    if(tag==='count')return Array.from({length:10},(_,i)=>i+1);
+    if(tag==='beat')return rhythms;
+    return cards.filter(r=>r[0]===tag);
+  };
+  function say(text) { speak(text,tr()?'tr-TR':'ko-KR'); }
+  function menu() {
+    return rBar(word('놀이 교실','Oyun atölyesi'),'')+
+      card(info(word('하나 골라 놀아요','Oynamak için birini seç')))+
+      '<div class="rtiles">'+tracks.map(([tag,e,ko,tu,bg])=>rTile(bg,e,word(ko,tu),"RimPlay.open('"+tag+"')",
+      list(tag).filter((_,i)=>done(tag,i)).length+'/'+list(tag).length)).join('')+'</div>';
+  }
+  function open(tag) {
+    if(WHO!=='rim'||!pick(tag))return;
+    rgo(room,{tag});
+  }
+  function start(index) {
+    if(WHO!=='rim'||RV!==room||!RS||!pick(RS.tag)||!Number.isInteger(index)||!list(RS.tag)[index])return;
+    const tag=RS.tag;
+    rgo(room,{tag,index,order:order(),bad:[],step:0,hint:false,solved:false});
+  }
+  function mark() {
+    if(!RS.solved) {
+      RS.solved=true;
+      S.done[key(RS.tag,RS.index)]=1;
+      save();
+      sndOk();
+    }
+    render();
+  }
+  function layout(stem,ask,control,result='') {
+    const t=pick(RS.tag);
+    return rBar(word(t[2],t[3]),'')+card(stem+info(ask)+button(word('🔊 들어요','🔊 Dinle'),'RimPlay.listen()')+control+result+
+      '<p>'+button(word('다른 놀이','Başka bir oyun'),"RimPlay.open('"+RS.tag+"')")+'</p>');
+  }
+  function reward(hint,offline) {
+    return '<div aria-live="polite">'+info('🌟 '+word('해냈어요!','Başardın!'))+'<p>'+esc(hint)+'</p><p>'+esc(offline)+'</p></div>'+
+      button(word('💬 다음 활동 듣기','💬 Etkinliği dinle'),'RimPlay.offline()')+
+      (RS.index+1<list(RS.tag).length?button(word('다음 놀이','Sonraki oyun'),'RimPlay.start('+(RS.index+1)+')','btn green rbtn'):'');
+  }
+  function content() {
+    const {tag,index}=RS;
+    if(tag==='count'){
+      const n=index+1;
+      return {ask:word('사과가 몇 개예요?','Kaç elma var?'), answer:String(n),
+        offline:word('큰 물건을 하나씩 짚으면서 세어 봐요.','Büyük nesneleri tek tek göstererek say.')};
+    }
+    if(tag==='beat')return {ask:word('리듬을 듣고 그림 순서대로 눌러요.','Ritmi dinle ve işaretlere sırayla dokun.'),
+      answer:word('두 소리를 순서대로 따라 했어요.','İki sesi doğru sırayla çıkardın.'),
+      offline:word('같은 리듬을 무릎과 손뼉으로 따라 해요.','Aynı ritmi dizlerine vurarak ve alkışlayarak tekrarla.')};
+    const r=list(tag)[index];
+    return {ask:word(r[2],r[3]),choices:word(r[4],r[5]).split('·'),answer:word(r[6],r[7]),offline:word(r[8],r[9]),emoji:r[1]};
+  }
+  function renderRoom() {
+    if(!RS||!RS.tag)return menu();
+    const {tag,index,solved,hint}=RS, t=pick(tag);
+    if(index===undefined)return rBar(word(t[2],t[3]),'')+
+      card(button(word('모든 영역 보기','Tüm alanlar'),"rgo('"+room+"')"))+
+      '<div class="rtiles">'+list(tag).map((a,i)=>rTile(t[4],tag==='count'?'🍎':tag==='beat'?'🥁':a[1],word((i+1)+'번 놀이',(i+1)+'. oyun'),
+        'RimPlay.start('+i+')',done(tag,i)?'✓':'')).join('')+'</div>';
+    const c=content();
+    const note=hint&&!solved?'<p role="status">'+esc(word('천천히 다시 해 봐요.','Yavaşça bir daha dene.'))+'</p>':'';
+    let picture='',controls='';
+    if(tag==='count'){
+      const n=index+1;
+      picture='<div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:360px;margin:0 auto">'+Array.from({length:n},(_,i)=>
+        '<button type="button" aria-pressed="'+(i<RS.step)+'" aria-label="'+esc(word('사과 ','Elma ')+(i+1))+'" onclick="RimPlay.tap('+i+')" style="border:0;border-radius:12px;background:'+(i<RS.step?'#b2f2bb':'#fff3bf')+';font-size:clamp(23px,7vw,40px);height:54px;margin:3px">🍎</button>').join('')+'</div>';
+      if(!solved)controls='<div class="opts ropts">'+RS.order.map(i=>button(String([n,n+1,n===1?3:n-1][i]),'RimPlay.choose('+i+')','opt')).join('')+'</div>';
+    }else if(tag==='beat'){
+      picture='<div style="font-size:clamp(26px,8vw,53px);letter-spacing:.17em;color:#5f3dc4">'+rhythms[index].map((symbol,i)=>'<span style="color:'+(i<RS.step?'#087f5b':'inherit')+'">'+symbol+'</span>').join('')+'</div>';
+      if(!solved)controls=sounds.map((a,i)=>button(a[2]+' '+word(a[0],a[1]),'RimPlay.beat('+i+')')).join('');
+    }else{
+      picture='<div style="font-size:clamp(28px,8vw,68px);line-height:1.3">'+esc(c.emoji)+'</div>';
+      if(!solved)controls='<div class="opts ropts txt">'+RS.order.map(i=>'<div style="display:flex;align-items:center;gap:5px">'+
+        '<button type="button" class="opt'+(RS.bad.includes(i)?' bad':'')+'" style="min-height:54px;flex:1" onclick="RimPlay.choose('+i+')" '+(RS.bad.includes(i)?'disabled':'')+'>'+esc(c.choices[i])+'</button>'+
+        '<button type="button" class="btn alt" style="min-height:52px;min-width:48px" aria-label="'+esc(word('보기 듣기','Seçeneği dinle'))+'" onclick="RimPlay.option('+i+')">🔊</button></div>').join('')+'</div>';
+    }
+    return layout(picture,c.ask,controls,solved?reward(c.answer,c.offline):note);
+  }
+  const ready=()=>WHO==='rim'&&RV===room&&RS&&pick(RS.tag)&&Number.isInteger(RS.index);
+  const playTone = i => tone([i?660:330],0.14,'sine');
+  window.RimPlay={
+    open,start,
+    choose(i){
+      if(!ready()||RS.solved||RS.tag==='beat'||![0,1,2].includes(i))return;
+      if(i===0)mark();
+      else {RS.hint=true;if(RS.tag!=='count'&&!RS.bad.includes(i))RS.bad.push(i);sndTry();render();}
+    },
+    tap(i){
+      if(!ready()||RS.tag!=='count'||RS.solved||i!==RS.step)return;
+      RS.step++;
+      say(String(RS.step));render();
+    },
+    beat(i){
+      if(!ready()||RS.tag!=='beat'||RS.solved||![0,1].includes(i))return;
+      playTone(i);
+      if(rhythms[RS.index][RS.step]===sounds[i][2]){
+        RS.step++;
+        if(RS.step===rhythms[RS.index].length){mark();return;}
+      }else{RS.hint=true;RS.step=0;}
+      render();
+    },
+    listen(){
+      if(!ready())return;
+      if(RS.tag!=='beat'){say(content().ask);return;}
+      const current=RS, token=RT;
+      rhythms[RS.index].forEach((sym,i)=>setTimeout(()=>{
+        if(WHO==='rim'&&RV===room&&RT===token&&RS===current)playTone(sym==='○'?1:0);
+      },i*420));
+    },
+    option(i){if(ready()&&[0,1,2].includes(i)&&content().choices)say(content().choices[i]);},
+    offline(){if(ready()&&RS.solved)say(content().offline);}
+  };
+  const previous = vRim;
+  vRim = function(){
+    if(RV===room)return renderRoom();
+    const page=previous();
+    if(RV)return page;
+    const tile='<button class="rbig" onclick="rgo(\''+room+'\')"><span>🌱</span><div><b>'+word('림림이 놀이 교실','Rimrim’in oyun atölyesi')+'</b><small>'+word('듣고, 세고, 몸으로 놀아요','Dinle, say ve hareket et')+'</small></div></button>';
+    return page.replace('<button class="rbig"',tile+'<button class="rbig"');
+  };
+  const previousParent=rimParent;
+  rimParent=function(){
+    return previousParent()+card(info(word('놀이 교실에서 해 본 활동','Oyun atölyesinde tamamlanan etkinlikler'))+
+      tracks.map(([tag,e,ko,tu])=>'<p>'+e+' '+esc(word(ko,tu))+' · '+list(tag).filter((_,i)=>done(tag,i)).length+' / '+list(tag).length+'</p>').join(''));
+  };
+})();
+
 loadProfile(lsGet('bilsem-who') || 'jun');
 loadFromHash();
 localSave();
