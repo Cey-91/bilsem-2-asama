@@ -253,6 +253,11 @@ body.playing .wrap{padding-top:max(10px,env(safe-area-inset-top))}
 .shop{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}.shop button{border:3px solid #e9ecef;background:#fff;border-radius:18px;padding:10px 4px;font-weight:900;font-size:14px;color:#495057}.shop button span{display:block;font-size:40px;line-height:1.3}.shop .sw2{border-radius:12px;margin:0 8px 6px;font-size:28px!important}.shop .on{border-color:#7048e8;background:#f3f0ff}.shop .own{border-color:#51cf66}.shop .poor{opacity:.55}
 .bdg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.bdg div{background:#f1f3f5;border-radius:16px;padding:10px 4px;text-align:center;opacity:.6}.bdg div span{font-size:32px;filter:grayscale(1)}.bdg div b{display:block;font-size:12px;line-height:1.3}.bdg small{font-size:12px;font-weight:800;color:#868e96}.bdg .on{background:#fff9db;opacity:1;box-shadow:inset 0 0 0 2px #ffe066}.bdg .on span{filter:none}
 .clmsg{background:#e7f5ff;color:#1864ab;border-radius:14px;padding:11px 14px;font-weight:800;line-height:1.5;overflow-wrap:anywhere}
+.lockedtile{opacity:.5;filter:grayscale(.6)}.lockbadge{position:absolute;top:8px;right:8px;font-size:20px}
+.lockednode .ring{opacity:.45;filter:grayscale(.7)}.lockednode b{opacity:.6}
+.lockgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}@media(min-width:640px){.lockgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.lockrow{border:0;border-radius:18px;padding:12px 10px;text-align:left;font-weight:800;color:#fff;background:#2f9e44;box-shadow:0 4px 0 rgba(0,0,0,.12)}
+.lockrow.off{background:#e8590c}.lockrow span{display:block;font-size:26px;margin-bottom:4px}.lockrow b{display:block;font-size:14px;line-height:1.25}.lockrow small{display:block;font-size:12px;font-weight:700;opacity:.9;margin-top:2px}
 .linkbar{display:flex;align-items:center;gap:12px;width:100%;border:0;border-radius:20px;padding:13px 16px;margin-bottom:14px;text-align:left;font-size:16px;font-weight:900;background:#fff3bf;color:#a65300;box-shadow:0 4px 0 #ffe066}.linkbar span{font-size:30px}.linkbar.on{background:#ebfbee;color:#2b8a3e;box-shadow:none;font-size:14px;padding:9px 14px}.linkbar.on span{font-size:20px}
 @media (max-width:480px){.top h1{display:none}.top{justify-content:space-between}}
 /* ---- 떨어지는 타일 ---- */
@@ -341,7 +346,7 @@ function loadState(id) {
   function dflt(k, v) { if (S[k] === undefined || S[k] === null) S[k] = v; }
   dflt('lang', 'ko'); dflt('stars', {}); dflt('log', []); dflt('coins', 0); dflt('totalCoins', 0);
   dflt('mocks', []); dflt('days', []); dflt('mission', { d: '', n: 0, done: false }); dflt('seen', {});
-  dflt('done', {}); dflt('openAll', true); dflt('sound', true); dflt('tts', id === 'rim'); dflt('buddy', P0.buddy);
+  dflt('done', {}); dflt('openAll', true); dflt('sound', true); dflt('tts', id === 'rim'); dflt('buddy', P0.buddy); dflt('lock', {});
   if (!S.syncId) S.syncId = newSyncId();
   return migrateState(S, S.syncId);
 }
@@ -515,6 +520,65 @@ function ginfo(k) {
   return GAMES[k].info[tr() ? 1 : 0];
 }
 function dispLv(lv) { return PROF.lv.indexOf(lv) + 1; }
+
+/* ================= 부모님 허용 · 잠금 ================= */
+var LOCKCAT = {
+  gen: [
+    ['think', '🌲', ['사고력 놀이', 'Düşünce oyunları'], ['matrix', 'series', 'mirror', 'odd', 'cubes']],
+    ['word', '🌊', ['언어 놀이', 'Dil oyunları'], ['verbal', 'span', 'code']],
+    ['school', '🏘️', ['과목 공부', 'Ders çalışma'], ['mult', 'math', 'turk', 'sci', 'eng', 'kor', 'seq']],
+    ['music', '🎹', ['음표 타일', 'Nota karoları'], []],
+    ['mock', '📝', ['모의 시험', 'Deneme sınavı'], []],
+    ['shop', '🛍️', ['꾸미기 상점', 'Süs dükkânı'], []]
+  ],
+  rim: [
+    ['book', '📚', ['그림책방', 'Kitaplık'], []],
+    ['play', '🎈', ['신나는 놀이', 'Oyunlar'], []],
+    ['letter', '✏️', ['글자 · 숫자 공부', 'Harf · sayı'], []],
+    ['school', '🎒', ['학교 갈 준비', 'Okula hazırlık'], []],
+    ['shop', '🛍️', ['꾸미기 상점', 'Süs dükkânı'], []]
+  ]
+};
+function lockCats() { return WHO === 'rim' ? LOCKCAT.rim : LOCKCAT.gen; }
+function lockInfo(cat) { return lockCats().filter(function (c) { return c[0] === cat; })[0]; }
+// 0=가능, 1=오늘만 잠금(아직 유효), 2=계속 잠금
+function lockState(cat) {
+  var v = (S.lock || {})[cat];
+  if (!v) return 0;
+  if (v === 1) return 2;
+  return v >= isoDay() ? 1 : 0;
+}
+function isLocked(cat) { return !!cat && lockState(cat) > 0; }
+function lockCycle(cat) {
+  S.lock = S.lock || {};
+  var v = S.lock[cat];
+  if (!v) S.lock[cat] = isoDay(); else if (v === 1) delete S.lock[cat]; else S.lock[cat] = 1;
+  save(); render();
+}
+function lockRow(c) {
+  var st = lockState(c[0]), lab = st === 2 ? L('계속 쉬는 중', 'Sürekli kapalı') : st === 1 ? L('오늘 쉬는 중', 'Bugün kapalı') : L('할 수 있어요', 'Açık');
+  return '<button class="lockrow ' + (st ? 'off' : 'on') + '" onclick="lockCycle(\'' + c[0] + '\')"><span>' + c[1] + '</span><b>' + sTxt(c[2]) + '</b><small>' + lab + '</small></button>';
+}
+function lockPanel() {
+  return '<div class="card"><b style="font-size:18px">🔐 ' + L('오늘 할 수 있는 것', 'Bugün izin verilenler') + '</b><p class="muted" style="margin-top:2px">' + L('눌러서 바꿔요: 할 수 있어요 → 오늘만 쉬기 → 계속 쉬기', 'Dokunarak değiştir: açık → bugün kapalı → sürekli kapalı') + '</p><div class="lockgrid">' + lockCats().map(lockRow).join('') + '</div></div>';
+}
+function catOfGame(k) { if (k === 'tiles') return 'music'; var f = LOCKCAT.gen.filter(function (c) { return c[3].indexOf(k) >= 0; })[0]; return f ? f[0] : null; }
+function rimCat(v, st) {
+  if (v === 'books' || v === 'read') return 'book';
+  if (v === 'spot' || v === 'paint' || v === 'dress' || v === 'mem' || v === 'piano') return 'play';
+  if (v === 'colors' || v === 'color' || v === 'num' || v === 'ko' || v === 'abc' || v === 'trk' || v === 'cards' || v === 'make' || v === 'trace') return 'letter';
+  if (v === 'order') return (st && st.k === 'day') ? 'school' : 'letter';
+  if (v === 'school' || v === 'check' || v === 'bag') return 'school';
+  return null;
+}
+function rqCat(kind) { return kind === 'hello' ? 'school' : 'letter'; }
+var LOCKMSG = '';
+function lockBlocked(cat) {
+  var c = lockInfo(cat);
+  LOCKMSG = c ? L('지금은 "' + c[2][0] + '" 시간이 아니에요. 부모님이 쉬는 시간으로 정했어요!', '"' + c[2][1] + '" şu an kapalı. Ebeveynin dinlenme zamanı yaptı!') : '';
+  sndTry(); try { speechSynthesis.cancel(); } catch (e) {} render(); window.scrollTo(0, 0);
+}
+function lockMsgHTML() { if (!LOCKMSG) return ''; var m = LOCKMSG; LOCKMSG = ''; return '<p class="clmsg">🔒 ' + m + '</p>'; }
 
 /* ================= SVG 도형 ================= */
 function P(pts) { return pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' '); }
@@ -1692,14 +1756,15 @@ var REGIONS = [
 ];
 function vMap() {
   var last = S.log.length ? S.log[S.log.length - 1].t : 'matrix', X = [22, 50, 78, 50];
-  var h = '<div class="card center"><div class="ttl" style="margin:0">🗺️ ' + t('tMap') + '</div><p class="muted" style="margin:6px 0 0">' + L('섬을 눌러 모험을 떠나요! 별 9개를 모으면 깃발이 꽂혀요.', 'Bir adaya dokun, maceraya çık! 9 yıldız toplayınca bayrak dikilir.') + '</p></div>';
+  var h = lockMsgHTML() + '<div class="card center"><div class="ttl" style="margin:0">🗺️ ' + t('tMap') + '</div><p class="muted" style="margin:6px 0 0">' + L('섬을 눌러 모험을 떠나요! 별 9개를 모으면 깃발이 꽂혀요.', 'Bir adaya dokun, maceraya çık! 9 yıldız toplayınca bayrak dikilir.') + '</p></div>';
   REGIONS.forEach(function (R) {
     var n = R.w.length, H = n * 104 + 30, pts = R.w.map(function (k, i) { return [X[i % 4], 66 + i * 104]; }), d = 'M' + pts[0][0] + ' ' + pts[0][1];
     for (var i = 1; i < n; i++) d += ' C' + pts[i - 1][0] + ' ' + (pts[i - 1][1] + 52) + ' ' + pts[i][0] + ' ' + (pts[i][1] - 52) + ' ' + pts[i][0] + ' ' + pts[i][1];
     h += '<div class="sec"><b style="background:#495057">' + sTxt(R.n) + '</b></div><div class="isle" style="height:' + H + 'px;background:' + R.bg + '"><svg viewBox="0 0 100 ' + H + '" preserveAspectRatio="none"><path d="' + d + '" fill="none" stroke="#fff" stroke-width="7" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-dasharray="2 15"/></svg>';
     R.w.forEach(function (k, i) {
       var tile = k === 'tiles', g = tile ? { e: '🎹', c: '#f76707', bg: '#ffe8cc' } : GAMES[k], w = tile ? 0 : worldStars(k);
-      h += '<button class="node" style="left:' + pts[i][0] + '%;top:' + pts[i][1] + 'px;--c:' + g.c + ';--bg:' + g.bg + ';--p:' + (tile ? 0 : Math.round(w / 9 * 360)) + 'deg" onclick="' + (tile ? 'startTiles()' : 'openWorld(\'' + k + '\')') + '"><span class="ring"><span>' + g.e + '</span></span><b>' + (tile ? L('음표 타일', 'Nota Karoları') : gname(k)) + '</b>' + (tile ? '' : '<small>⭐ ' + w + '/9</small>') + (w === 9 ? '<u>🚩</u>' : '') + (last === k ? '<s>' + S.buddy + '</s>' : '') + '</button>';
+      var cat = tile ? 'music' : catOfGame(k), lk = isLocked(cat), go2 = tile ? 'startTiles()' : 'openWorld(\'' + k + '\')';
+      h += '<button class="node' + (lk ? ' lockednode' : '') + '" style="left:' + pts[i][0] + '%;top:' + pts[i][1] + 'px;--c:' + g.c + ';--bg:' + g.bg + ';--p:' + (tile ? 0 : Math.round(w / 9 * 360)) + 'deg" onclick="' + (lk ? "lockBlocked('" + cat + "')" : go2) + '"><span class="ring"><span>' + g.e + '</span></span><b>' + (tile ? L('음표 타일', 'Nota Karoları') : gname(k)) + '</b>' + (lk ? '<small>🔒</small>' : tile ? '' : '<small>⭐ ' + w + '/9</small>') + (!lk && w === 9 ? '<u>🚩</u>' : '') + (last === k ? '<s>' + S.buddy + '</s>' : '') + '</button>';
     });
     h += '</div>';
   });
@@ -1820,7 +1885,11 @@ var RB = [{"id":"0087","cat":"fam","t":["나는 책 읽기를 좋아해요","Oku
    RV = 지금 화면, RS = 그 화면의 상태. 기록은 S.hi['r:놀이'](횟수), S.done['bk_책'], S.done['sc_번호'], S.done['rc_그림'], S.done['rd…'](옷) */
 var RV = '', RS = null, RT = 0;
 function rsay(ko, trk, lang) { if (S.tts) speak(lang ? ko : L(ko, trk || ko), lang); }
-function rgo(v, st) { sndTap(); RT++; try { speechSynthesis.cancel(); } catch (e) {} RV = v; RS = st || null; view = 'home'; render(); window.scrollTo(0, 0); }
+function rgo(v, st) {
+  var cat = rimCat(v, st);
+  if (cat && isLocked(cat)) { lockBlocked(cat); return; }
+  sndTap(); RT++; try { speechSynthesis.cancel(); } catch (e) {} RV = v; RS = st || null; view = 'home'; render(); window.scrollTo(0, 0);
+}
 function rlater(f, ms) { var k = RT; setTimeout(function () { if (k === RT && WHO === 'rim') f(); }, ms); }
 function rlv(k) { return Math.min(3, 1 + Math.floor((S.hi['r:' + k] || 0) / 3)); }
 function rdone(kind, coins, back) {
@@ -1843,7 +1912,10 @@ function rGroup(k) { return k === 'book' ? 'book' : /^(ko|abc|tr|num|trace|color
 function rBar(title, back, sayKo, sayTr) {
   return '<div class="rbar"><button class="hx" onclick="rgo(\'' + (back || '') + '\')" aria-label="' + t('back') + '">◀</button><b>' + title + '</b>' + (sayKo ? '<button class="say" onclick="speak(L(' + esc(JSON.stringify(sayKo)) + ',' + esc(JSON.stringify(sayTr || sayKo)) + '))">🔊</button>' : '<span style="width:44px"></span>') + '</div>';
 }
-function rTile(bg, e, label, go, sub) { return '<button class="rtile" style="background:' + bg + '" onclick="' + go + '"><span>' + e + '</span><b>' + label + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</button>'; }
+function rTile(bg, e, label, go, sub, cat) {
+  var lk = cat && isLocked(cat);
+  return '<button class="rtile' + (lk ? ' lockedtile' : '') + '" style="background:' + bg + '" onclick="' + (lk ? "lockBlocked('" + cat + "')" : go) + '"><span>' + e + '</span><b>' + label + '</b>' + (sub && !lk ? '<small>' + sub + '</small>' : '') + (lk ? '<small>🔒</small>' : '') + '</button>';
+}
 
 /* ---- 홈 ---- */
 function vRim() {
@@ -1851,13 +1923,13 @@ function vRim() {
   if (F && (RS || !/^(read|quiz|spot|paint|dress|order|mem|cards|trace|bag|done)$/.test(RV))) return F();
   RV = '';
   var m = S.mission.d === isoDay() ? (S.mission.k || {}) : {}, read = RB.filter(function (b) { return S.done['bk_' + b.id]; }).length;
-  function goal(k, e, lab, go) { return '<button class="' + (m[k] ? 'on' : '') + '" onclick="' + go + '"><span>' + (m[k] ? '✅' : e) + '</span>' + lab + '</button>'; }
-  var h = '<div class="hero rhero" style="' + wearBg() + '"><div class="buddy" onclick="sndTap();rsay(\'안녕 림림아! 오늘은 뭐 하고 놀까?\',\'Merhaba Rimrim! Bugün ne oynayalım?\')">' + dressed(64) + '</div><div style="flex:1"><p class="hello">' + greet() + '</p><div class="stats"><span class="stat">🪙 ' + S.coins + '</span><span class="stat">🎁 ' + stickerCount() + '</span><span class="stat">📚 ' + read + '</span></div></div></div>';
-  h += '<div class="card rgoal"><b>🌟 ' + L('오늘의 세 가지', 'Bugünün üç işi') + '</b><div>' + goal('book', '📚', L('책 한 권', 'Bir kitap'), "rgo('books')") + goal('letter', '✏️', L('글자·숫자', 'Harf · sayı'), "rgo('ko')") + goal('play', '🎈', L('신나는 놀이', 'Oyun'), 'startSpot()') + '</div></div>';
-  h += '<button class="rbig" onclick="rgo(\'books\')"><span>📚</span><div><b>' + L('림림이 그림책방', 'Rimrim\'in kitaplığı') + '</b><small>' + L('그림책 ' + RB.length + '권 · 읽어 주는 책', RB.length + ' resimli, sesli kitap') + '</small></div></button>';
-  h += '<div class="rtiles">' + rTile('#ffe3e3', '🔍', L('틀린 그림 찾기', 'Farkı bul'), 'startSpot()') + rTile('#fff3bf', '🎨', L('색칠 공부', 'Boyama'), "rgo('colors')") + rTile('#fcc2d7', '👗', L('공주 옷 입히기', 'Prenses giydir'), 'startDress()') + rTile('#d0ebff', '🃏', L('짝 맞추기', 'Eşini bul'), 'startMem()') +
-    rTile('#e5dbff', '🌈', L('색깔 놀이', 'Renkler'), "rgo('color')") + rTile('#d3f9d8', '🔢', L('숫자 놀이', 'Sayılar'), "rgo('num')") + rTile('#ffe8cc', '<i class="rl">가</i>', L('한글 놀이', 'Korece harfler'), "rgo('ko')") + rTile('#c5f6fa', '<i class="rl">ABC</i>', L('영어 알파벳', 'İngilizce ABC'), "rgo('abc')") +
-    rTile('#ffd8a8', '<i class="rl">Çç</i>', L('튀르키예 글자', 'Türk alfabesi'), "rgo('trk')") + rTile('#b2f2bb', '🎒', L('학교 갈 준비', 'Okula hazırlık'), "rgo('school')") + rTile('#eebefa', '🎹', L('피아노', 'Piyano'), "rgo('piano')") + rTile('#ffec99', '🛍️', L('꾸미기 상점', 'Süs dükkânı'), "go('shop')") + '</div>';
+  function goal(k, e, lab, go, cat) { var lk = cat && isLocked(cat); return '<button class="' + (m[k] ? 'on' : '') + (lk ? ' lockedtile' : '') + '" onclick="' + (lk ? "lockBlocked('" + cat + "')" : go) + '"><span>' + (lk ? '🔒' : m[k] ? '✅' : e) + '</span>' + lab + '</button>'; }
+  var h = lockMsgHTML() + '<div class="hero rhero" style="' + wearBg() + '"><div class="buddy" onclick="sndTap();rsay(\'안녕 림림아! 오늘은 뭐 하고 놀까?\',\'Merhaba Rimrim! Bugün ne oynayalım?\')">' + dressed(64) + '</div><div style="flex:1"><p class="hello">' + greet() + '</p><div class="stats"><span class="stat">🪙 ' + S.coins + '</span><span class="stat">🎁 ' + stickerCount() + '</span><span class="stat">📚 ' + read + '</span></div></div></div>';
+  h += '<div class="card rgoal"><b>🌟 ' + L('오늘의 세 가지', 'Bugünün üç işi') + '</b><div>' + goal('book', '📚', L('책 한 권', 'Bir kitap'), "rgo('books')", 'book') + goal('letter', '✏️', L('글자·숫자', 'Harf · sayı'), "rgo('ko')", 'letter') + goal('play', '🎈', L('신나는 놀이', 'Oyun'), 'startSpot()', 'play') + '</div></div>';
+  h += '<button class="rbig' + (isLocked('book') ? ' lockedtile' : '') + '" onclick="' + (isLocked('book') ? "lockBlocked('book')" : "rgo('books')") + '"><span>📚</span><div><b>' + L('림림이 그림책방', 'Rimrim\'in kitaplığı') + '</b><small>' + (isLocked('book') ? '🔒 ' + L('오늘은 쉬어요', 'Bugün kapalı') : L('그림책 ' + RB.length + '권 · 읽어 주는 책', RB.length + ' resimli, sesli kitap')) + '</small></div></button>';
+  h += '<div class="rtiles">' + rTile('#ffe3e3', '🔍', L('틀린 그림 찾기', 'Farkı bul'), 'startSpot()', null, 'play') + rTile('#fff3bf', '🎨', L('색칠 공부', 'Boyama'), "rgo('colors')", null, 'play') + rTile('#fcc2d7', '👗', L('공주 옷 입히기', 'Prenses giydir'), 'startDress()', null, 'play') + rTile('#d0ebff', '🃏', L('짝 맞추기', 'Eşini bul'), 'startMem()', null, 'play') +
+    rTile('#e5dbff', '🌈', L('색깔 놀이', 'Renkler'), "rgo('color')", null, 'letter') + rTile('#d3f9d8', '🔢', L('숫자 놀이', 'Sayılar'), "rgo('num')", null, 'letter') + rTile('#ffe8cc', '<i class="rl">가</i>', L('한글 놀이', 'Korece harfler'), "rgo('ko')", null, 'letter') + rTile('#c5f6fa', '<i class="rl">ABC</i>', L('영어 알파벳', 'İngilizce ABC'), "rgo('abc')", null, 'letter') +
+    rTile('#ffd8a8', '<i class="rl">Çç</i>', L('튀르키예 글자', 'Türk alfabesi'), "rgo('trk')", null, 'letter') + rTile('#b2f2bb', '🎒', L('학교 갈 준비', 'Okula hazırlık'), "rgo('school')", null, 'school') + rTile('#eebefa', '🎹', L('피아노', 'Piyano'), "rgo('piano')", null, 'play') + rTile('#ffec99', '🛍️', L('꾸미기 상점', 'Süs dükkânı'), "go('shop')", null, 'shop') + '</div>';
   return h;
 }
 function rDoneV() {
@@ -1923,7 +1995,11 @@ var RHELLO = [
   ['🛝', ['미끄럼틀에 친구들이 줄을 섰어요.', 'Kaydırakta sıra var.'], ['내 차례를 기다려요', 'Sıramı beklerim'], ['밀고 먼저 타요', 'İtip önce kayarım'], ['소리 질러요', 'Bağırırım']],
   ['❓', ['선생님 말씀을 잘 모르겠어요.', 'Öğretmenin dediğini anlamadın.'], ['다시 말씀해 주세요, 하고 물어봐요', '"Tekrar eder misiniz?" diye sorarım'], ['화를 내요', 'Kızarım'], ['집에 가요', 'Eve giderim']]
 ];
-function rq(kind, back) { sndTap(); RT++; RV = 'quiz'; RS = { kind: kind, back: back, i: 0, n: 5, bag: shuffle(RHELLO.slice()) }; view = 'home'; rqNew(); }
+function rq(kind, back) {
+  var cat = rqCat(kind);
+  if (cat && isLocked(cat)) { lockBlocked(cat); return; }
+  sndTap(); RT++; RV = 'quiz'; RS = { kind: kind, back: back, i: 0, n: 5, bag: shuffle(RHELLO.slice()) }; view = 'home'; rqNew();
+}
 function rqNew() {
   var last = RS.q && RS.q.q + RS.q.o[RS.q.a], g = 0;
   do { RS.q = RQ[RS.kind](); } while (++g < 8 && RS.kind !== 'hello' && RS.q.q + RS.q.o[RS.q.a] === last);
@@ -2282,19 +2358,21 @@ function vHome() {
     '<div class="stats"><span class="stat">⭐ ' + totalStars() + '</span><span class="stat">🪙 ' + S.coins + '</span><span class="stat">🔥 ' + streak() + t('streak') + '</span><span class="stat">🎁 ' + stickerCount() + '/' + STICKERS.length + '</span></div>' +
     '<div class="mission">' + (mis.done ? t('missionDone') : t('mission') + ' (' + Math.min(3, mis.n) + '/3)') + '<div class="mbar"><i style="width:' + Math.min(100, mis.n / 3 * 100) + '%"></i></div></div></div></div>';
   var rec = weakest();
-  function tile(bg, e, label, go, sub, badge) {
-    return '<button class="tile" style="background:' + bg + '" onclick="' + go + '"><span class="ti">' + e + '</span>' + label + (sub ? '<span class="ts">' + sub + '</span>' : '') + (badge ? '<span class="badge">' + badge + '</span>' : '') + '</button>';
+  function tile(bg, e, label, go, sub, badge, cat) {
+    var lk = cat && isLocked(cat);
+    return '<button class="tile' + (lk ? ' lockedtile' : '') + '" style="background:' + bg + '" onclick="' + (lk ? "lockBlocked('" + cat + "')" : go) + '"><span class="ti">' + e + '</span>' + label + (sub && !lk ? '<span class="ts">' + sub + '</span>' : '') + (badge && !lk ? '<span class="badge">' + badge + '</span>' : '') + (lk ? '<span class="lockbadge">🔒</span>' : '') + '</button>';
   }
-  function gtile(k) { var g = GAMES[k]; return tile(g.bg, g.e, gname(k), "openWorld('" + k + "')", starStr(Math.round(worldStars(k) / 3))); }
+  function gtile(k) { var g = GAMES[k]; return tile(g.bg, g.e, gname(k), "openWorld('" + k + "')", starStr(Math.round(worldStars(k) / 3)), null, catOfGame(k)); }
   function sec(col, label) { return '<div class="sec"><b style="background:' + col + '">' + label + '</b></div>'; }
+  h += lockMsgHTML();
   h += sec('#f03e3e', t('secBilsem')) + '<div class="tiles">' +
     tile('#fff3bf', '🗺️', t('tMap'), "go('map')") +
-    tile('#ffe3e3', '📝', t('tMock'), "go('mock')", S.mocks.length ? (S.mocks[S.mocks.length - 1].s + '/' + S.mocks[S.mocks.length - 1].n) : '') +
-    tile('#e5dbff', GAMES[rec].e, t('tRec'), "openWorld('" + rec + "')", gname(rec), 'NEW') + '</div>';
+    tile('#ffe3e3', '📝', t('tMock'), "go('mock')", S.mocks.length ? (S.mocks[S.mocks.length - 1].s + '/' + S.mocks[S.mocks.length - 1].n) : '', null, 'mock') +
+    tile('#e5dbff', GAMES[rec].e, t('tRec'), "openWorld('" + rec + "')", gname(rec), 'NEW', catOfGame(rec)) + '</div>';
   h += sec('#7048e8', t('secThink')) + '<div class="tiles">' + ['matrix', 'series', 'mirror', 'odd', 'cubes'].map(gtile).join('') + '</div>';
-  h += sec('#f76707', t('secWord')) + '<div class="tiles">' + ['verbal', 'span', 'code'].map(gtile).join('') + tile('#ffe8cc', '🎹', L('음표 타일', 'Nota Karoları'), 'startTiles()', L('타일이 떨어져요!', 'Karolar düşüyor!'), '🎵') + '</div>';
+  h += sec('#f76707', t('secWord')) + '<div class="tiles">' + ['verbal', 'span', 'code'].map(gtile).join('') + tile('#ffe8cc', '🎹', L('음표 타일', 'Nota Karoları'), 'startTiles()', L('타일이 떨어져요!', 'Karolar düşüyor!'), '🎵', 'music') + '</div>';
   h += sec('#0ca678', t('secSchool')) + '<div class="tiles">' + ['turk', 'math', 'sci', 'eng', 'kor', 'mult', 'seq'].map(gtile).join('') + tile('#d0ebff', '📚', t('tLib'), "go('lib')") + '</div>';
-  h += sec('#1c7ed6', t('secMine')) + '<div class="tiles">' + tile('#fcc2d7', '🎁', L('스티커·배지', 'Çıkartma · rozet'), "go('album')") + tile('#fff3bf', '🛍️', L('꾸미기 상점', 'Süs dükkânı'), "go('shop')", '🪙 ' + S.coins) + tile('#d3f9d8', '📅', t('tPlan'), "go('plan')") + tile('#e9ecef', '👨‍👩‍👦', t('navParent'), "go('parent')", '🔒') + '</div>';
+  h += sec('#1c7ed6', t('secMine')) + '<div class="tiles">' + tile('#fcc2d7', '🎁', L('스티커·배지', 'Çıkartma · rozet'), "go('album')") + tile('#fff3bf', '🛍️', L('꾸미기 상점', 'Süs dükkânı'), "go('shop')", '🪙 ' + S.coins, null, 'shop') + tile('#d3f9d8', '📅', t('tPlan'), "go('plan')") + tile('#e9ecef', '👨‍👩‍👦', t('navParent'), "go('parent')", '🔒') + '</div>';
   return h;
 }
 /* ---------------- 음표 타일 (노래 · 스피드 · 계산 · 단어 · 악보 · 소리 · 기억) ---------------- */
@@ -2514,7 +2592,7 @@ var TLP = { mode: 'speed', cat: 'all', wlang: 'en' };
 var TL = null, TLT = [];
 function tlClear() { TLT.forEach(clearTimeout); TLT = []; if (TL) TL.run = 0; }
 function tlMenu() { if (WHO === 'rim') { tlClear(); TL = null; return rgo('piano'); } tlClear(); TL = { stage: 'menu' }; render(); }
-function startTiles() { sndTap(); tlClear(); TL = { stage: 'menu' }; view = 'tiles'; render(); window.scrollTo(0, 0); }
+function startTiles() { if (isLocked('music')) { lockBlocked('music'); return; } sndTap(); tlClear(); TL = { stage: 'menu' }; view = 'tiles'; render(); window.scrollTo(0, 0); }
 function tlMode(m) { sndTap(); TLP.mode = m; render(); }
 function tlCat(c) { sndTap(); TLP.cat = c; render(); }
 function tlLang(l) { sndTap(); TLP.wlang = l; render(); }
@@ -2809,8 +2887,14 @@ function vTiles() {
     '<button class="btn alt sm" onclick="tlMenu()">' + L('그만하기', 'Bırak') + '</button></div>';
 }
 
-function openWorld(k) { sndTap(); world = k; view = 'world'; render(); window.scrollTo(0, 0); }
-function go(v) { sndTap(); RT++; RV = ''; RS = null; if (WHO === 'rim' && v === 'map') { v = 'home'; RV = 'books'; } if (v !== 'world') world = null; view = v; render(); window.scrollTo(0, 0); }
+function openWorld(k) { var cat = catOfGame(k); if (cat && isLocked(cat)) { lockBlocked(cat); return; } sndTap(); world = k; view = 'world'; render(); window.scrollTo(0, 0); }
+function go(v) {
+  var v2 = v, rv2 = '';
+  if (WHO === 'rim' && v === 'map') { v2 = 'home'; rv2 = 'books'; }
+  var cat = v2 === 'mock' ? 'mock' : v2 === 'shop' ? 'shop' : rv2 ? rimCat(rv2) : null;
+  if (cat && isLocked(cat)) { lockBlocked(cat); return; }
+  sndTap(); RT++; RV = rv2; RS = null; if (v2 !== 'world') world = null; view = v2; render(); window.scrollTo(0, 0);
+}
 
 function vLearn() {
   var g = GAMES[world];
@@ -2908,6 +2992,7 @@ function vParent() {
     return '<div class="statrow"><b>' + i.buddy + ' ' + p.name + ' (' + p.age + t('ageMode') + ')</b><br><span class="muted">⭐ ' + i.stars + ' · ' + i.n + ' ' + L('문제', 'soru') + ' · ' + i.acc + '% · 📅 ' + i.days + L('일', ' gün') + (lm ? ' · 📝 ' + lm.s + '/' + lm.n : '') + '</span></div>';
   }).join('') + '<button class="btn alt sm" onclick="go(\'who\')">' + t('switchKid') + '</button></div>' + (WHO === 'rim' ? '' : ddayHTML());
   h += '<div class="card"><b style="font-size:18px">' + NAME + '</b></div>';
+  h += lockPanel();
   if (WHO === 'rim') h += rimParent(); else {
   h += '<div class="card"><b style="font-size:18px">' + t('pStats') + '</b>' + ORDER.map(function (k) {
     var L2 = S.log.filter(function (e) { return e.t === k; }), n = L2.length, c = L2.filter(function (e) { return e.ok; }).length, p = n ? Math.round(c / n * 100) : 0;
@@ -2969,13 +3054,14 @@ function migrateState(s, sid) {
     if (!s[x[0]] || typeof s[x[0]] !== 'object') s[x[0]] = x[1];
   });
   if (!s.mission || typeof s.mission !== 'object') s.mission = { d: '', n: 0, done: false };
+  if (!s.lock || typeof s.lock !== 'object') s.lock = {};
   s.ep = +s.ep || 0; s.at = +s.at || (s.log.length || s.totalCoins ? 1 : 0);
   recalc(s);
   return s;
 }
 function cloudData(s) {
   return { v: 3, ep: s.ep, at: s.at, stars: s.stars, seen: s.seen, done: s.done, log: s.log.slice(-1200), cc: s.cc, totalCoins: s.totalCoins, coins: s.coins,
-    own: s.own, wear: s.wear, hi: s.hi, tl: s.tl, mocks: s.mocks, days: s.days, mission: s.mission, buddy: s.buddy, lang: s.lang, openAll: s.openAll, abs: s.abs };
+    own: s.own, wear: s.wear, hi: s.hi, tl: s.tl, mocks: s.mocks, days: s.days, mission: s.mission, buddy: s.buddy, lang: s.lang, openAll: s.openAll, abs: s.abs, lock: s.lock };
 }
 function canon(x) {
   if (x === null || typeof x !== 'object') return JSON.stringify(x === undefined ? null : x);
@@ -3042,7 +3128,7 @@ function mergeState(s, d) {
     if (v && typeof v === 'object') { s.tl[k] = s.tl[k] || {}; maxMap(s.tl[k], v); }
     else if (typeof v === 'number') s.tl[k] = Math.max(+s.tl[k] || 0, v);
   });
-  if (newer) { ['buddy', 'lang', 'openAll'].forEach(function (k) { if (d[k] !== undefined && d[k] !== null) s[k] = d[k]; }); s.wear = d.wear || {}; s.at = d.at; }
+  if (newer) { ['buddy', 'lang', 'openAll', 'lock'].forEach(function (k) { if (d[k] !== undefined && d[k] !== null) s[k] = d[k]; }); s.wear = d.wear || {}; s.at = d.at; }
   recalc(s);
 }
 
